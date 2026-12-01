@@ -58,19 +58,14 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-fun statusColor(status: ParameterStatus): Color =
-    when (status) {
-        ParameterStatus.OPTIMAL -> KelpEmerald
-        ParameterStatus.CAUTION -> ReefAmber
-        ParameterStatus.DANGER -> CoralSalmon
-    }
+fun statusColor(status: ParameterStatus): Color = when (status) {
+    ParameterStatus.OPTIMAL -> KelpEmerald
+    ParameterStatus.CAUTION -> ReefAmber
+    ParameterStatus.DANGER -> CoralSalmon
+}
 
 @Composable
-fun StatusPill(
-    label: String,
-    status: ParameterStatus,
-    modifier: Modifier = Modifier,
-) {
+fun StatusPill(label: String, status: ParameterStatus, modifier: Modifier = Modifier) {
     val accent = statusColor(status)
     Surface(
         modifier = modifier,
@@ -84,9 +79,9 @@ fun StatusPill(
         ) {
             Box(
                 modifier =
-                    Modifier
-                        .size(7.dp)
-                        .background(accent, CircleShape),
+                Modifier
+                    .size(7.dp)
+                    .background(accent, CircleShape),
             )
             Text(
                 text = label,
@@ -270,10 +265,10 @@ private fun ColorimetricStripBar(
         Spacer(modifier = Modifier.height(6.dp))
         Canvas(
             modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .height(18.dp)
-                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(9.dp)),
+            Modifier
+                .fillMaxWidth()
+                .height(18.dp)
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(9.dp)),
         ) {
             drawRoundRect(
                 brush = Brush.horizontalGradient(colors = stripColors),
@@ -294,24 +289,19 @@ private fun ColorimetricStripBar(
     }
 }
 
-private fun colorimetricGradientFor(kind: ParameterKind): List<Color> =
-    when (kind) {
-        ParameterKind.AMMONIA -> listOf(Color(0xFFFDE047), Color(0xFF84CC16), Color(0xFF16A34A), Color(0xFF065F46))
-        ParameterKind.NITRITE -> listOf(Color(0xFF38BDF8), Color(0xFF818CF8), Color(0xFFC026D3), Color(0xFF881337))
-        ParameterKind.NITRATE -> listOf(Color(0xFFFDE047), Color(0xFFFB923C), Color(0xFFEF4444), Color(0xFF991B1B))
-        ParameterKind.PH -> listOf(Color(0xFFF59E0B), Color(0xFF22C55E), Color(0xFF06B6D4), Color(0xFF6366F1))
-        else -> listOf(KelpEmerald, ReefCyan, ReefAmber, CoralSalmon)
-    }
+private fun colorimetricGradientFor(kind: ParameterKind): List<Color> = when (kind) {
+    ParameterKind.AMMONIA -> listOf(Color(0xFFFDE047), Color(0xFF84CC16), Color(0xFF16A34A), Color(0xFF065F46))
+    ParameterKind.NITRITE -> listOf(Color(0xFF38BDF8), Color(0xFF818CF8), Color(0xFFC026D3), Color(0xFF881337))
+    ParameterKind.NITRATE -> listOf(Color(0xFFFDE047), Color(0xFFFB923C), Color(0xFFEF4444), Color(0xFF991B1B))
+    ParameterKind.PH -> listOf(Color(0xFFF59E0B), Color(0xFF22C55E), Color(0xFF06B6D4), Color(0xFF6366F1))
+    else -> listOf(KelpEmerald, ReefCyan, ReefAmber, CoralSalmon)
+}
 
 /**
  * Multi-parameter trend sparkline Canvas plotting recent water test history.
  */
 @Composable
-fun WaterTrendChart(
-    logs: List<WaterTestLog>,
-    kind: ParameterKind,
-    modifier: Modifier = Modifier,
-) {
+fun WaterTrendChart(logs: List<WaterTestLog>, kind: ParameterKind, modifier: Modifier = Modifier) {
     val chronological = logs.sortedBy { it.timestampEpochMs }.takeLast(10)
     val values = chronological.mapNotNull { extractParameterValue(it, kind) }
     val primaryColor = MaterialTheme.colorScheme.primary
@@ -334,9 +324,9 @@ fun WaterTrendChart(
     Column(modifier = modifier.fillMaxWidth()) {
         Canvas(
             modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .height(100.dp),
+            Modifier
+                .fillMaxWidth()
+                .height(100.dp),
         ) {
             val padH = 12.dp.toPx()
             val padV = 12.dp.toPx()
@@ -387,12 +377,7 @@ fun WaterTrendChart(
 }
 
 @Composable
-private fun TrendChartFooter(
-    minVal: Double,
-    latestVal: Double,
-    maxVal: Double,
-    unit: String,
-) {
+private fun TrendChartFooter(minVal: Double, latestVal: Double, maxVal: Double, unit: String) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -415,32 +400,25 @@ private fun TrendChartFooter(
     }
 }
 
-private fun extractParameterValue(
-    log: WaterTestLog,
-    kind: ParameterKind,
-): Double? =
-    when (kind) {
-        ParameterKind.AMMONIA -> log.ammoniaPpm
-        ParameterKind.NITRITE -> log.nitritePpm
-        ParameterKind.NITRATE -> log.nitratePpm
-        ParameterKind.PH -> log.ph
-        ParameterKind.KH -> log.khDkh
-        ParameterKind.GH -> log.ghDgh
-        ParameterKind.TEMP -> log.tempC
-        ParameterKind.SALINITY -> log.salinitySg
-        ParameterKind.CALCIUM -> log.calciumPpm
-        ParameterKind.ALKALINITY -> log.alkalinityDkh
-        ParameterKind.MAGNESIUM -> log.magnesiumPpm
-    }
+private fun extractParameterValue(log: WaterTestLog, kind: ParameterKind): Double? = when (kind) {
+    ParameterKind.AMMONIA -> log.ammoniaPpm
+    ParameterKind.NITRITE -> log.nitritePpm
+    ParameterKind.NITRATE -> log.nitratePpm
+    ParameterKind.PH -> log.ph
+    ParameterKind.KH -> log.khDkh
+    ParameterKind.GH -> log.ghDgh
+    ParameterKind.TEMP -> log.tempC
+    ParameterKind.SALINITY -> log.salinitySg
+    ParameterKind.CALCIUM -> log.calciumPpm
+    ParameterKind.ALKALINITY -> log.alkalinityDkh
+    ParameterKind.MAGNESIUM -> log.magnesiumPpm
+}
 
 /**
  * Custom Canvas Nitrogen Cycle 3-Curve Graph (NH3 -> NO2 -> NO3) with live stage indicator.
  */
 @Composable
-fun NitrogenCycleGraph(
-    stage: NitrogenCycleStage,
-    modifier: Modifier = Modifier,
-) {
+fun NitrogenCycleGraph(stage: NitrogenCycleStage, modifier: Modifier = Modifier) {
     val markerFraction =
         when (stage) {
             NitrogenCycleStage.NOT_STARTED -> 0.06f
@@ -455,9 +433,9 @@ fun NitrogenCycleGraph(
     Column(modifier = modifier.fillMaxWidth().testTag("nitrogen_cycle_graph")) {
         Canvas(
             modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .height(130.dp),
+            Modifier
+                .fillMaxWidth()
+                .height(130.dp),
         ) {
             val pad = 12.dp.toPx()
             val w = size.width - pad * 2
@@ -520,30 +498,20 @@ fun NitrogenCycleGraph(
 }
 
 @Composable
-private fun LegendDot(
-    label: String,
-    color: Color,
-) {
+private fun LegendDot(label: String, color: Color) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
         Box(modifier = Modifier.size(8.dp).background(color, CircleShape))
         Text(text = label, style = MonoMetricSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
-private fun bell(
-    x: Float,
-    center: Float,
-    width: Float,
-): Float {
+private fun bell(x: Float, center: Float, width: Float): Float {
     val d = (x - center) / width
     return kotlin.math.exp(-0.5 * d * d).toFloat()
 }
 
-private fun sigmoid(
-    x: Float,
-    midpoint: Float,
-    steepness: Float,
-): Float = (1.0 / (1.0 + kotlin.math.exp(-steepness * (x - midpoint).toDouble()))).toFloat()
+private fun sigmoid(x: Float, midpoint: Float, steepness: Float): Float =
+    (1.0 / (1.0 + kotlin.math.exp(-steepness * (x - midpoint).toDouble()))).toFloat()
 
 @Composable
 fun ProFeatureGateCard(
@@ -593,12 +561,7 @@ fun ProFeatureGateCard(
 }
 
 @Composable
-fun MetricChipBox(
-    label: String,
-    value: String,
-    accent: Color,
-    modifier: Modifier = Modifier,
-) {
+fun MetricChipBox(label: String, value: String, accent: Color, modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier,
         shape = MaterialTheme.shapes.medium,

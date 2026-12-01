@@ -58,8 +58,8 @@ fun AdvisorScreen(
                 ProFeatureGateCard(
                     title = "Unlock AI Water-Chemistry Advisor & PDF Reports",
                     description =
-                        "Toggle Pro Preview to test trend interpretation, dosing recommendations, " +
-                            "and printable Tank Care PDF/CSV reports with zero billing.",
+                    "Toggle Pro Preview to test trend interpretation, dosing recommendations, " +
+                        "and printable Tank Care PDF/CSV reports with zero billing.",
                     onEnableProPreview = onEnableProPreview,
                 )
             }
@@ -117,8 +117,8 @@ private fun AdvisorHeroCard(providerLabel: String) {
             )
             Text(
                 text =
-                    "Interprets your NH3, NO2, NO3, pH, and KH trends to recommend safe water-change " +
-                        "volumes and dosing actions tailored to your tank type.",
+                "Interprets your NH3, NO2, NO3, pH, and KH trends to recommend safe water-change " +
+                    "volumes and dosing actions tailored to your tank type.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -127,11 +127,7 @@ private fun AdvisorHeroCard(providerLabel: String) {
 }
 
 @Composable
-private fun AdvisorRunButton(
-    tankName: String?,
-    isLoading: Boolean,
-    onClick: () -> Unit,
-) {
+private fun AdvisorRunButton(tankName: String?, isLoading: Boolean, onClick: () -> Unit) {
     Button(
         onClick = onClick,
         enabled = !isLoading && tankName != null,
@@ -192,10 +188,7 @@ private fun AdvisorReportCard(report: AdvisorReport) {
 }
 
 @Composable
-private fun ReportsExportCard(
-    onExportPdf: () -> Unit,
-    onExportCsv: () -> Unit,
-) {
+private fun ReportsExportCard(onExportPdf: () -> Unit, onExportCsv: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),

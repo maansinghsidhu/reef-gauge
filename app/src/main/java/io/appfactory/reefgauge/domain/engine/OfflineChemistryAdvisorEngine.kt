@@ -51,22 +51,18 @@ object OfflineChemistryAdvisorEngine {
         )
     }
 
-    private fun emptyLogsReport(
-        tank: TankProfile,
-        sourceLabel: String,
-        nowEpochMs: Long,
-    ): AdvisorReport =
+    private fun emptyLogsReport(tank: TankProfile, sourceLabel: String, nowEpochMs: Long): AdvisorReport =
         AdvisorReport(
             headline = "Log Your First Water Test",
             severity = ParameterStatus.CAUTION,
             summary =
-                "No water chemistry logs exist yet for ${tank.name}. " +
-                    "Log NH3, NO2, NO3, pH, and KH to unlock tailored trend analysis.",
+            "No water chemistry logs exist yet for ${tank.name}. " +
+                "Log NH3, NO2, NO3, pH, and KH to unlock tailored trend analysis.",
             actionSteps =
-                listOf(
-                    "Measure Ammonia (NH3), Nitrite (NO2), Nitrate (NO3), pH, and Temperature.",
-                    "Record baseline readings before dosing fertilizers or adding new livestock.",
-                ),
+            listOf(
+                "Measure Ammonia (NH3), Nitrite (NO2), Nitrate (NO3), pH, and Temperature.",
+                "Record baseline readings before dosing fertilizers or adding new livestock.",
+            ),
             dosingGuidance = "Hold all optional dosing until baseline KH and NO3 are recorded.",
             sourceLabel = sourceLabel,
             generatedAtEpochMs = nowEpochMs,
@@ -118,10 +114,7 @@ object OfflineChemistryAdvisorEngine {
         return steps
     }
 
-    private fun buildDosingGuidance(
-        tank: TankProfile,
-        latest: WaterTestLog,
-    ): String {
+    private fun buildDosingGuidance(tank: TankProfile, latest: WaterTestLog): String {
         if (tank.tankType.isMarine) {
             val alk = latest.alkalinityDkh ?: latest.khDkh
             val ca = latest.calciumPpm ?: tank.targetCaPpm
@@ -135,11 +128,7 @@ object OfflineChemistryAdvisorEngine {
             "Free NH3: ${toxicNh3.unIonizedNh3Ppm} ppm (${toxicNh3.unIonizedFractionPercent}% of TAN)."
     }
 
-    fun buildPrompt(
-        tank: TankProfile,
-        recentLogs: List<WaterTestLog>,
-        stockedSpecies: List<SpeciesProfile>,
-    ): String {
+    fun buildPrompt(tank: TankProfile, recentLogs: List<WaterTestLog>, stockedSpecies: List<SpeciesProfile>): String {
         val logLines =
             recentLogs.sortedBy { it.timestampEpochMs }.takeLast(5).joinToString("\n") { log ->
                 "- NH3=${log.ammoniaPpm}ppm, NO2=${log.nitritePpm}ppm, NO3=${log.nitratePpm}ppm, " +
@@ -159,6 +148,6 @@ object OfflineChemistryAdvisorEngine {
             $logLines
             Respond in 4 concise bullet points: (1) Immediate Safety / Water Change, (2) Trend Interpretation,
             (3) Dosing / Buffer Guidance, (4) Stocking or Algae Prevention Tip.
-            """.trimIndent()
+        """.trimIndent()
     }
 }

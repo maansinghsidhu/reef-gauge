@@ -11,9 +11,7 @@ import io.appfactory.reefgauge.platform.LocalPreviewEntitlementRepository
 import io.appfactory.reefgauge.platform.PlatformFactories
 import io.appfactory.reefgauge.platform.ReportExportManager
 
-class AppContainer(
-    context: Context,
-) {
+class AppContainer(context: Context) {
     private val appContext = context.applicationContext
 
     val database: ReefGaugeDatabase = ReefGaugeDatabase.getInstance(appContext)

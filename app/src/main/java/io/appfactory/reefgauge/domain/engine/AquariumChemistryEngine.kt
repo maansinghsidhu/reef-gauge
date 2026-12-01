@@ -76,11 +76,7 @@ object AquariumChemistryEngine {
      * Computes toxic un-ionized free ammonia (NH3) from Total Ammonia Nitrogen (TAN),
      * pH, and temperature (°C) using Emerson et al. (1975).
      */
-    fun calculateToxicAmmonia(
-        totalAmmoniaPpm: Double,
-        ph: Double,
-        tempC: Double,
-    ): ToxicAmmoniaResult {
+    fun calculateToxicAmmonia(totalAmmoniaPpm: Double, ph: Double, tempC: Double): ToxicAmmoniaResult {
         val safeTan = max(0.0, totalAmmoniaPpm)
         val clampedPh = ph.coerceIn(4.0, 10.5)
         val clampedTemp = tempC.coerceIn(0.0, 40.0)
@@ -117,10 +113,7 @@ object AquariumChemistryEngine {
     /**
      * Estimates dissolved CO2 (ppm) from pH and KH (dKH) assuming carbonate-dominated buffering.
      */
-    fun calculateCo2DropChecker(
-        ph: Double,
-        khDkh: Double,
-    ): Co2DropCheckerResult {
+    fun calculateCo2DropChecker(ph: Double, khDkh: Double): Co2DropCheckerResult {
         val safeKh = max(0.0, khDkh)
         val clampedPh = ph.coerceIn(5.0, 9.0)
         val co2Ppm = 3.0 * safeKh * 10.0.pow(7.0 - clampedPh)
@@ -162,10 +155,7 @@ object AquariumChemistryEngine {
      * Evaluates a water test reading against a tank's target parameters, producing a 0..100 health score
      * and immediate ammonia/nitrite spike alerts.
      */
-    fun evaluateTankHealth(
-        tank: TankProfile,
-        latestLog: WaterTestLog?,
-    ): TankHealthSummary {
+    fun evaluateTankHealth(tank: TankProfile, latestLog: WaterTestLog?): TankHealthSummary {
         if (latestLog == null) {
             return TankHealthSummary(
                 score = 0,
@@ -213,10 +203,7 @@ object AquariumChemistryEngine {
     fun round2(value: Double): Double = roundScaled(value, 100.0)
 }
 
-private fun roundScaled(
-    value: Double,
-    scale: Double,
-): Double = (value * scale).roundToInt() / scale
+private fun roundScaled(value: Double, scale: Double): Double = (value * scale).roundToInt() / scale
 
 private fun buildSpikeAlerts(log: WaterTestLog): List<String> {
     val alerts = mutableListOf<String>()
@@ -248,10 +235,7 @@ private fun computeHealthScore(assessments: List<ParameterReadingAssessment>): I
     return (100 - penalty).coerceIn(0, 100)
 }
 
-private fun buildParameterAssessments(
-    tank: TankProfile,
-    log: WaterTestLog,
-): List<ParameterReadingAssessment> {
+private fun buildParameterAssessments(tank: TankProfile, log: WaterTestLog): List<ParameterReadingAssessment> {
     val list = mutableListOf<ParameterReadingAssessment>()
     list += assessThresholdMax(ParameterKind.AMMONIA, log.ammoniaPpm, 0.0, 0.25, 4.0)
     list += assessThresholdMax(ParameterKind.NITRITE, log.nitritePpm, 0.0, 0.25, 5.0)

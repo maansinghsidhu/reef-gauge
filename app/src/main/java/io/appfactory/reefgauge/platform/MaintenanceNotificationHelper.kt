@@ -45,21 +45,16 @@ object MaintenanceNotificationHelper {
         }
     }
 
-    fun canPostNotifications(context: Context): Boolean =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            ContextCompat.checkSelfPermission(
-                context,
-                Manifest.permission.POST_NOTIFICATIONS,
-            ) == PackageManager.PERMISSION_GRANTED
-        } else {
-            true
-        }
+    fun canPostNotifications(context: Context): Boolean = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.POST_NOTIFICATIONS,
+        ) == PackageManager.PERMISSION_GRANTED
+    } else {
+        true
+    }
 
-    fun showWaterChangeReminder(
-        context: Context,
-        tankName: String,
-        task: MaintenanceTask,
-    ): Boolean {
+    fun showWaterChangeReminder(context: Context, tankName: String, task: MaintenanceTask): Boolean {
         ensureChannel(context)
         if (!canPostNotifications(context)) return false
 
@@ -103,24 +98,20 @@ object MaintenanceNotificationHelper {
         taskId: String,
         notificationId: Int,
         salt: Int,
-    ): PendingIntent =
-        PendingIntent.getBroadcast(
-            context,
-            notificationId + salt,
-            Intent(context, MaintenanceActionReceiver::class.java).apply {
-                this.action = action
-                putExtra(EXTRA_TASK_ID, taskId)
-                putExtra(EXTRA_NOTIFICATION_ID, notificationId)
-            },
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-        )
+    ): PendingIntent = PendingIntent.getBroadcast(
+        context,
+        notificationId + salt,
+        Intent(context, MaintenanceActionReceiver::class.java).apply {
+            this.action = action
+            putExtra(EXTRA_TASK_ID, taskId)
+            putExtra(EXTRA_NOTIFICATION_ID, notificationId)
+        },
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
 }
 
 class MaintenanceActionReceiver : BroadcastReceiver() {
-    override fun onReceive(
-        context: Context,
-        intent: Intent,
-    ) {
+    override fun onReceive(context: Context, intent: Intent) {
         val taskId = intent.getStringExtra(MaintenanceNotificationHelper.EXTRA_TASK_ID) ?: return
         val notificationId = intent.getIntExtra(MaintenanceNotificationHelper.EXTRA_NOTIFICATION_ID, 0)
         val action = intent.action ?: return

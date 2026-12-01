@@ -76,8 +76,8 @@ fun SpeciesScreen(
                 ProFeatureGateCard(
                     title = "Livestock Compatibility Matrix (Pro)",
                     description =
-                        "Check temperature, pH, tank-size, reef-safe, and temperament conflicts " +
-                            "across all species stocked in your tank.",
+                    "Check temperature, pH, tank-size, reef-safe, and temperament conflicts " +
+                        "across all species stocked in your tank.",
                     onEnableProPreview = onEnableProPreview,
                 )
             }
@@ -127,10 +127,7 @@ fun SpeciesScreen(
 }
 
 @Composable
-private fun CompatibilityMatrixCard(
-    report: CompatibilityReport?,
-    stockedSpecies: List<SpeciesProfile>,
-) {
+private fun CompatibilityMatrixCard(report: CompatibilityReport?, stockedSpecies: List<SpeciesProfile>) {
     if (report == null) return
     Card(
         modifier = Modifier.fillMaxWidth().testTag("compatibility_matrix_card"),
@@ -170,11 +167,7 @@ private fun CompatibilityMatrixCard(
 }
 
 @Composable
-private fun SpeciesCareCard(
-    species: SpeciesProfile,
-    isStocked: Boolean,
-    onToggleStock: () -> Unit,
-) {
+private fun SpeciesCareCard(species: SpeciesProfile, isStocked: Boolean, onToggleStock: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
@@ -211,9 +204,9 @@ private fun SpeciesCareCard(
             }
             Text(
                 text =
-                    "Temp ${species.tempMinC}–${species.tempMaxC}°C · " +
-                        "pH ${species.phMin}–${species.phMax} · " +
-                        "Min ${species.minTankLiters} L · ${species.temperament.displayName}",
+                "Temp ${species.tempMinC}–${species.tempMaxC}°C · " +
+                    "pH ${species.phMin}–${species.phMax} · " +
+                    "Min ${species.minTankLiters} L · ${species.temperament.displayName}",
                 style = MonoMetricSmall,
                 color = MaterialTheme.colorScheme.primary,
             )

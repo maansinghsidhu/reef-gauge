@@ -124,9 +124,7 @@ enum class TankType(
 }
 
 @Serializable
-enum class TankShape(
-    val displayName: String,
-) {
+enum class TankShape(val displayName: String) {
     RECTANGULAR("Rectangular"),
     BOWFRONT("Bowfront"),
     CYLINDER("Cylinder"),
@@ -160,10 +158,7 @@ enum class ParameterStatus {
 }
 
 @Serializable
-enum class NitrogenCycleStage(
-    val displayName: String,
-    val progressPercent: Int,
-) {
+enum class NitrogenCycleStage(val displayName: String, val progressPercent: Int) {
     NOT_STARTED("Not Started", 5),
     AMMONIA_SPIKE("Ammonia Spike", 25),
     NITRITE_SPIKE("Nitrite Spike", 55),
@@ -172,9 +167,7 @@ enum class NitrogenCycleStage(
 }
 
 @Serializable
-enum class MaintenanceTaskType(
-    val displayName: String,
-) {
+enum class MaintenanceTaskType(val displayName: String) {
     WATER_CHANGE("Water Change"),
     FILTER_RINSE("Filter Maintenance"),
     GLASS_CLEAN("Glass & Algae"),
@@ -183,36 +176,28 @@ enum class MaintenanceTaskType(
 }
 
 @Serializable
-enum class WaterType(
-    val displayName: String,
-) {
+enum class WaterType(val displayName: String) {
     FRESHWATER("Freshwater"),
     MARINE("Marine / Reef"),
     BRACKISH("Brackish"),
 }
 
 @Serializable
-enum class Temperament(
-    val displayName: String,
-) {
+enum class Temperament(val displayName: String) {
     PEACEFUL("Peaceful"),
     SEMI_AGGRESSIVE("Semi-Aggressive"),
     AGGRESSIVE("Aggressive"),
 }
 
 @Serializable
-enum class CareLevel(
-    val displayName: String,
-) {
+enum class CareLevel(val displayName: String) {
     BEGINNER("Beginner"),
     INTERMEDIATE("Intermediate"),
     ADVANCED("Advanced"),
 }
 
 @Serializable
-enum class DosingMethod(
-    val displayName: String,
-) {
+enum class DosingMethod(val displayName: String) {
     ESTIMATIVE_INDEX("Planted EI (Weekly)"),
     PPS_PRO("Planted PPS-Pro (Daily)"),
     REEF_TWO_PART("Reef Two-Part (Ca/Alk/Mg)"),
@@ -303,12 +288,7 @@ data class SpeciesProfile(
 )
 
 @Serializable
-data class TankStockItem(
-    val id: String,
-    val tankId: String,
-    val speciesId: String,
-    val quantity: Int,
-)
+data class TankStockItem(val id: String, val tankId: String, val speciesId: String, val quantity: Int)
 
 @Serializable
 data class TankVolumeResult(
@@ -371,12 +351,7 @@ data class NitrogenCycleAssessment(
 )
 
 @Serializable
-data class DosingScheduleEntry(
-    val dayLabel: String,
-    val supplement: String,
-    val doseAmount: String,
-    val notes: String,
-)
+data class DosingScheduleEntry(val dayLabel: String, val supplement: String, val doseAmount: String, val notes: String)
 
 @Serializable
 data class DosingPlanResult(
@@ -387,11 +362,7 @@ data class DosingPlanResult(
 )
 
 @Serializable
-data class CompatibilityIssue(
-    val severity: ParameterStatus,
-    val title: String,
-    val detail: String,
-)
+data class CompatibilityIssue(val severity: ParameterStatus, val title: String, val detail: String)
 
 @Serializable
 data class CompatibilityReport(

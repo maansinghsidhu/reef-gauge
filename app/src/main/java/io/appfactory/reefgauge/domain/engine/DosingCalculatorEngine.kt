@@ -24,26 +24,26 @@ object DosingCalculatorEngine {
             headline = "Weekly EI Dosing for ${AquariumChemistryEngine.round1(safeLiters)} L",
             safetyNote = "EI relies on a mandatory 50% weekly water change to reset nutrient accumulation.",
             schedule =
-                listOf(
-                    DosingScheduleEntry(
-                        dayLabel = "Mon / Wed / Fri",
-                        supplement = "Macros (KNO3 + KH2PO4)",
-                        doseAmount = "${kno3Grams}g KNO3 + ${kh2po4Grams}g KH2PO4",
-                        notes = "Dose right after lights turn on for peak plant uptake.",
-                    ),
-                    DosingScheduleEntry(
-                        dayLabel = "Tue / Thu / Sat",
-                        supplement = "Micros (CSM+B Iron Traces)",
-                        doseAmount = "$traceMl mL liquid stock",
-                        notes = "Separate from phosphate days to avoid iron precipitation.",
-                    ),
-                    DosingScheduleEntry(
-                        dayLabel = "Sunday",
-                        supplement = "50% Reset Water Change",
-                        doseAmount = "$wcLiters L fresh dechlorinated water",
-                        notes = "Prevents excess mineral buildup; skip dosing on reset day.",
-                    ),
+            listOf(
+                DosingScheduleEntry(
+                    dayLabel = "Mon / Wed / Fri",
+                    supplement = "Macros (KNO3 + KH2PO4)",
+                    doseAmount = "${kno3Grams}g KNO3 + ${kh2po4Grams}g KH2PO4",
+                    notes = "Dose right after lights turn on for peak plant uptake.",
                 ),
+                DosingScheduleEntry(
+                    dayLabel = "Tue / Thu / Sat",
+                    supplement = "Micros (CSM+B Iron Traces)",
+                    doseAmount = "$traceMl mL liquid stock",
+                    notes = "Separate from phosphate days to avoid iron precipitation.",
+                ),
+                DosingScheduleEntry(
+                    dayLabel = "Sunday",
+                    supplement = "50% Reset Water Change",
+                    doseAmount = "$wcLiters L fresh dechlorinated water",
+                    notes = "Prevents excess mineral buildup; skip dosing on reset day.",
+                ),
+            ),
         )
     }
 
@@ -60,26 +60,26 @@ object DosingCalculatorEngine {
             headline = "Daily PPS-Pro Dosing for ${AquariumChemistryEngine.round1(safeLiters)} L",
             safetyNote = "Lean daily dosing minimizes water-change frequency while preventing nutrient spikes.",
             schedule =
-                listOf(
-                    DosingScheduleEntry(
-                        dayLabel = "Daily (AM)",
-                        supplement = "PPS-Pro Macro Solution",
-                        doseAmount = "$dailyMl mL / day",
-                        notes = "Supplies ~1 ppm NO3, 0.1 ppm PO4, 1.3 ppm K daily.",
-                    ),
-                    DosingScheduleEntry(
-                        dayLabel = "Daily (AM)",
-                        supplement = "PPS-Pro Micro Trace Solution",
-                        doseAmount = "$dailyMl mL / day",
-                        notes = "Dose in high-flow return area when lights power on.",
-                    ),
-                    DosingScheduleEntry(
-                        dayLabel = "Weekly / Biweekly",
-                        supplement = "25% Maintenance Water Change",
-                        doseAmount = "$wcLiters L",
-                        notes = "Optional light reset to keep TDS stable.",
-                    ),
+            listOf(
+                DosingScheduleEntry(
+                    dayLabel = "Daily (AM)",
+                    supplement = "PPS-Pro Macro Solution",
+                    doseAmount = "$dailyMl mL / day",
+                    notes = "Supplies ~1 ppm NO3, 0.1 ppm PO4, 1.3 ppm K daily.",
                 ),
+                DosingScheduleEntry(
+                    dayLabel = "Daily (AM)",
+                    supplement = "PPS-Pro Micro Trace Solution",
+                    doseAmount = "$dailyMl mL / day",
+                    notes = "Dose in high-flow return area when lights power on.",
+                ),
+                DosingScheduleEntry(
+                    dayLabel = "Weekly / Biweekly",
+                    supplement = "25% Maintenance Water Change",
+                    doseAmount = "$wcLiters L",
+                    notes = "Optional light reset to keep TDS stable.",
+                ),
+            ),
         )
     }
 
@@ -121,11 +121,11 @@ object DosingCalculatorEngine {
                 dayLabel = if (caDays == 1) "Single Dose" else "Split over $caDays days",
                 supplement = "Part 1: Calcium Chloride",
                 doseAmount =
-                    if (deltaCa <= 0.0) {
-                        "0 mL (At target)"
-                    } else {
-                        "$totalCaMl mL total (${AquariumChemistryEngine.round1(totalCaMl / caDays)} mL/day)"
-                    },
+                if (deltaCa <= 0.0) {
+                    "0 mL (At target)"
+                } else {
+                    "$totalCaMl mL total (${AquariumChemistryEngine.round1(totalCaMl / caDays)} mL/day)"
+                },
                 notes = "Max safe rise: 50 ppm Ca/day. Dose 15 min apart from Alkalinity.",
             )
         schedule +=
@@ -133,11 +133,11 @@ object DosingCalculatorEngine {
                 dayLabel = if (alkDays == 1) "Single Dose" else "Split over $alkDays days",
                 supplement = "Part 2: Soda Ash (Alk)",
                 doseAmount =
-                    if (deltaAlk <= 0.0) {
-                        "0 mL (At target)"
-                    } else {
-                        "$totalAlkMl mL total (${AquariumChemistryEngine.round1(totalAlkMl / alkDays)} mL/day)"
-                    },
+                if (deltaAlk <= 0.0) {
+                    "0 mL (At target)"
+                } else {
+                    "$totalAlkMl mL total (${AquariumChemistryEngine.round1(totalAlkMl / alkDays)} mL/day)"
+                },
                 notes = "Max safe rise: 1.0 dKH/day to prevent SPS tissue necrosis & pH shock.",
             )
         schedule +=
@@ -145,11 +145,11 @@ object DosingCalculatorEngine {
                 dayLabel = if (mgDays == 1) "Single Dose" else "Split over $mgDays days",
                 supplement = "Part 3: Magnesium Mix",
                 doseAmount =
-                    if (deltaMg <= 0.0) {
-                        "0 mL (At target)"
-                    } else {
-                        "$totalMgMl mL total (${AquariumChemistryEngine.round1(totalMgMl / mgDays)} mL/day)"
-                    },
+                if (deltaMg <= 0.0) {
+                    "0 mL (At target)"
+                } else {
+                    "$totalMgMl mL total (${AquariumChemistryEngine.round1(totalMgMl / mgDays)} mL/day)"
+                },
                 notes = "Max safe rise: 100 ppm Mg/day. Stabilizes Ca/Alk balance.",
             )
 

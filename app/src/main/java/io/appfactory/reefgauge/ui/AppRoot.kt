@@ -52,11 +52,7 @@ import io.appfactory.reefgauge.ui.sheets.RestoreBackupDialog
 import io.appfactory.reefgauge.ui.state.ReefGaugeUiState
 import io.appfactory.reefgauge.ui.state.ReefGaugeViewModel
 
-private enum class ReefTab(
-    val label: String,
-    val icon: ImageVector,
-    val tag: String,
-) {
+private enum class ReefTab(val label: String, val icon: ImageVector, val tag: String) {
     DASHBOARD("Tank", Icons.Filled.WaterDrop, "nav_dashboard"),
     CALCULATORS("Cycle", Icons.Filled.Calculate, "nav_calculators"),
     SPECIES("Species", Icons.Filled.Pets, "nav_species"),
@@ -92,11 +88,7 @@ data class AppRootActions(
 )
 
 @Composable
-fun AppRoot(
-    viewModel: ReefGaugeViewModel,
-    initialShortcutAction: String? = null,
-    modifier: Modifier = Modifier,
-) {
+fun AppRoot(viewModel: ReefGaugeViewModel, initialShortcutAction: String? = null, modifier: Modifier = Modifier) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val actions =
         remember(viewModel) {
@@ -207,10 +199,7 @@ fun AppRootContent(
 }
 
 @Composable
-private fun ReefGaugeLogFab(
-    visible: Boolean,
-    onClick: () -> Unit,
-) {
+private fun ReefGaugeLogFab(visible: Boolean, onClick: () -> Unit) {
     if (!visible) return
     ExtendedFloatingActionButton(
         onClick = onClick,
@@ -221,11 +210,7 @@ private fun ReefGaugeLogFab(
 }
 
 @Composable
-private fun ShortcutHandlerEffect(
-    action: String?,
-    onOpenLogTest: () -> Unit,
-    onOpenDosingCalc: () -> Unit,
-) {
+private fun ShortcutHandlerEffect(action: String?, onOpenLogTest: () -> Unit, onOpenDosingCalc: () -> Unit) {
     LaunchedEffect(action) {
         when (action) {
             MaintenanceNotificationHelper.ACTION_LOG_TEST -> onOpenLogTest()
@@ -251,10 +236,7 @@ private fun ReefGaugeTopBar(isPro: Boolean) {
 }
 
 @Composable
-private fun ReefGaugeBottomBar(
-    selectedTabIndex: Int,
-    onSelectTab: (Int) -> Unit,
-) {
+private fun ReefGaugeBottomBar(selectedTabIndex: Int, onSelectTab: (Int) -> Unit) {
     NavigationBar {
         ReefTab.entries.forEachIndexed { idx, tab ->
             NavigationBarItem(

@@ -27,27 +27,26 @@ object SpeciesCatalog {
         careLevel: CareLevel,
         diet: String,
         notes: String,
-    ): SpeciesProfile =
-        SpeciesProfile(
-            id = id,
-            commonName = commonName,
-            scientificName = scientificName,
-            waterType = waterType,
-            category = category,
-            tempMinC = tempMinC,
-            tempMaxC = tempMaxC,
-            phMin = phMin,
-            phMax = phMax,
-            ghMin = ghMin,
-            ghMax = ghMax,
-            minTankLiters = minTankLiters,
-            temperament = temperament,
-            reefSafe = reefSafe,
-            schoolingMin = schoolingMin,
-            careLevel = careLevel,
-            diet = diet,
-            notes = notes,
-        )
+    ): SpeciesProfile = SpeciesProfile(
+        id = id,
+        commonName = commonName,
+        scientificName = scientificName,
+        waterType = waterType,
+        category = category,
+        tempMinC = tempMinC,
+        tempMaxC = tempMaxC,
+        phMin = phMin,
+        phMax = phMax,
+        ghMin = ghMin,
+        ghMax = ghMax,
+        minTankLiters = minTankLiters,
+        temperament = temperament,
+        reefSafe = reefSafe,
+        schoolingMin = schoolingMin,
+        careLevel = careLevel,
+        diet = diet,
+        notes = notes,
+    )
 
     private val freshwaterCommunity: List<SpeciesProfile> =
         listOf(
@@ -1761,10 +1760,7 @@ object SpeciesCatalog {
 
     fun findById(id: String): SpeciesProfile? = allSpecies.find { it.id == id }
 
-    fun search(
-        query: String,
-        waterType: WaterType? = null,
-    ): List<SpeciesProfile> {
+    fun search(query: String, waterType: WaterType? = null): List<SpeciesProfile> {
         val trimmed = query.trim().lowercase()
         return allSpecies.filter { profile ->
             val matchesWater = waterType == null || profile.waterType == waterType

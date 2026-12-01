@@ -106,8 +106,8 @@ fun CalculatorsScreen(
                         ProFeatureGateCard(
                             title = "Pro Dosing & Advanced Chemistry",
                             description =
-                                "Unlock Planted EI / PPS-Pro fertilizer schedules, Reef Two-Part " +
-                                    "Ca/Alk/Mg dosing, Toxic Free-Ammonia (NH3), and CO2 Drop-Checker calculators.",
+                            "Unlock Planted EI / PPS-Pro fertilizer schedules, Reef Two-Part " +
+                                "Ca/Alk/Mg dosing, Toxic Free-Ammonia (NH3), and CO2 Drop-Checker calculators.",
                             onEnableProPreview = onEnableProPreview,
                         )
                     }
@@ -175,11 +175,11 @@ private fun NitrogenCyclePanel(assessment: NitrogenCycleAssessment?) {
             }
             Text(
                 text =
-                    if (assessment.estimatedDaysRemaining == 0) {
-                        "Cycle complete — ready for steady stocking."
-                    } else {
-                        "Estimated ~${assessment.estimatedDaysRemaining} days remaining."
-                    },
+                if (assessment.estimatedDaysRemaining == 0) {
+                    "Cycle complete — ready for steady stocking."
+                } else {
+                    "Estimated ~${assessment.estimatedDaysRemaining} days remaining."
+                },
                 style = MonoMetricSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -254,10 +254,7 @@ private fun TankVolumeCalculatorPanel() {
 }
 
 @Composable
-private fun VolumeResultSummary(
-    result: io.appfactory.reefgauge.domain.model.TankVolumeResult,
-    wcPct: String,
-) {
+private fun VolumeResultSummary(result: io.appfactory.reefgauge.domain.model.TankVolumeResult, wcPct: String) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         MetricChipBox(
             label = "Net Water (L)",
@@ -274,9 +271,9 @@ private fun VolumeResultSummary(
     }
     Text(
         text =
-            "Gross: ${result.grossLiters} L · Substrate displaced: ${result.substrateLiters} L · " +
-                "Water change (${wcPct.ifBlank { "0" }}%): ${result.waterChangeLiters} L " +
-                "(${result.waterChangeUsGallons} gal)",
+        "Gross: ${result.grossLiters} L · Substrate displaced: ${result.substrateLiters} L · " +
+            "Water change (${wcPct.ifBlank { "0" }}%): ${result.waterChangeLiters} L " +
+            "(${result.waterChangeUsGallons} gal)",
         style = MonoMetricSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )

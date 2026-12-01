@@ -19,17 +19,13 @@ object BackupAndReportEngine {
 
     fun encodeBackup(payload: ReefGaugeBackupPayload): String = json.encodeToString(payload)
 
-    fun decodeBackup(rawJson: String): Result<ReefGaugeBackupPayload> =
-        runCatching {
-            val decoded = json.decodeFromString<ReefGaugeBackupPayload>(rawJson)
-            require(decoded.schemaVersion >= 1) { "Unsupported backup schema version." }
-            decoded
-        }
+    fun decodeBackup(rawJson: String): Result<ReefGaugeBackupPayload> = runCatching {
+        val decoded = json.decodeFromString<ReefGaugeBackupPayload>(rawJson)
+        require(decoded.schemaVersion >= 1) { "Unsupported backup schema version." }
+        decoded
+    }
 
-    fun exportWaterHistoryCsv(
-        tank: TankProfile,
-        logs: List<WaterTestLog>,
-    ): String {
+    fun exportWaterHistoryCsv(tank: TankProfile, logs: List<WaterTestLog>): String {
         val formatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME.withZone(ZoneOffset.UTC)
         val header =
             "timestamp_utc,tank_name,nh3_ppm,no2_ppm,no3_ppm,ph,kh_dkh,gh_dgh," +

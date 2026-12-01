@@ -17,13 +17,12 @@ class PlatformAiAdvisorRepository : AiAdvisorRepository {
         tank: TankProfile,
         recentLogs: List<WaterTestLog>,
         stockedSpecies: List<SpeciesProfile>,
-    ): AdvisorReport =
-        OfflineChemistryAdvisorEngine.analyze(
-            tank = tank,
-            recentLogs = recentLogs,
-            stockedSpecies = stockedSpecies,
-            sourceLabel = providerLabel,
-        )
+    ): AdvisorReport = OfflineChemistryAdvisorEngine.analyze(
+        tank = tank,
+        recentLogs = recentLogs,
+        stockedSpecies = stockedSpecies,
+        sourceLabel = providerLabel,
+    )
 }
 
 object PlatformFactories {

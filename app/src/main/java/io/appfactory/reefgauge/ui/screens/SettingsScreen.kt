@@ -103,11 +103,7 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun TierPreviewCard(
-    tier: AppTier,
-    sourceLabel: String,
-    onSetTier: (AppTier) -> Unit,
-) {
+private fun TierPreviewCard(tier: AppTier, sourceLabel: String, onSetTier: (AppTier) -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
@@ -117,8 +113,8 @@ private fun TierPreviewCard(
             Text("Tier Preview (Zero Billing)", style = MaterialTheme.typography.titleMedium)
             Text(
                 text =
-                    "Test both Free and Pro features locally before Google Play Billing is enabled " +
-                        "(BILLING_ENABLED=${BuildConfig.BILLING_ENABLED}, Source=$sourceLabel).",
+                "Test both Free and Pro features locally before Google Play Billing is enabled " +
+                    "(BILLING_ENABLED=${BuildConfig.BILLING_ENABLED}, Source=$sourceLabel).",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -201,12 +197,7 @@ private fun UnitsAndAppearanceCard(
 }
 
 @Composable
-private fun ToggleRow(
-    title: String,
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-    tag: String,
-) {
+private fun ToggleRow(title: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit, tag: String) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -276,11 +267,7 @@ private fun BackupAndAlertsCard(
 }
 
 @Composable
-private fun AccountAndDistributionCard(
-    accountState: AccountState,
-    onSignIn: () -> Unit,
-    onSignOut: () -> Unit,
-) {
+private fun AccountAndDistributionCard(accountState: AccountState, onSignIn: () -> Unit, onSignOut: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),

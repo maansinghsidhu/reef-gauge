@@ -28,15 +28,14 @@ abstract class ReefGaugeDatabase : RoomDatabase() {
         @Volatile
         private var instance: ReefGaugeDatabase? = null
 
-        fun getInstance(context: Context): ReefGaugeDatabase =
-            instance ?: synchronized(this) {
-                instance ?: Room
-                    .databaseBuilder(
-                        context.applicationContext,
-                        ReefGaugeDatabase::class.java,
-                        "reefgauge.db",
-                    ).build()
-                    .also { instance = it }
-            }
+        fun getInstance(context: Context): ReefGaugeDatabase = instance ?: synchronized(this) {
+            instance ?: Room
+                .databaseBuilder(
+                    context.applicationContext,
+                    ReefGaugeDatabase::class.java,
+                    "reefgauge.db",
+                ).build()
+                .also { instance = it }
+        }
     }
 }

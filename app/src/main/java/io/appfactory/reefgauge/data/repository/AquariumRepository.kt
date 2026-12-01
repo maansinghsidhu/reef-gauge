@@ -19,9 +19,7 @@ import java.util.UUID
 private const val DAY_MS = 86_400_000L
 
 @Suppress("TooManyFunctions")
-class AquariumRepository(
-    private val database: ReefGaugeDatabase,
-) {
+class AquariumRepository(private val database: ReefGaugeDatabase) {
     val tanks: Flow<List<TankProfile>> =
         database.tankDao().observeAll().map { list -> list.map { it.toDomain() } }
 
@@ -74,10 +72,7 @@ class AquariumRepository(
         database.waterTestDao().deleteById(logId)
     }
 
-    suspend fun markTaskDone(
-        taskId: String,
-        nowEpochMs: Long = System.currentTimeMillis(),
-    ) {
+    suspend fun markTaskDone(taskId: String, nowEpochMs: Long = System.currentTimeMillis()) {
         val existing = database.maintenanceTaskDao().getById(taskId) ?: return
         val updated = existing.copy(lastDoneEpochMs = nowEpochMs, snoozedUntilEpochMs = 0L)
         database.maintenanceTaskDao().upsert(updated)
@@ -88,21 +83,13 @@ class AquariumRepository(
         }
     }
 
-    suspend fun snoozeTask(
-        taskId: String,
-        days: Int = 1,
-        nowEpochMs: Long = System.currentTimeMillis(),
-    ) {
+    suspend fun snoozeTask(taskId: String, days: Int = 1, nowEpochMs: Long = System.currentTimeMillis()) {
         val existing = database.maintenanceTaskDao().getById(taskId) ?: return
         val updated = existing.copy(snoozedUntilEpochMs = nowEpochMs + (days.toLong() * DAY_MS))
         database.maintenanceTaskDao().upsert(updated)
     }
 
-    suspend fun addStockItem(
-        tankId: String,
-        speciesId: String,
-        quantity: Int = 1,
-    ) {
+    suspend fun addStockItem(tankId: String, speciesId: String, quantity: Int = 1) {
         val item =
             TankStockItem(
                 id = "stock-$tankId-$speciesId",
@@ -192,48 +179,44 @@ private fun buildStarterSeed(nowEpochMs: Long): StarterSeed {
     return StarterSeed(tank, tests, tasks, stock)
 }
 
-private fun buildStarterTests(
-    tankId: String,
-    nowEpochMs: Long,
-): List<WaterTestLog> =
-    listOf(
-        WaterTestLog(
-            id = "log-seed-1",
-            tankId = tankId,
-            timestampEpochMs = nowEpochMs - (14L * DAY_MS),
-            ammoniaPpm = 0.5,
-            nitritePpm = 0.25,
-            nitratePpm = 5.0,
-            ph = 6.8,
-            khDkh = 4.0,
-            ghDgh = 6.0,
-            tempC = 24.5,
-            notes = "Mid-cycle check",
-        ),
-        WaterTestLog(
-            id = "log-seed-2",
-            tankId = tankId,
-            timestampEpochMs = nowEpochMs - (7L * DAY_MS),
-            ammoniaPpm = 0.0,
-            nitritePpm = 0.1,
-            nitratePpm = 12.0,
-            ph = 6.7,
-            khDkh = 4.0,
-            ghDgh = 6.0,
-            tempC = 24.6,
-            notes = "Nitrite clearing",
-        ),
-        WaterTestLog(
-            id = "log-seed-3",
-            tankId = tankId,
-            timestampEpochMs = nowEpochMs - (1L * DAY_MS),
-            ammoniaPpm = 0.0,
-            nitritePpm = 0.0,
-            nitratePpm = 15.0,
-            ph = 6.6,
-            khDkh = 4.0,
-            ghDgh = 6.0,
-            tempC = 24.5,
-            notes = "Cycled & stable",
-        ),
-    )
+private fun buildStarterTests(tankId: String, nowEpochMs: Long): List<WaterTestLog> = listOf(
+    WaterTestLog(
+        id = "log-seed-1",
+        tankId = tankId,
+        timestampEpochMs = nowEpochMs - (14L * DAY_MS),
+        ammoniaPpm = 0.5,
+        nitritePpm = 0.25,
+        nitratePpm = 5.0,
+        ph = 6.8,
+        khDkh = 4.0,
+        ghDgh = 6.0,
+        tempC = 24.5,
+        notes = "Mid-cycle check",
+    ),
+    WaterTestLog(
+        id = "log-seed-2",
+        tankId = tankId,
+        timestampEpochMs = nowEpochMs - (7L * DAY_MS),
+        ammoniaPpm = 0.0,
+        nitritePpm = 0.1,
+        nitratePpm = 12.0,
+        ph = 6.7,
+        khDkh = 4.0,
+        ghDgh = 6.0,
+        tempC = 24.6,
+        notes = "Nitrite clearing",
+    ),
+    WaterTestLog(
+        id = "log-seed-3",
+        tankId = tankId,
+        timestampEpochMs = nowEpochMs - (1L * DAY_MS),
+        ammoniaPpm = 0.0,
+        nitritePpm = 0.0,
+        nitratePpm = 15.0,
+        ph = 6.6,
+        khDkh = 4.0,
+        ghDgh = 6.0,
+        tempC = 24.5,
+        notes = "Cycled & stable",
+    ),
+)

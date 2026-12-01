@@ -41,10 +41,7 @@ import kotlinx.coroutines.launch
 import kotlin.math.max
 
 class TankHealthWidget : GlanceAppWidget() {
-    override suspend fun provideGlance(
-        context: Context,
-        id: GlanceId,
-    ) {
+    override suspend fun provideGlance(context: Context, id: GlanceId) {
         val db = ReefGaugeDatabase.getInstance(context)
         val prefs = UserPreferencesRepository(context).current()
         val tanks = db.tankDao().getAll().map { it.toDomain() }
@@ -75,11 +72,11 @@ private fun TankHealthWidgetContent(
     val openIntent = Intent(context, MainActivity::class.java)
     Column(
         modifier =
-            GlanceModifier
-                .fillMaxSize()
-                .background(GlanceTheme.colors.widgetBackground)
-                .clickable(actionStartActivity(openIntent))
-                .padding(14.dp),
+        GlanceModifier
+            .fillMaxSize()
+            .background(GlanceTheme.colors.widgetBackground)
+            .clickable(actionStartActivity(openIntent))
+            .padding(14.dp),
     ) {
         Text(
             text = "REEFGAUGE · TANK HEALTH",
@@ -100,10 +97,7 @@ private fun TankHealthWidgetContent(
 }
 
 @Composable
-private fun WidgetTankHeaderRow(
-    tank: TankProfile,
-    health: TankHealthSummary?,
-) {
+private fun WidgetTankHeaderRow(tank: TankProfile, health: TankHealthSummary?) {
     Row(
         modifier = GlanceModifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -128,10 +122,7 @@ private fun WidgetTankHeaderRow(
 }
 
 @Composable
-private fun WidgetReadoutAndNextWc(
-    tank: TankProfile,
-    latestLog: WaterTestLog?,
-) {
+private fun WidgetReadoutAndNextWc(tank: TankProfile, latestLog: WaterTestLog?) {
     val readout =
         if (latestLog != null) {
             "NH3 ${latestLog.ammoniaPpm} · NO2 ${latestLog.nitritePpm} · " +

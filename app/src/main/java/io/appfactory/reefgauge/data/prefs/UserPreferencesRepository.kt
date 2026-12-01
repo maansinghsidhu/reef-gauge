@@ -23,9 +23,7 @@ data class UserPreferences(
     val onboardingDismissed: Boolean = false,
 )
 
-class UserPreferencesRepository(
-    private val dataStore: DataStore<Preferences>,
-) {
+class UserPreferencesRepository(private val dataStore: DataStore<Preferences>) {
     constructor(context: Context) : this(context.userPrefsDataStore)
 
     private val activeTankIdKey = stringPreferencesKey("active_tank_id")
@@ -42,9 +40,9 @@ class UserPreferencesRepository(
                 useFahrenheit = prefs[useFahrenheitKey] ?: false,
                 useGallons = prefs[useGallonsKey] ?: false,
                 themeMode =
-                    runCatching {
-                        ThemeMode.valueOf(prefs[themeModeKey] ?: ThemeMode.SYSTEM.name)
-                    }.getOrDefault(ThemeMode.SYSTEM),
+                runCatching {
+                    ThemeMode.valueOf(prefs[themeModeKey] ?: ThemeMode.SYSTEM.name)
+                }.getOrDefault(ThemeMode.SYSTEM),
                 dynamicColor = prefs[dynamicColorKey] ?: false,
                 onboardingDismissed = prefs[onboardingDismissedKey] ?: false,
             )

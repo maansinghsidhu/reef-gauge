@@ -171,10 +171,7 @@ private fun EmptyLogsCard() {
 }
 
 @Composable
-private fun OnboardingWelcomeCard(
-    onDismiss: () -> Unit,
-    onLogFirstTest: () -> Unit,
-) {
+private fun OnboardingWelcomeCard(onDismiss: () -> Unit, onLogFirstTest: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth().testTag("onboarding_banner"),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
@@ -207,8 +204,8 @@ private fun OnboardingWelcomeCard(
             }
             Text(
                 text =
-                    "100% offline aquarium logbook with colorimetric safe-zone gauges, " +
-                        "nitrogen-cycle tracking, 84 species care cards, and zero subscriptions.",
+                "100% offline aquarium logbook with colorimetric safe-zone gauges, " +
+                    "nitrogen-cycle tracking, 84 species care cards, and zero subscriptions.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
             )
@@ -394,10 +391,7 @@ private fun SafeZoneGaugeCard(
 }
 
 @Composable
-private fun TrendSparklineCard(
-    logs: List<WaterTestLog>,
-    selectedKind: ParameterKind,
-) {
+private fun TrendSparklineCard(logs: List<WaterTestLog>, selectedKind: ParameterKind) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
@@ -416,11 +410,7 @@ private fun TrendSparklineCard(
 }
 
 @Composable
-private fun MaintenanceTaskCard(
-    task: MaintenanceTask,
-    onMarkDone: () -> Unit,
-    onSnooze: () -> Unit,
-) {
+private fun MaintenanceTaskCard(task: MaintenanceTask, onMarkDone: () -> Unit, onSnooze: () -> Unit) {
     val now = System.currentTimeMillis()
     val effectiveBase = max(task.lastDoneEpochMs, task.snoozedUntilEpochMs - (task.intervalDays * 86_400_000L))
     val daysElapsed = ((now - effectiveBase) / 86_400_000L).toInt().coerceAtLeast(0)
@@ -488,11 +478,7 @@ private fun MaintenanceTaskCard(
 }
 
 @Composable
-private fun WaterTestLogRow(
-    log: WaterTestLog,
-    useFahrenheit: Boolean,
-    onDelete: () -> Unit,
-) {
+private fun WaterTestLogRow(log: WaterTestLog, useFahrenheit: Boolean, onDelete: () -> Unit) {
     val dateLabel =
         DateTimeFormatter
             .ofPattern("MMM d, HH:mm")
@@ -556,8 +542,8 @@ private fun WaterTestLogRow(
             }
             Text(
                 text =
-                    "KH ${log.khDkh} dKH · GH ${log.ghDgh} dGH · $tempLabel" +
-                        if (log.notes.isNotBlank()) " · ${log.notes}" else "",
+                "KH ${log.khDkh} dKH · GH ${log.ghDgh} dGH · $tempLabel" +
+                    if (log.notes.isNotBlank()) " · ${log.notes}" else "",
                 style = MonoMetricSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 2,

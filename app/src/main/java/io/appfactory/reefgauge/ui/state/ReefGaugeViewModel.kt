@@ -381,20 +381,16 @@ class ReefGaugeViewModel(
         val backupJson: String?,
     )
 
-    class Factory(
-        private val appContext: Context,
-        private val container: AppContainer,
-    ) : ViewModelProvider.Factory {
+    class Factory(private val appContext: Context, private val container: AppContainer) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
-        override fun <T : ViewModel> create(modelClass: Class<T>): T =
-            ReefGaugeViewModel(
-                appContext = appContext,
-                repository = container.aquariumRepository,
-                preferencesRepository = container.preferencesRepository,
-                entitlementRepository = container.entitlementRepository,
-                accountAuthRepository = container.accountAuthRepository,
-                aiAdvisorRepository = container.aiAdvisorRepository,
-                reportExportManager = container.reportExportManager,
-            ) as T
+        override fun <T : ViewModel> create(modelClass: Class<T>): T = ReefGaugeViewModel(
+            appContext = appContext,
+            repository = container.aquariumRepository,
+            preferencesRepository = container.preferencesRepository,
+            entitlementRepository = container.entitlementRepository,
+            accountAuthRepository = container.accountAuthRepository,
+            aiAdvisorRepository = container.aiAdvisorRepository,
+            reportExportManager = container.reportExportManager,
+        ) as T
     }
 }

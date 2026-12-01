@@ -15,9 +15,7 @@ import io.appfactory.reefgauge.domain.model.WaterTestLog
  * Play-flavor Firebase AI Logic (Gemini) advisor with deterministic local preview fallback
  * when `src/play/google-services.json` is not yet provisioned or the device is offline.
  */
-class PlatformAiAdvisorRepository(
-    private val context: Context,
-) : AiAdvisorRepository {
+class PlatformAiAdvisorRepository(private val context: Context) : AiAdvisorRepository {
     private val isFirebaseReady: Boolean
         get() = runCatching { FirebaseApp.getApps(context).isNotEmpty() }.getOrDefault(false)
 

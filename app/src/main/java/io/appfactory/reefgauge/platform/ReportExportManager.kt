@@ -17,9 +17,7 @@ import java.time.Instant
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 
-class ReportExportManager(
-    private val context: Context,
-) {
+class ReportExportManager(private val context: Context) {
     private fun exportDir(): File = File(context.cacheDir, "exports").apply { mkdirs() }
 
     fun writeBackupJsonFile(rawJson: String): File {
@@ -28,10 +26,7 @@ class ReportExportManager(
         return file
     }
 
-    fun writeWaterHistoryCsv(
-        tank: TankProfile,
-        logs: List<WaterTestLog>,
-    ): File {
+    fun writeWaterHistoryCsv(tank: TankProfile, logs: List<WaterTestLog>): File {
         val safeSlug =
             tank.name
                 .lowercase()
@@ -43,10 +38,7 @@ class ReportExportManager(
         return file
     }
 
-    fun writeTankCarePdf(
-        tank: TankProfile,
-        logs: List<WaterTestLog>,
-    ): File {
+    fun writeTankCarePdf(tank: TankProfile, logs: List<WaterTestLog>): File {
         val safeSlug =
             tank.name
                 .lowercase()
@@ -124,11 +116,7 @@ class ReportExportManager(
         return file
     }
 
-    fun shareFile(
-        file: File,
-        mimeType: String,
-        chooserTitle: String,
-    ) {
+    fun shareFile(file: File, mimeType: String, chooserTitle: String) {
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
         val intent =
             Intent(Intent.ACTION_SEND).apply {

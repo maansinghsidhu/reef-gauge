@@ -15,10 +15,7 @@ object SpeciesCompatibilityEngine {
     /**
      * Evaluates compatibility across a list of livestock species for a given tank profile.
      */
-    fun evaluate(
-        tank: TankProfile,
-        speciesList: List<SpeciesProfile>,
-    ): CompatibilityReport {
+    fun evaluate(tank: TankProfile, speciesList: List<SpeciesProfile>): CompatibilityReport {
         if (speciesList.isEmpty()) {
             return CompatibilityReport(
                 overallStatus = ParameterStatus.OPTIMAL,
@@ -91,8 +88,8 @@ object SpeciesCompatibilityEngine {
                     severity = ParameterStatus.DANGER,
                     title = "${sp.commonName} mismatches tank water",
                     detail =
-                        "${sp.commonName} requires ${sp.waterType.displayName}, " +
-                            "but ${tank.name} is ${tank.tankType.displayName}.",
+                    "${sp.commonName} requires ${sp.waterType.displayName}, " +
+                        "but ${tank.name} is ${tank.tankType.displayName}.",
                 )
         }
         if (isReefTank) {
@@ -111,16 +108,13 @@ object SpeciesCompatibilityEngine {
                     severity = ParameterStatus.DANGER,
                     title = "Tank too small for ${sp.commonName}",
                     detail =
-                        "Requires at least ${sp.minTankLiters} L; current tank is " +
-                            "${AquariumChemistryEngine.round1(tank.volumeLiters)} L.",
+                    "Requires at least ${sp.minTankLiters} L; current tank is " +
+                        "${AquariumChemistryEngine.round1(tank.volumeLiters)} L.",
                 )
         }
     }
 
-    private fun checkTempOverlap(
-        speciesList: List<SpeciesProfile>,
-        issues: MutableList<CompatibilityIssue>,
-    ): String {
+    private fun checkTempOverlap(speciesList: List<SpeciesProfile>, issues: MutableList<CompatibilityIssue>): String {
         val overlapMin = speciesList.maxOf { it.tempMinC }
         val overlapMax = speciesList.minOf { it.tempMaxC }
         return if (overlapMin <= overlapMax) {
@@ -133,17 +127,14 @@ object SpeciesCompatibilityEngine {
                     severity = ParameterStatus.DANGER,
                     title = "Temperature Range Mismatch",
                     detail =
-                        "No overlapping temperature band across selected species " +
-                            "(min $overlapMin°C > max $overlapMax°C).",
+                    "No overlapping temperature band across selected species " +
+                        "(min $overlapMin°C > max $overlapMax°C).",
                 )
             "No overlap"
         }
     }
 
-    private fun checkPhOverlap(
-        speciesList: List<SpeciesProfile>,
-        issues: MutableList<CompatibilityIssue>,
-    ): String {
+    private fun checkPhOverlap(speciesList: List<SpeciesProfile>, issues: MutableList<CompatibilityIssue>): String {
         val overlapMin = speciesList.maxOf { it.phMin }
         val overlapMax = speciesList.minOf { it.phMax }
         return if (overlapMin <= overlapMax) {
@@ -159,10 +150,7 @@ object SpeciesCompatibilityEngine {
         }
     }
 
-    private fun checkTemperament(
-        speciesList: List<SpeciesProfile>,
-        issues: MutableList<CompatibilityIssue>,
-    ) {
+    private fun checkTemperament(speciesList: List<SpeciesProfile>, issues: MutableList<CompatibilityIssue>) {
         val hasAggressive = speciesList.any { it.temperament == Temperament.AGGRESSIVE }
         val hasPeaceful = speciesList.any { it.temperament == Temperament.PEACEFUL }
         if (hasAggressive && hasPeaceful) {

@@ -36,11 +36,7 @@ import java.util.UUID
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LogWaterTestSheet(
-    tank: TankProfile,
-    onDismiss: () -> Unit,
-    onSave: (WaterTestLog) -> Unit,
-) {
+fun LogWaterTestSheet(tank: TankProfile, onDismiss: () -> Unit, onSave: (WaterTestLog) -> Unit) {
     val defaultPh = ((tank.targetPhMin + tank.targetPhMax) / 2.0).toString()
     var nh3 by rememberSaveable { mutableStateOf("0.0") }
     var no2 by rememberSaveable { mutableStateOf("0.0") }
@@ -58,11 +54,11 @@ fun LogWaterTestSheet(
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
             modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .imePadding()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp, vertical = 8.dp),
+            Modifier
+                .fillMaxWidth()
+                .imePadding()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text("Log Water Test · ${tank.name}", style = MaterialTheme.typography.titleLarge)
@@ -132,27 +128,23 @@ private data class LogTestValues(
     val notes: String,
 )
 
-private fun buildWaterTestLog(
-    tank: TankProfile,
-    v: LogTestValues,
-): WaterTestLog =
-    WaterTestLog(
-        id = UUID.randomUUID().toString(),
-        tankId = tank.id,
-        timestampEpochMs = System.currentTimeMillis(),
-        ammoniaPpm = v.nh3.toDoubleOrNull() ?: 0.0,
-        nitritePpm = v.no2.toDoubleOrNull() ?: 0.0,
-        nitratePpm = v.no3.toDoubleOrNull() ?: 0.0,
-        ph = v.ph.toDoubleOrNull() ?: 7.0,
-        khDkh = v.kh.toDoubleOrNull() ?: 4.0,
-        ghDgh = v.gh.toDoubleOrNull() ?: 6.0,
-        tempC = v.tempC.toDoubleOrNull() ?: 25.0,
-        salinitySg = if (tank.tankType.isMarine) v.salinitySg.toDoubleOrNull() else null,
-        calciumPpm = if (tank.tankType.isMarine) v.caPpm.toDoubleOrNull() else null,
-        alkalinityDkh = if (tank.tankType.isMarine) v.alkDkh.toDoubleOrNull() else null,
-        magnesiumPpm = if (tank.tankType.isMarine) v.mgPpm.toDoubleOrNull() else null,
-        notes = v.notes.trim(),
-    )
+private fun buildWaterTestLog(tank: TankProfile, v: LogTestValues): WaterTestLog = WaterTestLog(
+    id = UUID.randomUUID().toString(),
+    tankId = tank.id,
+    timestampEpochMs = System.currentTimeMillis(),
+    ammoniaPpm = v.nh3.toDoubleOrNull() ?: 0.0,
+    nitritePpm = v.no2.toDoubleOrNull() ?: 0.0,
+    nitratePpm = v.no3.toDoubleOrNull() ?: 0.0,
+    ph = v.ph.toDoubleOrNull() ?: 7.0,
+    khDkh = v.kh.toDoubleOrNull() ?: 4.0,
+    ghDgh = v.gh.toDoubleOrNull() ?: 6.0,
+    tempC = v.tempC.toDoubleOrNull() ?: 25.0,
+    salinitySg = if (tank.tankType.isMarine) v.salinitySg.toDoubleOrNull() else null,
+    calciumPpm = if (tank.tankType.isMarine) v.caPpm.toDoubleOrNull() else null,
+    alkalinityDkh = if (tank.tankType.isMarine) v.alkDkh.toDoubleOrNull() else null,
+    magnesiumPpm = if (tank.tankType.isMarine) v.mgPpm.toDoubleOrNull() else null,
+    notes = v.notes.trim(),
+)
 
 @Composable
 private fun CoreParameterFields(
@@ -207,10 +199,7 @@ private fun MarineParameterFields(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AddTankSheet(
-    onDismiss: () -> Unit,
-    onSave: (TankProfile) -> Unit,
-) {
+fun AddTankSheet(onDismiss: () -> Unit, onSave: (TankProfile) -> Unit) {
     var name by rememberSaveable { mutableStateOf("") }
     var volumeLiters by rememberSaveable { mutableStateOf("120") }
     var tankTypeName by rememberSaveable { mutableStateOf(TankType.REEF_MIXED.name) }
@@ -222,11 +211,11 @@ fun AddTankSheet(
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
             modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .imePadding()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp, vertical = 8.dp),
+            Modifier
+                .fillMaxWidth()
+                .imePadding()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text("Add Aquarium", style = MaterialTheme.typography.titleLarge)
@@ -302,10 +291,7 @@ private fun SheetActionButtons(
 }
 
 @Composable
-fun RestoreBackupDialog(
-    onDismiss: () -> Unit,
-    onRestore: (String) -> Unit,
-) {
+fun RestoreBackupDialog(onDismiss: () -> Unit, onRestore: (String) -> Unit) {
     var jsonText by rememberSaveable { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
