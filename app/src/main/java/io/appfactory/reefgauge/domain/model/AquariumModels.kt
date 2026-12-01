@@ -3,6 +3,7 @@ package io.appfactory.reefgauge.domain.model
 import kotlinx.serialization.Serializable
 
 @Serializable
+@Suppress("LongParameterList")
 enum class TankType(
     val displayName: String,
     val isMarine: Boolean,

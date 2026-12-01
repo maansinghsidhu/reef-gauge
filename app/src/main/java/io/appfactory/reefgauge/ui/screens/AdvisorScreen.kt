@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.reefgauge.domain.model.AdvisorReport
 import io.appfactory.reefgauge.ui.components.ProFeatureGateCard
 import io.appfactory.reefgauge.ui.components.StatusPill
 import io.appfactory.reefgauge.ui.state.ReefGaugeUiState
@@ -49,41 +50,7 @@ fun AdvisorScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item(key = "advisor_hero") {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-                shape = MaterialTheme.shapes.large,
-            ) {
-                Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Icon(
-                            Icons.Filled.AutoAwesome,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                        )
-                        Text(
-                            text = "AI Aquascape & Chemistry Advisor",
-                            style = MaterialTheme.typography.titleLarge,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                    Text(
-                        text = "Engine: ${state.advisorProviderLabel}",
-                        style = MonoMetricSmall,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                    Text(
-                        text = "Interprets your NH3, NO2, NO3, pH, and KH trends to recommend safe water-change " +
-                            "volumes and dosing actions tailored to your tank type.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
+            AdvisorHeroCard(providerLabel = state.advisorProviderLabel)
         }
 
         if (!state.isPro) {
@@ -99,97 +66,162 @@ fun AdvisorScreen(
         }
 
         item(key = "run_cta") {
-            Button(
+            AdvisorRunButton(
+                tankName = state.activeTank?.name,
+                isLoading = state.isAdvisorLoading,
                 onClick = onRunAdvisor,
-                enabled = !state.isAdvisorLoading && state.activeTank != null,
-                modifier = Modifier.fillMaxWidth().testTag("run_advisor_button"),
-            ) {
-                if (state.isAdvisorLoading) {
-                    CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text("Analyzing Water Chemistry…")
-                } else {
-                    Icon(Icons.Filled.AutoAwesome, contentDescription = null)
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text("Analyze ${state.activeTank?.name ?: "Tank"} Chemistry")
-                }
-            }
+            )
         }
 
         state.advisorReport?.let { report ->
             item(key = "advisor_report") {
-                Card(
-                    modifier = Modifier.fillMaxWidth().testTag("advisor_report_card"),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-                    shape = MaterialTheme.shapes.large,
-                ) {
-                    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                text = report.headline,
-                                style = MaterialTheme.typography.titleMedium,
-                                modifier = Modifier.weight(1f),
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            StatusPill(label = report.severity.name, status = report.severity)
-                        }
-                        Text(text = report.summary, style = MaterialTheme.typography.bodyMedium)
-                        Text(text = "Recommended Actions", style = MaterialTheme.typography.titleSmall)
-                        report.actionSteps.forEach { step ->
-                            Text(text = "• $step", style = MaterialTheme.typography.bodySmall)
-                        }
-                        Text(text = "Chemistry & Dosing Notes", style = MaterialTheme.typography.titleSmall)
-                        Text(
-                            text = report.dosingGuidance,
-                            style = MonoMetricSmall,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                        Text(
-                            text = "Source: ${report.sourceLabel}",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
+                AdvisorReportCard(report = report)
             }
         }
 
         item(key = "reports_card") {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-                shape = MaterialTheme.shapes.large,
+            ReportsExportCard(onExportPdf = onExportPdf, onExportCsv = onExportCsv)
+        }
+    }
+}
+
+@Composable
+private fun AdvisorHeroCard(providerLabel: String) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        shape = MaterialTheme.shapes.large,
+    ) {
+        Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("Printable Tank Care & Water-History Exports", style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        text = "Generate a clean PDF summary sheet or raw CSV logbook stored 100% locally.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Button(
-                            onClick = onExportPdf,
-                            modifier = Modifier.weight(1f).testTag("export_pdf_button"),
-                        ) {
-                            Icon(Icons.Filled.Description, contentDescription = null)
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text("PDF Report", maxLines = 1)
-                        }
-                        OutlinedButton(
-                            onClick = onExportCsv,
-                            modifier = Modifier.weight(1f).testTag("export_csv_button"),
-                        ) {
-                            Icon(Icons.Filled.TableChart, contentDescription = null)
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text("CSV Log", maxLines = 1)
-                        }
-                    }
+                Icon(
+                    Icons.Filled.AutoAwesome,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+                Text(
+                    text = "AI Aquascape & Chemistry Advisor",
+                    style = MaterialTheme.typography.titleLarge,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Text(
+                text = "Engine: $providerLabel",
+                style = MonoMetricSmall,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Text(
+                text = "Interprets your NH3, NO2, NO3, pH, and KH trends to recommend safe water-change " +
+                    "volumes and dosing actions tailored to your tank type.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun AdvisorRunButton(
+    tankName: String?,
+    isLoading: Boolean,
+    onClick: () -> Unit,
+) {
+    Button(
+        onClick = onClick,
+        enabled = !isLoading && tankName != null,
+        modifier = Modifier.fillMaxWidth().testTag("run_advisor_button"),
+    ) {
+        if (isLoading) {
+            CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+            Spacer(modifier = Modifier.width(8.dp))
+            Text("Analyzing Water Chemistry…")
+        } else {
+            Icon(Icons.Filled.AutoAwesome, contentDescription = null)
+            Spacer(modifier = Modifier.width(8.dp))
+            Text("Analyze ${tankName ?: "Tank"} Chemistry")
+        }
+    }
+}
+
+@Composable
+private fun AdvisorReportCard(report: AdvisorReport) {
+    Card(
+        modifier = Modifier.fillMaxWidth().testTag("advisor_report_card"),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+        shape = MaterialTheme.shapes.large,
+    ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = report.headline,
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                StatusPill(label = report.severity.name, status = report.severity)
+            }
+            Text(text = report.summary, style = MaterialTheme.typography.bodyMedium)
+            Text(text = "Recommended Actions", style = MaterialTheme.typography.titleSmall)
+            report.actionSteps.forEach { step ->
+                Text(text = "• $step", style = MaterialTheme.typography.bodySmall)
+            }
+            Text(text = "Chemistry & Dosing Notes", style = MaterialTheme.typography.titleSmall)
+            Text(
+                text = report.dosingGuidance,
+                style = MonoMetricSmall,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Text(
+                text = "Source: ${report.sourceLabel}",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ReportsExportCard(
+    onExportPdf: () -> Unit,
+    onExportCsv: () -> Unit,
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        shape = MaterialTheme.shapes.large,
+    ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("Printable Tank Care & Water-History Exports", style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = "Generate a clean PDF summary sheet or raw CSV logbook stored 100% locally.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Button(
+                    onClick = onExportPdf,
+                    modifier = Modifier.weight(1f).testTag("export_pdf_button"),
+                ) {
+                    Icon(Icons.Filled.Description, contentDescription = null)
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("PDF Report", maxLines = 1)
+                }
+                OutlinedButton(
+                    onClick = onExportCsv,
+                    modifier = Modifier.weight(1f).testTag("export_csv_button"),
+                ) {
+                    Icon(Icons.Filled.TableChart, contentDescription = null)
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("CSV Log", maxLines = 1)
                 }
             }
         }

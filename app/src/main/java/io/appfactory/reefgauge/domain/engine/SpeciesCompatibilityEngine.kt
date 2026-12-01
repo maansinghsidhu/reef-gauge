@@ -31,98 +31,10 @@ object SpeciesCompatibilityEngine {
         }
 
         val issues = mutableListOf<CompatibilityIssue>()
-        val expectedWaterType = if (tank.tankType.isMarine) WaterType.MARINE else WaterType.FRESHWATER
-        val isReefTank = tank.tankType == TankType.REEF_MIXED || tank.tankType == TankType.REEF_SPS
-
-        // 1. Water type mismatches
-        val waterTypes = speciesList.map { it.waterType }.distinct()
-        if (waterTypes.size > 1) {
-            issues +=
-                CompatibilityIssue(
-                    severity = ParameterStatus.DANGER,
-                    title = "Water Salinity Conflict",
-                    detail = "Mixed water types (${waterTypes.joinToString { it.displayName }}) cannot share a tank.",
-                )
-        }
-        speciesList.filter { it.waterType != expectedWaterType && it.waterType != WaterType.BRACKISH }.forEach { sp ->
-            issues +=
-                CompatibilityIssue(
-                    severity = ParameterStatus.DANGER,
-                    title = "${sp.commonName} mismatches tank water",
-                    detail = "${sp.commonName} requires ${sp.waterType.displayName}, " +
-                        "but ${tank.name} is ${tank.tankType.displayName}.",
-                )
-        }
-
-        // 2. Reef-safe check
-        if (isReefTank) {
-            speciesList.filter { !it.reefSafe }.forEach { sp ->
-                issues +=
-                    CompatibilityIssue(
-                        severity = ParameterStatus.CAUTION,
-                        title = "${sp.commonName} is not strictly reef-safe",
-                        detail = "May nip LPS/SPS corals or invertebrates in a ${tank.tankType.displayName}.",
-                    )
-            }
-        }
-
-        // 3. Minimum tank size check
-        speciesList.filter { tank.volumeLiters < it.minTankLiters }.forEach { sp ->
-            issues +=
-                CompatibilityIssue(
-                    severity = ParameterStatus.DANGER,
-                    title = "Tank too small for ${sp.commonName}",
-                    detail = "Requires at least ${sp.minTankLiters} L; current tank is " +
-                        "${AquariumChemistryEngine.round1(tank.volumeLiters)} L.",
-                )
-        }
-
-        // 4. Shared temperature & pH overlap
-        val overlapTempMin = speciesList.maxOf { it.tempMinC }
-        val overlapTempMax = speciesList.minOf { it.tempMaxC }
-        val tempLabel =
-            if (overlapTempMin <= overlapTempMax) {
-                val tMin = AquariumChemistryEngine.round1(overlapTempMin)
-                val tMax = AquariumChemistryEngine.round1(overlapTempMax)
-                "$tMin–$tMax°C"
-            } else {
-                issues +=
-                    CompatibilityIssue(
-                        severity = ParameterStatus.DANGER,
-                        title = "Temperature Range Mismatch",
-                        detail = "No overlapping temperature band across selected species " +
-                            "(min ${overlapTempMin}°C > max ${overlapTempMax}°C).",
-                    )
-                "No overlap"
-            }
-
-        val overlapPhMin = speciesList.maxOf { it.phMin }
-        val overlapPhMax = speciesList.minOf { it.phMax }
-        val phLabel =
-            if (overlapPhMin <= overlapPhMax) {
-                "${AquariumChemistryEngine.round1(overlapPhMin)}–${AquariumChemistryEngine.round1(overlapPhMax)}"
-            } else {
-                issues +=
-                    CompatibilityIssue(
-                        severity = ParameterStatus.DANGER,
-                        title = "pH Range Mismatch",
-                        detail = "Selected species require incompatible pH ranges " +
-                            "(${overlapPhMin} vs ${overlapPhMax}).",
-                    )
-                "No overlap"
-            }
-
-        // 5. Temperament conflicts
-        val hasAggressive = speciesList.any { it.temperament == Temperament.AGGRESSIVE }
-        val hasPeaceful = speciesList.any { it.temperament == Temperament.PEACEFUL }
-        if (hasAggressive && hasPeaceful) {
-            issues +=
-                CompatibilityIssue(
-                    severity = ParameterStatus.DANGER,
-                    title = "Aggression Risk",
-                    detail = "Aggressive species paired with peaceful tankmates will cause fin nipping or predation.",
-                )
-        }
+        checkWaterAndTankRules(tank, speciesList, issues)
+        val tempLabel = checkTempOverlap(speciesList, issues)
+        val phLabel = checkPhOverlap(speciesList, issues)
+        checkTemperament(speciesList, issues)
 
         val penalty =
             issues.sumOf {
@@ -154,5 +66,109 @@ object SpeciesCompatibilityEngine {
             sharedPhRange = phLabel,
             issues = issues,
         )
+    }
+
+    private fun checkWaterAndTankRules(
+        tank: TankProfile,
+        speciesList: List<SpeciesProfile>,
+        issues: MutableList<CompatibilityIssue>,
+    ) {
+        val expectedWaterType = if (tank.tankType.isMarine) WaterType.MARINE else WaterType.FRESHWATER
+        val isReefTank = tank.tankType == TankType.REEF_MIXED || tank.tankType == TankType.REEF_SPS
+
+        val waterTypes = speciesList.map { it.waterType }.distinct()
+        if (waterTypes.size > 1) {
+            issues +=
+                CompatibilityIssue(
+                    severity = ParameterStatus.DANGER,
+                    title = "Water Salinity Conflict",
+                    detail = "Mixed water types (${waterTypes.joinToString { it.displayName }}) cannot share a tank.",
+                )
+        }
+        speciesList.filter { it.waterType != expectedWaterType && it.waterType != WaterType.BRACKISH }.forEach { sp ->
+            issues +=
+                CompatibilityIssue(
+                    severity = ParameterStatus.DANGER,
+                    title = "${sp.commonName} mismatches tank water",
+                    detail = "${sp.commonName} requires ${sp.waterType.displayName}, " +
+                        "but ${tank.name} is ${tank.tankType.displayName}.",
+                )
+        }
+        if (isReefTank) {
+            speciesList.filter { !it.reefSafe }.forEach { sp ->
+                issues +=
+                    CompatibilityIssue(
+                        severity = ParameterStatus.CAUTION,
+                        title = "${sp.commonName} is not strictly reef-safe",
+                        detail = "May nip LPS/SPS corals or invertebrates in a ${tank.tankType.displayName}.",
+                    )
+            }
+        }
+        speciesList.filter { tank.volumeLiters < it.minTankLiters }.forEach { sp ->
+            issues +=
+                CompatibilityIssue(
+                    severity = ParameterStatus.DANGER,
+                    title = "Tank too small for ${sp.commonName}",
+                    detail = "Requires at least ${sp.minTankLiters} L; current tank is " +
+                        "${AquariumChemistryEngine.round1(tank.volumeLiters)} L.",
+                )
+        }
+    }
+
+    private fun checkTempOverlap(
+        speciesList: List<SpeciesProfile>,
+        issues: MutableList<CompatibilityIssue>,
+    ): String {
+        val overlapMin = speciesList.maxOf { it.tempMinC }
+        val overlapMax = speciesList.minOf { it.tempMaxC }
+        return if (overlapMin <= overlapMax) {
+            val tMin = AquariumChemistryEngine.round1(overlapMin)
+            val tMax = AquariumChemistryEngine.round1(overlapMax)
+            "$tMin–$tMax°C"
+        } else {
+            issues +=
+                CompatibilityIssue(
+                    severity = ParameterStatus.DANGER,
+                    title = "Temperature Range Mismatch",
+                    detail = "No overlapping temperature band across selected species " +
+                        "(min ${overlapMin}°C > max ${overlapMax}°C).",
+                )
+            "No overlap"
+        }
+    }
+
+    private fun checkPhOverlap(
+        speciesList: List<SpeciesProfile>,
+        issues: MutableList<CompatibilityIssue>,
+    ): String {
+        val overlapMin = speciesList.maxOf { it.phMin }
+        val overlapMax = speciesList.minOf { it.phMax }
+        return if (overlapMin <= overlapMax) {
+            "${AquariumChemistryEngine.round1(overlapMin)}–${AquariumChemistryEngine.round1(overlapMax)}"
+        } else {
+            issues +=
+                CompatibilityIssue(
+                    severity = ParameterStatus.DANGER,
+                    title = "pH Range Mismatch",
+                    detail = "Selected species require incompatible pH ranges ($overlapMin vs $overlapMax).",
+                )
+            "No overlap"
+        }
+    }
+
+    private fun checkTemperament(
+        speciesList: List<SpeciesProfile>,
+        issues: MutableList<CompatibilityIssue>,
+    ) {
+        val hasAggressive = speciesList.any { it.temperament == Temperament.AGGRESSIVE }
+        val hasPeaceful = speciesList.any { it.temperament == Temperament.PEACEFUL }
+        if (hasAggressive && hasPeaceful) {
+            issues +=
+                CompatibilityIssue(
+                    severity = ParameterStatus.DANGER,
+                    title = "Aggression Risk",
+                    detail = "Aggressive species paired with peaceful tankmates will cause fin nipping or predation.",
+                )
+        }
     }
 }

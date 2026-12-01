@@ -83,12 +83,7 @@ private fun TankHealthWidgetContent(
     ) {
         Text(
             text = "REEFGAUGE · TANK HEALTH",
-            style =
-            TextStyle(
-                color = GlanceTheme.colors.primary,
-                fontSize = 10.sp,
-                fontWeight = FontWeight.Bold,
-            ),
+            style = TextStyle(color = GlanceTheme.colors.primary, fontSize = 10.sp, fontWeight = FontWeight.Bold),
         )
         Spacer(modifier = GlanceModifier.height(4.dp))
         if (tank == null) {
@@ -98,68 +93,76 @@ private fun TankHealthWidgetContent(
             )
             return@Column
         }
-
-        Row(
-            modifier = GlanceModifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = tank.name,
-                modifier = GlanceModifier.defaultWeight(),
-                style =
-                TextStyle(
-                    color = GlanceTheme.colors.onSurface,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold,
-                ),
-                maxLines = 1,
-            )
-            val scoreColor =
-                when (health?.status) {
-                    ParameterStatus.DANGER -> GlanceTheme.colors.error
-                    ParameterStatus.CAUTION -> GlanceTheme.colors.tertiary
-                    else -> GlanceTheme.colors.primary
-                }
-            Text(
-                text = "${health?.score ?: 0}/100",
-                style = TextStyle(color = scoreColor, fontSize = 15.sp, fontWeight = FontWeight.Bold),
-            )
-        }
-
+        WidgetTankHeaderRow(tank = tank, health = health)
         Spacer(modifier = GlanceModifier.height(6.dp))
-        val readout =
-            if (latestLog != null) {
-                "NH3 ${latestLog.ammoniaPpm} · NO2 ${latestLog.nitritePpm} · " +
-                    "NO3 ${latestLog.nitratePpm} · pH ${latestLog.ph}"
-            } else {
-                "No water tests logged yet"
-            }
+        WidgetReadoutAndNextWc(tank = tank, latestLog = latestLog)
+    }
+}
+
+@Composable
+private fun WidgetTankHeaderRow(
+    tank: TankProfile,
+    health: TankHealthSummary?,
+) {
+    Row(
+        modifier = GlanceModifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Text(
-            text = readout,
-            style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 11.sp),
+            text = tank.name,
+            modifier = GlanceModifier.defaultWeight(),
+            style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 16.sp, fontWeight = FontWeight.Bold),
             maxLines = 1,
         )
-
-        Spacer(modifier = GlanceModifier.height(6.dp))
-        val daysSinceWc =
-            if (tank.lastWaterChangeEpochMs > 0L) {
-                ((System.currentTimeMillis() - tank.lastWaterChangeEpochMs) / 86_400_000L).toInt()
-            } else {
-                0
-            }
-        val daysUntilWc = max(0, tank.waterChangeIntervalDays - daysSinceWc)
-        val wcText =
-            if (daysUntilWc == 0) {
-                "Next Water Change: Due today (${tank.waterChangePercent}%)"
-            } else {
-                "Next Water Change: In ${daysUntilWc}d (${tank.waterChangePercent}%)"
+        val scoreColor =
+            when (health?.status) {
+                ParameterStatus.DANGER -> GlanceTheme.colors.error
+                ParameterStatus.CAUTION -> GlanceTheme.colors.tertiary
+                else -> GlanceTheme.colors.primary
             }
         Text(
-            text = wcText,
-            style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 12.sp, fontWeight = FontWeight.Medium),
-            maxLines = 1,
+            text = "${health?.score ?: 0}/100",
+            style = TextStyle(color = scoreColor, fontSize = 15.sp, fontWeight = FontWeight.Bold),
         )
     }
+}
+
+@Composable
+private fun WidgetReadoutAndNextWc(
+    tank: TankProfile,
+    latestLog: WaterTestLog?,
+) {
+    val readout =
+        if (latestLog != null) {
+            "NH3 ${latestLog.ammoniaPpm} · NO2 ${latestLog.nitritePpm} · " +
+                "NO3 ${latestLog.nitratePpm} · pH ${latestLog.ph}"
+        } else {
+            "No water tests logged yet"
+        }
+    Text(
+        text = readout,
+        style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 11.sp),
+        maxLines = 1,
+    )
+    Spacer(modifier = GlanceModifier.height(6.dp))
+    val daysSinceWc =
+        if (tank.lastWaterChangeEpochMs > 0L) {
+            ((System.currentTimeMillis() - tank.lastWaterChangeEpochMs) / 86_400_000L).toInt()
+        } else {
+            0
+        }
+    val daysUntilWc = max(0, tank.waterChangeIntervalDays - daysSinceWc)
+    val wcText =
+        if (daysUntilWc == 0) {
+            "Next Water Change: Due today (${tank.waterChangePercent}%)"
+        } else {
+            "Next Water Change: In ${daysUntilWc}d (${tank.waterChangePercent}%)"
+        }
+    Text(
+        text = wcText,
+        style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 12.sp, fontWeight = FontWeight.Medium),
+        maxLines = 1,
+    )
 }
 
 class TankHealthWidgetReceiver : GlanceAppWidgetReceiver() {

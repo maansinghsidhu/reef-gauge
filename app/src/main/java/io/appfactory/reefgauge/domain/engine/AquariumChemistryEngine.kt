@@ -23,6 +23,7 @@ object AquariumChemistryEngine {
      * Computes gross and net water volume for rectangular, bowfront, or cylindrical aquariums,
      * subtracting substrate depth and hardscape displacement.
      */
+    @Suppress("LongParameterList")
     fun calculateTankVolume(
         shape: TankShape,
         lengthCm: Double,
@@ -44,10 +45,7 @@ object AquariumChemistryEngine {
         val footprintAreaCm2 =
             when (shape) {
                 TankShape.RECTANGULAR -> safeLength * safeWidth
-                TankShape.BOWFRONT -> {
-                    // Rectangular base + parabolic bow segment (2/3 * chord * sagitta)
-                    (safeLength * safeWidth) + (2.0 / 3.0) * safeLength * safeBow
-                }
+                TankShape.BOWFRONT -> (safeLength * safeWidth) + (2.0 / 3.0) * safeLength * safeBow
                 TankShape.CYLINDER -> {
                     val radius = safeLength / 2.0
                     PI * radius * radius
@@ -108,8 +106,8 @@ object AquariumChemistryEngine {
             }
 
         return ToxicAmmoniaResult(
-            totalAmmoniaPpm = round3(safeTan),
-            unIonizedNh3Ppm = round4(freeNh3),
+            totalAmmoniaPpm = roundScaled(safeTan, 1000.0),
+            unIonizedNh3Ppm = roundScaled(freeNh3, 10000.0),
             unIonizedFractionPercent = round2(fractionPct),
             status = status,
             summary = summary,
@@ -178,32 +176,9 @@ object AquariumChemistryEngine {
             )
         }
 
-        val assessments = buildAssessments(tank, latestLog)
-        val spikeAlerts = mutableListOf<String>()
-        if (latestLog.ammoniaPpm >= 0.25) {
-            spikeAlerts += "AMMONIA SPIKE (${round2(latestLog.ammoniaPpm)} ppm) — Water change needed now!"
-        }
-        if (latestLog.nitritePpm >= 0.25) {
-            spikeAlerts += "NITRITE SPIKE (${round2(latestLog.nitritePpm)} ppm) — Toxic to fish gills!"
-        }
-        val toxicNh3 = calculateToxicAmmonia(latestLog.ammoniaPpm, latestLog.ph, latestLog.tempC)
-        if (toxicNh3.status == ParameterStatus.DANGER) {
-            val phRounded = round1(latestLog.ph)
-            spikeAlerts += "Free NH3 at ${toxicNh3.unIonizedNh3Ppm} ppm (pH $phRounded amplifies toxicity)."
-        }
-
-        var penalty = 0
-        assessments.forEach { item ->
-            penalty +=
-                when (item.status) {
-                    ParameterStatus.OPTIMAL -> 0
-                    ParameterStatus.CAUTION -> 10
-                    ParameterStatus.DANGER -> {
-                        if (item.kind == ParameterKind.AMMONIA || item.kind == ParameterKind.NITRITE) 35 else 20
-                    }
-                }
-        }
-        val score = (100 - penalty).coerceIn(0, 100)
+        val assessments = buildParameterAssessments(tank, latestLog)
+        val spikeAlerts = buildSpikeAlerts(latestLog)
+        val score = computeHealthScore(assessments)
         val overallStatus =
             when {
                 assessments.any { it.status == ParameterStatus.DANGER } || spikeAlerts.isNotEmpty() -> {
@@ -229,138 +204,162 @@ object AquariumChemistryEngine {
         )
     }
 
-    private fun buildAssessments(
-        tank: TankProfile,
-        log: WaterTestLog,
-    ): List<ParameterReadingAssessment> {
-        val list = mutableListOf<ParameterReadingAssessment>()
-
-        list += assessThresholdMax(ParameterKind.AMMONIA, log.ammoniaPpm, 0.0, 0.25, 4.0)
-        list += assessThresholdMax(ParameterKind.NITRITE, log.nitritePpm, 0.0, 0.25, 5.0)
-        val maxNo3 = tank.tankType.maxSafeNitratePpm
-        list += assessThresholdMax(ParameterKind.NITRATE, log.nitratePpm, maxNo3 * 0.6, maxNo3, 80.0)
-        list += assessRange(ParameterKind.PH, log.ph, tank.targetPhMin, tank.targetPhMax, 0.4, 9.5)
-        list += assessRange(ParameterKind.KH, log.khDkh, tank.targetKhMin, tank.targetKhMax, 2.0, 18.0)
-        if (!tank.tankType.isMarine) {
-            list += assessRange(ParameterKind.GH, log.ghDgh, tank.targetGhMin, tank.targetGhMax, 3.0, 20.0)
-        }
-        list += assessRange(ParameterKind.TEMP, log.tempC, tank.targetTempMinC, tank.targetTempMaxC, 2.0, 34.0)
-
-        if (tank.tankType.isMarine) {
-            log.salinitySg?.let { sg ->
-                list += assessRange(
-                    kind = ParameterKind.SALINITY,
-                    value = sg,
-                    safeMin = tank.targetSalinitySg - 0.002,
-                    safeMax = tank.targetSalinitySg + 0.002,
-                    cautionMargin = 0.004,
-                    gaugeMax = 1.032,
-                )
-            }
-            log.calciumPpm?.let { ca ->
-                list += assessRange(
-                    kind = ParameterKind.CALCIUM,
-                    value = ca,
-                    safeMin = tank.targetCaPpm - 30.0,
-                    safeMax = tank.targetCaPpm + 30.0,
-                    cautionMargin = 50.0,
-                    gaugeMax = 550.0,
-                )
-            }
-            log.alkalinityDkh?.let { alk ->
-                list += assessRange(
-                    kind = ParameterKind.ALKALINITY,
-                    value = alk,
-                    safeMin = tank.targetAlkDkh - 0.8,
-                    safeMax = tank.targetAlkDkh + 0.8,
-                    cautionMargin = 1.2,
-                    gaugeMax = 14.0,
-                )
-            }
-            log.magnesiumPpm?.let { mg ->
-                list += assessRange(
-                    kind = ParameterKind.MAGNESIUM,
-                    value = mg,
-                    safeMin = tank.targetMgPpm - 70.0,
-                    safeMax = tank.targetMgPpm + 70.0,
-                    cautionMargin = 120.0,
-                    gaugeMax = 1600.0,
-                )
-            }
-        }
-        return list
-    }
-
-    private fun assessThresholdMax(
-        kind: ParameterKind,
-        value: Double,
-        cautionAt: Double,
-        dangerAt: Double,
-        gaugeMax: Double,
-    ): ParameterReadingAssessment {
-        val status =
-            when {
-                value >= dangerAt -> ParameterStatus.DANGER
-                value > cautionAt -> ParameterStatus.CAUTION
-                else -> ParameterStatus.OPTIMAL
-            }
-        val label =
-            when (status) {
-                ParameterStatus.OPTIMAL -> "Safe"
-                ParameterStatus.CAUTION -> "Elevated"
-                ParameterStatus.DANGER -> "Spike!"
-            }
-        return ParameterReadingAssessment(
-            kind = kind,
-            value = value,
-            safeMin = 0.0,
-            safeMax = if (cautionAt == 0.0) 0.05 else cautionAt,
-            gaugeMax = gaugeMax,
-            status = status,
-            label = label,
-        )
-    }
-
-    private fun assessRange(
-        kind: ParameterKind,
-        value: Double,
-        safeMin: Double,
-        safeMax: Double,
-        cautionMargin: Double,
-        gaugeMax: Double,
-    ): ParameterReadingAssessment {
-        val status =
-            when {
-                value in safeMin..safeMax -> ParameterStatus.OPTIMAL
-                value in (safeMin - cautionMargin)..(safeMax + cautionMargin) -> ParameterStatus.CAUTION
-                else -> ParameterStatus.DANGER
-            }
-        val label =
-            when {
-                status == ParameterStatus.OPTIMAL -> "In Range"
-                value < safeMin -> "Low"
-                else -> "High"
-            }
-        return ParameterReadingAssessment(
-            kind = kind,
-            value = value,
-            safeMin = safeMin,
-            safeMax = safeMax,
-            gaugeMax = gaugeMax,
-            status = status,
-            label = label,
-        )
-    }
-
     fun celsiusToFahrenheit(tempC: Double): Double = round1((tempC * 9.0 / 5.0) + 32.0)
 
     fun litersToUsGallons(liters: Double): Double = round1(liters / LITERS_PER_US_GALLON)
 
-    fun round1(value: Double): Double = (value * 10.0).roundToInt() / 10.0
+    fun round1(value: Double): Double = roundScaled(value, 10.0)
 
-    fun round2(value: Double): Double = (value * 100.0).roundToInt() / 100.0
+    fun round2(value: Double): Double = roundScaled(value, 100.0)
+}
 
-    fun round3(value: Double): Double = (value * 1000.0).roundToInt() / 1000.0
+private fun roundScaled(
+    value: Double,
+    scale: Double,
+): Double = (value * scale).roundToInt() / scale
 
-    fun round4(value: Double): Double = (value * 10000.0).roundToInt() / 10000.0
+private fun buildSpikeAlerts(log: WaterTestLog): List<String> {
+    val alerts = mutableListOf<String>()
+    if (log.ammoniaPpm >= 0.25) {
+        alerts += "AMMONIA SPIKE (${AquariumChemistryEngine.round2(log.ammoniaPpm)} ppm) — Water change needed now!"
+    }
+    if (log.nitritePpm >= 0.25) {
+        alerts += "NITRITE SPIKE (${AquariumChemistryEngine.round2(log.nitritePpm)} ppm) — Toxic to fish gills!"
+    }
+    val toxicNh3 = AquariumChemistryEngine.calculateToxicAmmonia(log.ammoniaPpm, log.ph, log.tempC)
+    if (toxicNh3.status == ParameterStatus.DANGER) {
+        val phRounded = AquariumChemistryEngine.round1(log.ph)
+        alerts += "Free NH3 at ${toxicNh3.unIonizedNh3Ppm} ppm (pH $phRounded amplifies toxicity)."
+    }
+    return alerts
+}
+
+private fun computeHealthScore(assessments: List<ParameterReadingAssessment>): Int {
+    val penalty =
+        assessments.sumOf { item ->
+            when (item.status) {
+                ParameterStatus.OPTIMAL -> 0
+                ParameterStatus.CAUTION -> 10
+                ParameterStatus.DANGER -> {
+                    if (item.kind == ParameterKind.AMMONIA || item.kind == ParameterKind.NITRITE) 35 else 20
+                }
+            }
+        }
+    return (100 - penalty).coerceIn(0, 100)
+}
+
+private fun buildParameterAssessments(
+    tank: TankProfile,
+    log: WaterTestLog,
+): List<ParameterReadingAssessment> {
+    val list = mutableListOf<ParameterReadingAssessment>()
+    list += assessThresholdMax(ParameterKind.AMMONIA, log.ammoniaPpm, 0.0, 0.25, 4.0)
+    list += assessThresholdMax(ParameterKind.NITRITE, log.nitritePpm, 0.0, 0.25, 5.0)
+    val maxNo3 = tank.tankType.maxSafeNitratePpm
+    list += assessThresholdMax(ParameterKind.NITRATE, log.nitratePpm, maxNo3 * 0.6, maxNo3, 80.0)
+    list += assessRange(ParameterKind.PH, log.ph, tank.targetPhMin, tank.targetPhMax, 0.4, 9.5)
+    list += assessRange(ParameterKind.KH, log.khDkh, tank.targetKhMin, tank.targetKhMax, 2.0, 18.0)
+    if (!tank.tankType.isMarine) {
+        list += assessRange(ParameterKind.GH, log.ghDgh, tank.targetGhMin, tank.targetGhMax, 3.0, 20.0)
+    }
+    list += assessRange(ParameterKind.TEMP, log.tempC, tank.targetTempMinC, tank.targetTempMaxC, 2.0, 34.0)
+
+    if (tank.tankType.isMarine) {
+        log.salinitySg?.let { sg ->
+            list += assessRange(
+                ParameterKind.SALINITY,
+                sg,
+                tank.targetSalinitySg - 0.002,
+                tank.targetSalinitySg + 0.002,
+                0.004,
+                1.032,
+            )
+        }
+        log.calciumPpm?.let { ca ->
+            list += assessRange(ParameterKind.CALCIUM, ca, tank.targetCaPpm - 30.0, tank.targetCaPpm + 30.0, 50.0, 550.0)
+        }
+        log.alkalinityDkh?.let { alk ->
+            list += assessRange(
+                ParameterKind.ALKALINITY,
+                alk,
+                tank.targetAlkDkh - 0.8,
+                tank.targetAlkDkh + 0.8,
+                1.2,
+                14.0,
+            )
+        }
+        log.magnesiumPpm?.let { mg ->
+            list += assessRange(
+                ParameterKind.MAGNESIUM,
+                mg,
+                tank.targetMgPpm - 70.0,
+                tank.targetMgPpm + 70.0,
+                120.0,
+                1600.0,
+            )
+        }
+    }
+    return list
+}
+
+private fun assessThresholdMax(
+    kind: ParameterKind,
+    value: Double,
+    cautionAt: Double,
+    dangerAt: Double,
+    gaugeMax: Double,
+): ParameterReadingAssessment {
+    val status =
+        when {
+            value >= dangerAt -> ParameterStatus.DANGER
+            value > cautionAt -> ParameterStatus.CAUTION
+            else -> ParameterStatus.OPTIMAL
+        }
+    val label =
+        when (status) {
+            ParameterStatus.OPTIMAL -> "Safe"
+            ParameterStatus.CAUTION -> "Elevated"
+            ParameterStatus.DANGER -> "Spike!"
+        }
+    return ParameterReadingAssessment(
+        kind = kind,
+        value = value,
+        safeMin = 0.0,
+        safeMax = if (cautionAt == 0.0) 0.05 else cautionAt,
+        gaugeMax = gaugeMax,
+        status = status,
+        label = label,
+    )
+}
+
+@Suppress("LongParameterList")
+private fun assessRange(
+    kind: ParameterKind,
+    value: Double,
+    safeMin: Double,
+    safeMax: Double,
+    cautionMargin: Double,
+    gaugeMax: Double,
+): ParameterReadingAssessment {
+    val status =
+        when {
+            value in safeMin..safeMax -> ParameterStatus.OPTIMAL
+            value in (safeMin - cautionMargin)..(safeMax + cautionMargin) -> ParameterStatus.CAUTION
+            else -> ParameterStatus.DANGER
+        }
+    val label =
+        when {
+            status == ParameterStatus.OPTIMAL -> "In Range"
+            value < safeMin -> "Low"
+            else -> "High"
+        }
+    return ParameterReadingAssessment(
+        kind = kind,
+        value = value,
+        safeMin = safeMin,
+        safeMax = safeMax,
+        gaugeMax = gaugeMax,
+        status = status,
+        label = label,
+    )
 }

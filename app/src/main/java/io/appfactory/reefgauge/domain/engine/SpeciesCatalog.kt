@@ -5,8 +5,10 @@ import io.appfactory.reefgauge.domain.model.SpeciesProfile
 import io.appfactory.reefgauge.domain.model.Temperament
 import io.appfactory.reefgauge.domain.model.WaterType
 
+@Suppress("LargeClass")
 object SpeciesCatalog {
 
+    @Suppress("LongParameterList")
     private fun sp(
         id: String,
         commonName: String,
@@ -476,7 +478,9 @@ object SpeciesCatalog {
         ),
     )
 
-    private fun marineAndReef(): List<SpeciesProfile> = listOf(
+    private fun marineAndReef(): List<SpeciesProfile> = marineReefPartA() + marineReefPartB()
+
+    private fun marineReefPartA(): List<SpeciesProfile> = listOf(
         sp(
             "ocellaris_clownfish", "Ocellaris Clownfish", "Amphiprion ocellaris", WaterType.MARINE,
             "Damselfish", 24.0, 27.0, 8.0, 8.4, 0.0, 0.0, 110,
@@ -561,6 +565,9 @@ object SpeciesCatalog {
             "Carnivore (brine shrimp, mysis, flatworms, copepods)",
             "Active pink-and-blue striped wrasse that controls pest pyramidellid snails."
         ),
+    )
+
+    private fun marineReefPartB(): List<SpeciesProfile> = listOf(
         sp(
             "banggai_cardinalfish", "Banggai Cardinalfish", "Pterapogon kauderni", WaterType.MARINE,
             "Cardinalfish", 24.0, 27.0, 8.1, 8.4, 0.0, 0.0, 110,

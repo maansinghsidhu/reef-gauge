@@ -78,14 +78,16 @@ fun LogWaterTestSheet(
             SheetDecimalField("Temp (°C)", tempC, { tempC = it }, Modifier.fillMaxWidth().testTag("input_temp"))
 
             if (tank.tankType.isMarine) {
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SheetDecimalField("SG", salinitySg, { salinitySg = it }, Modifier.weight(1f))
-                    SheetDecimalField("Ca (ppm)", caPpm, { caPpm = it }, Modifier.weight(1f))
-                }
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SheetDecimalField("Alk (dKH)", alkDkh, { alkDkh = it }, Modifier.weight(1f))
-                    SheetDecimalField("Mg (ppm)", mgPpm, { mgPpm = it }, Modifier.weight(1f))
-                }
+                MarineParameterFields(
+                    salinitySg = salinitySg,
+                    caPpm = caPpm,
+                    alkDkh = alkDkh,
+                    mgPpm = mgPpm,
+                    onSalinityChange = { salinitySg = it },
+                    onCaChange = { caPpm = it },
+                    onAlkChange = { alkDkh = it },
+                    onMgChange = { mgPpm = it },
+                )
             }
 
             OutlinedTextField(
@@ -96,42 +98,55 @@ fun LogWaterTestSheet(
                 singleLine = true,
             )
 
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                TextButton(onClick = onDismiss, modifier = Modifier.weight(1f)) {
-                    Text("Cancel")
-                }
-                Button(
-                    onClick = {
-                        onSave(
-                            WaterTestLog(
-                                id = UUID.randomUUID().toString(),
-                                tankId = tank.id,
-                                timestampEpochMs = System.currentTimeMillis(),
-                                ammoniaPpm = nh3.toDoubleOrNull() ?: 0.0,
-                                nitritePpm = no2.toDoubleOrNull() ?: 0.0,
-                                nitratePpm = no3.toDoubleOrNull() ?: 0.0,
-                                ph = ph.toDoubleOrNull() ?: 7.0,
-                                khDkh = kh.toDoubleOrNull() ?: 4.0,
-                                ghDgh = gh.toDoubleOrNull() ?: 6.0,
-                                tempC = tempC.toDoubleOrNull() ?: 25.0,
-                                salinitySg = if (tank.tankType.isMarine) salinitySg.toDoubleOrNull() else null,
-                                calciumPpm = if (tank.tankType.isMarine) caPpm.toDoubleOrNull() else null,
-                                alkalinityDkh = if (tank.tankType.isMarine) alkDkh.toDoubleOrNull() else null,
-                                magnesiumPpm = if (tank.tankType.isMarine) mgPpm.toDoubleOrNull() else null,
-                                notes = notes.trim(),
-                            ),
-                        )
-                        onDismiss()
-                    },
-                    modifier = Modifier.weight(1f).testTag("save_water_test_button"),
-                ) {
-                    Text("Save Reading")
-                }
-            }
+            SheetActionButtons(
+                confirmLabel = "Save Reading",
+                confirmTag = "save_water_test_button",
+                onDismiss = onDismiss,
+                onConfirm = {
+                    onSave(
+                        WaterTestLog(
+                            id = UUID.randomUUID().toString(),
+                            tankId = tank.id,
+                            timestampEpochMs = System.currentTimeMillis(),
+                            ammoniaPpm = nh3.toDoubleOrNull() ?: 0.0,
+                            nitritePpm = no2.toDoubleOrNull() ?: 0.0,
+                            nitratePpm = no3.toDoubleOrNull() ?: 0.0,
+                            ph = ph.toDoubleOrNull() ?: 7.0,
+                            khDkh = kh.toDoubleOrNull() ?: 4.0,
+                            ghDgh = gh.toDoubleOrNull() ?: 6.0,
+                            tempC = tempC.toDoubleOrNull() ?: 25.0,
+                            salinitySg = if (tank.tankType.isMarine) salinitySg.toDoubleOrNull() else null,
+                            calciumPpm = if (tank.tankType.isMarine) caPpm.toDoubleOrNull() else null,
+                            alkalinityDkh = if (tank.tankType.isMarine) alkDkh.toDoubleOrNull() else null,
+                            magnesiumPpm = if (tank.tankType.isMarine) mgPpm.toDoubleOrNull() else null,
+                            notes = notes.trim(),
+                        ),
+                    )
+                    onDismiss()
+                },
+            )
         }
+    }
+}
+
+@Composable
+private fun MarineParameterFields(
+    salinitySg: String,
+    caPpm: String,
+    alkDkh: String,
+    mgPpm: String,
+    onSalinityChange: (String) -> Unit,
+    onCaChange: (String) -> Unit,
+    onAlkChange: (String) -> Unit,
+    onMgChange: (String) -> Unit,
+) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        SheetDecimalField("SG", salinitySg, onSalinityChange, Modifier.weight(1f))
+        SheetDecimalField("Ca (ppm)", caPpm, onCaChange, Modifier.weight(1f))
+    }
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        SheetDecimalField("Alk (dKH)", alkDkh, onAlkChange, Modifier.weight(1f))
+        SheetDecimalField("Mg (ppm)", mgPpm, onMgChange, Modifier.weight(1f))
     }
 }
 
@@ -189,37 +204,45 @@ fun AddTankSheet(
                 SheetDecimalField("WC %", wcPercent, { wcPercent = it }, Modifier.weight(1f))
                 SheetDecimalField("Interval (d)", wcInterval, { wcInterval = it }, Modifier.weight(1f))
             }
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                TextButton(onClick = onDismiss, modifier = Modifier.weight(1f)) {
-                    Text("Cancel")
-                }
-                Button(
-                    onClick = {
-                        val now = System.currentTimeMillis()
-                        val cleanName = name.trim().ifBlank { "${selectedType.displayName} Tank" }
-                        onSave(
-                            TankProfile(
-                                id = UUID.randomUUID().toString(),
-                                name = cleanName,
-                                tankType = selectedType,
-                                volumeLiters = (volumeLiters.toDoubleOrNull() ?: 75.0).coerceAtLeast(5.0),
-                                waterChangePercent = (wcPercent.toIntOrNull() ?: 25).coerceIn(5, 80),
-                                waterChangeIntervalDays = (wcInterval.toIntOrNull() ?: 7).coerceIn(1, 60),
-                                lastWaterChangeEpochMs = now,
-                                createdEpochMs = now,
-                            ),
-                        )
-                        onDismiss()
-                    },
-                    modifier = Modifier.weight(1f).testTag("save_tank_button"),
-                ) {
-                    Text("Create Tank")
-                }
-            }
+            SheetActionButtons(
+                confirmLabel = "Create Tank",
+                confirmTag = "save_tank_button",
+                onDismiss = onDismiss,
+                onConfirm = {
+                    val now = System.currentTimeMillis()
+                    val cleanName = name.trim().ifBlank { "${selectedType.displayName} Tank" }
+                    onSave(
+                        TankProfile(
+                            id = UUID.randomUUID().toString(),
+                            name = cleanName,
+                            tankType = selectedType,
+                            volumeLiters = (volumeLiters.toDoubleOrNull() ?: 75.0).coerceAtLeast(5.0),
+                            waterChangePercent = (wcPercent.toIntOrNull() ?: 25).coerceIn(5, 80),
+                            waterChangeIntervalDays = (wcInterval.toIntOrNull() ?: 7).coerceIn(1, 60),
+                            lastWaterChangeEpochMs = now,
+                            createdEpochMs = now,
+                        ),
+                    )
+                    onDismiss()
+                },
+            )
         }
+    }
+}
+
+@Composable
+private fun SheetActionButtons(
+    confirmLabel: String,
+    confirmTag: String,
+    onDismiss: () -> Unit,
+    onConfirm: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        TextButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text("Cancel") }
+        Button(onClick = onConfirm, modifier = Modifier.weight(1f).testTag(confirmTag)) { Text(confirmLabel) }
     }
 }
 
@@ -253,9 +276,7 @@ fun RestoreBackupDialog(
                 Text("Restore")
             }
         },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
-        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
     )
 }
 

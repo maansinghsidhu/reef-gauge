@@ -228,56 +228,23 @@ private fun TankVolumeCalculatorPanel() {
                     )
                 }
             }
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                NumericField(
-                    label = if (shape == TankShape.CYLINDER) "Diameter (cm)" else "Length (cm)",
-                    value = lengthCm,
-                    onValueChange = { lengthCm = it },
-                    modifier = Modifier.weight(1f).testTag("input_length_cm"),
-                )
-                if (shape != TankShape.CYLINDER) {
-                    NumericField(
-                        label = "Width (cm)",
-                        value = widthCm,
-                        onValueChange = { widthCm = it },
-                        modifier = Modifier.weight(1f).testTag("input_width_cm"),
-                    )
-                }
-                NumericField(
-                    label = "Height (cm)",
-                    value = heightCm,
-                    onValueChange = { heightCm = it },
-                    modifier = Modifier.weight(1f).testTag("input_height_cm"),
-                )
-            }
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (shape == TankShape.BOWFRONT) {
-                    NumericField(
-                        label = "Bow (cm)",
-                        value = bowDepthCm,
-                        onValueChange = { bowDepthCm = it },
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-                NumericField(
-                    label = "Substrate (cm)",
-                    value = substrateCm,
-                    onValueChange = { substrateCm = it },
-                    modifier = Modifier.weight(1f).testTag("input_substrate_cm"),
-                )
-                NumericField(
-                    label = "Hardscape %",
-                    value = hardscapePct,
-                    onValueChange = { hardscapePct = it },
-                    modifier = Modifier.weight(1f),
-                )
-                NumericField(
-                    label = "WC %",
-                    value = wcPct,
-                    onValueChange = { wcPct = it },
-                    modifier = Modifier.weight(1f),
-                )
-            }
+            VolumeDimensionFields(
+                shape = shape,
+                lengthCm = lengthCm,
+                widthCm = widthCm,
+                heightCm = heightCm,
+                bowDepthCm = bowDepthCm,
+                substrateCm = substrateCm,
+                hardscapePct = hardscapePct,
+                wcPct = wcPct,
+                onLengthChange = { lengthCm = it },
+                onWidthChange = { widthCm = it },
+                onHeightChange = { heightCm = it },
+                onBowChange = { bowDepthCm = it },
+                onSubstrateChange = { substrateCm = it },
+                onHardscapeChange = { hardscapePct = it },
+                onWcChange = { wcPct = it },
+            )
 
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 MetricChipBox(
@@ -301,6 +268,56 @@ private fun TankVolumeCalculatorPanel() {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+    }
+}
+
+@Composable
+private fun VolumeDimensionFields(
+    shape: TankShape,
+    lengthCm: String,
+    widthCm: String,
+    heightCm: String,
+    bowDepthCm: String,
+    substrateCm: String,
+    hardscapePct: String,
+    wcPct: String,
+    onLengthChange: (String) -> Unit,
+    onWidthChange: (String) -> Unit,
+    onHeightChange: (String) -> Unit,
+    onBowChange: (String) -> Unit,
+    onSubstrateChange: (String) -> Unit,
+    onHardscapeChange: (String) -> Unit,
+    onWcChange: (String) -> Unit,
+) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        NumericField(
+            label = if (shape == TankShape.CYLINDER) "Diameter (cm)" else "Length (cm)",
+            value = lengthCm,
+            onValueChange = onLengthChange,
+            modifier = Modifier.weight(1f).testTag("input_length_cm"),
+        )
+        if (shape != TankShape.CYLINDER) {
+            NumericField(
+                label = "Width (cm)",
+                value = widthCm,
+                onValueChange = onWidthChange,
+                modifier = Modifier.weight(1f).testTag("input_width_cm"),
+            )
+        }
+        NumericField(
+            label = "Height (cm)",
+            value = heightCm,
+            onValueChange = onHeightChange,
+            modifier = Modifier.weight(1f).testTag("input_height_cm"),
+        )
+    }
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (shape == TankShape.BOWFRONT) {
+            NumericField("Bow (cm)", bowDepthCm, onBowChange, Modifier.weight(1f))
+        }
+        NumericField("Substrate (cm)", substrateCm, onSubstrateChange, Modifier.weight(1f).testTag("input_substrate_cm"))
+        NumericField("Hardscape %", hardscapePct, onHardscapeChange, Modifier.weight(1f))
+        NumericField("WC %", wcPct, onWcChange, Modifier.weight(1f))
     }
 }
 
@@ -374,25 +391,7 @@ private fun DosingAndAdvancedChemistryPanel(defaultVolumeLiters: Double) {
                     }
                 }
                 Text(text = dosingPlan.headline, style = MaterialTheme.typography.titleSmall)
-                dosingPlan.schedule.forEach { entry ->
-                    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-                        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                            ) {
-                                Text(entry.supplement, style = MaterialTheme.typography.titleSmall)
-                                Text(entry.dayLabel, style = MonoMetricSmall, color = MaterialTheme.colorScheme.primary)
-                            }
-                            Text(entry.doseAmount, style = MonoMetricMedium)
-                            Text(
-                                entry.notes,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
-                }
+                DosingScheduleEntries(schedule = dosingPlan.schedule)
                 Text(
                     text = dosingPlan.safetyNote,
                     style = MaterialTheme.typography.bodySmall,
@@ -402,6 +401,31 @@ private fun DosingAndAdvancedChemistryPanel(defaultVolumeLiters: Double) {
         }
 
         ToxicAmmoniaAndCo2Card()
+    }
+}
+
+@Composable
+private fun DosingScheduleEntries(
+    schedule: List<io.appfactory.reefgauge.domain.model.DosingScheduleEntry>,
+) {
+    schedule.forEach { entry ->
+        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+            Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(entry.supplement, style = MaterialTheme.typography.titleSmall)
+                    Text(entry.dayLabel, style = MonoMetricSmall, color = MaterialTheme.colorScheme.primary)
+                }
+                Text(entry.doseAmount, style = MonoMetricMedium)
+                Text(
+                    entry.notes,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
     }
 }
 

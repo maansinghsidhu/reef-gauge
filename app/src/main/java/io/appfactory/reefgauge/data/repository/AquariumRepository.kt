@@ -16,11 +16,12 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.util.UUID
 
+private const val DAY_MS = 86_400_000L
+
+@Suppress("TooManyFunctions")
 class AquariumRepository(
     private val database: ReefGaugeDatabase,
 ) {
-    private val dayMs = 86_400_000L
-
     val tanks: Flow<List<TankProfile>> =
         database.tankDao().observeAll().map { list -> list.map { it.toDomain() } }
 
@@ -35,93 +36,11 @@ class AquariumRepository(
 
     suspend fun seedStarterTankIfEmpty(nowEpochMs: Long = System.currentTimeMillis()) {
         if (database.tankDao().getAll().isNotEmpty()) return
-
-        val starterTankId = "tank-planted-main"
-        val starterTank =
-            TankProfile(
-                id = starterTankId,
-                name = "Nature Aquascape 75L",
-                tankType = TankType.PLANTED_HIGH_TECH,
-                shape = TankShape.RECTANGULAR,
-                volumeLiters = 75.0,
-                waterChangeIntervalDays = 7,
-                waterChangePercent = 30,
-                lastWaterChangeEpochMs = nowEpochMs - (5L * dayMs),
-                createdEpochMs = nowEpochMs - (21L * dayMs),
-            )
-        database.tankDao().upsert(starterTank.toEntity())
-
-        val sampleTests =
-            listOf(
-                WaterTestLog(
-                    id = "log-seed-1",
-                    tankId = starterTankId,
-                    timestampEpochMs = nowEpochMs - (14L * dayMs),
-                    ammoniaPpm = 0.5,
-                    nitritePpm = 0.25,
-                    nitratePpm = 5.0,
-                    ph = 6.8,
-                    khDkh = 4.0,
-                    ghDgh = 6.0,
-                    tempC = 24.5,
-                    notes = "Mid-cycle check",
-                ),
-                WaterTestLog(
-                    id = "log-seed-2",
-                    tankId = starterTankId,
-                    timestampEpochMs = nowEpochMs - (7L * dayMs),
-                    ammoniaPpm = 0.0,
-                    nitritePpm = 0.1,
-                    nitratePpm = 12.0,
-                    ph = 6.7,
-                    khDkh = 4.0,
-                    ghDgh = 6.0,
-                    tempC = 24.6,
-                    notes = "Nitrite clearing",
-                ),
-                WaterTestLog(
-                    id = "log-seed-3",
-                    tankId = starterTankId,
-                    timestampEpochMs = nowEpochMs - (1L * dayMs),
-                    ammoniaPpm = 0.0,
-                    nitritePpm = 0.0,
-                    nitratePpm = 15.0,
-                    ph = 6.6,
-                    khDkh = 4.0,
-                    ghDgh = 6.0,
-                    tempC = 24.5,
-                    notes = "Cycled & stable",
-                ),
-            )
-        database.waterTestDao().upsertAll(sampleTests.map { it.toEntity() })
-
-        val tasks =
-            listOf(
-                MaintenanceTask(
-                    id = "task-wc-main",
-                    tankId = starterTankId,
-                    title = "Weekly 30% Water Change",
-                    taskType = MaintenanceTaskType.WATER_CHANGE,
-                    intervalDays = 7,
-                    lastDoneEpochMs = nowEpochMs - (5L * dayMs),
-                ),
-                MaintenanceTask(
-                    id = "task-filter-main",
-                    tankId = starterTankId,
-                    title = "Canister Filter Media Rinse",
-                    taskType = MaintenanceTaskType.FILTER_RINSE,
-                    intervalDays = 30,
-                    lastDoneEpochMs = nowEpochMs - (18L * dayMs),
-                ),
-            )
-        database.maintenanceTaskDao().upsertAll(tasks.map { it.toEntity() })
-
-        val starterStock =
-            listOf(
-                TankStockItem(id = "stock-1", tankId = starterTankId, speciesId = "neon_tetra", quantity = 10),
-                TankStockItem(id = "stock-2", tankId = starterTankId, speciesId = "amano_shrimp", quantity = 6),
-            )
-        database.tankStockDao().upsertAll(starterStock.map { it.toEntity() })
+        val seed = buildStarterSeed(nowEpochMs)
+        database.tankDao().upsert(seed.tank.toEntity())
+        database.waterTestDao().upsertAll(seed.tests.map { it.toEntity() })
+        database.maintenanceTaskDao().upsertAll(seed.tasks.map { it.toEntity() })
+        database.tankStockDao().upsertAll(seed.stock.map { it.toEntity() })
     }
 
     suspend fun saveTank(tank: TankProfile) {
@@ -175,7 +94,7 @@ class AquariumRepository(
         nowEpochMs: Long = System.currentTimeMillis(),
     ) {
         val existing = database.maintenanceTaskDao().getById(taskId) ?: return
-        val updated = existing.copy(snoozedUntilEpochMs = nowEpochMs + (days.toLong() * dayMs))
+        val updated = existing.copy(snoozedUntilEpochMs = nowEpochMs + (days.toLong() * DAY_MS))
         database.maintenanceTaskDao().upsert(updated)
     }
 
@@ -222,4 +141,94 @@ class AquariumRepository(
             database.tankStockDao().upsertAll(payload.stockItems.map { it.toEntity() })
             payload.tanks.size
         }
+}
+
+private data class StarterSeed(
+    val tank: TankProfile,
+    val tests: List<WaterTestLog>,
+    val tasks: List<MaintenanceTask>,
+    val stock: List<TankStockItem>,
+)
+
+private fun buildStarterSeed(nowEpochMs: Long): StarterSeed {
+    val tankId = "tank-planted-main"
+    val tank =
+        TankProfile(
+            id = tankId,
+            name = "Nature Aquascape 75L",
+            tankType = TankType.PLANTED_HIGH_TECH,
+            shape = TankShape.RECTANGULAR,
+            volumeLiters = 75.0,
+            waterChangeIntervalDays = 7,
+            waterChangePercent = 30,
+            lastWaterChangeEpochMs = nowEpochMs - (5L * DAY_MS),
+            createdEpochMs = nowEpochMs - (21L * DAY_MS),
+        )
+    val tests =
+        listOf(
+            WaterTestLog(
+                id = "log-seed-1",
+                tankId = tankId,
+                timestampEpochMs = nowEpochMs - (14L * DAY_MS),
+                ammoniaPpm = 0.5,
+                nitritePpm = 0.25,
+                nitratePpm = 5.0,
+                ph = 6.8,
+                khDkh = 4.0,
+                ghDgh = 6.0,
+                tempC = 24.5,
+                notes = "Mid-cycle check",
+            ),
+            WaterTestLog(
+                id = "log-seed-2",
+                tankId = tankId,
+                timestampEpochMs = nowEpochMs - (7L * DAY_MS),
+                ammoniaPpm = 0.0,
+                nitritePpm = 0.1,
+                nitratePpm = 12.0,
+                ph = 6.7,
+                khDkh = 4.0,
+                ghDgh = 6.0,
+                tempC = 24.6,
+                notes = "Nitrite clearing",
+            ),
+            WaterTestLog(
+                id = "log-seed-3",
+                tankId = tankId,
+                timestampEpochMs = nowEpochMs - (1L * DAY_MS),
+                ammoniaPpm = 0.0,
+                nitritePpm = 0.0,
+                nitratePpm = 15.0,
+                ph = 6.6,
+                khDkh = 4.0,
+                ghDgh = 6.0,
+                tempC = 24.5,
+                notes = "Cycled & stable",
+            ),
+        )
+    val tasks =
+        listOf(
+            MaintenanceTask(
+                id = "task-wc-main",
+                tankId = tankId,
+                title = "Weekly 30% Water Change",
+                taskType = MaintenanceTaskType.WATER_CHANGE,
+                intervalDays = 7,
+                lastDoneEpochMs = nowEpochMs - (5L * DAY_MS),
+            ),
+            MaintenanceTask(
+                id = "task-filter-main",
+                tankId = tankId,
+                title = "Canister Filter Media Rinse",
+                taskType = MaintenanceTaskType.FILTER_RINSE,
+                intervalDays = 30,
+                lastDoneEpochMs = nowEpochMs - (18L * DAY_MS),
+            ),
+        )
+    val stock =
+        listOf(
+            TankStockItem(id = "stock-1", tankId = tankId, speciesId = "neon_tetra", quantity = 10),
+            TankStockItem(id = "stock-2", tankId = tankId, speciesId = "amano_shrimp", quantity = 6),
+        )
+    return StarterSeed(tank, tests, tasks, stock)
 }

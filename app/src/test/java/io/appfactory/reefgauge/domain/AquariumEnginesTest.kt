@@ -379,7 +379,44 @@ class AquariumEnginesTest {
         assertEquals(ParameterStatus.DANGER, spikeReport.severity)
         assertTrue(spikeReport.actionSteps.any { it.contains("40%") })
         assertTrue(spikeReport.dosingGuidance.contains("Reef balance"))
+    }
 
+    @Test
+    fun backupAndReportEngine_roundTripsJsonAndExportsCsv() {
+        val tank =
+            TankProfile(
+                id = "tank-adv",
+                name = "Reef, Main \"Display\"",
+                tankType = TankType.REEF_MIXED,
+                volumeLiters = 180.0,
+            )
+        val logOld =
+            WaterTestLog(
+                id = "log-1",
+                tankId = tank.id,
+                timestampEpochMs = 1_700_000_000_000L,
+                ammoniaPpm = 0.0,
+                nitritePpm = 0.0,
+                nitratePpm = 5.0,
+                ph = 8.2,
+                khDkh = 8.5,
+                ghDgh = 0.0,
+                tempC = 25.0,
+                salinitySg = 1.025,
+                calciumPpm = 420.0,
+                alkalinityDkh = 8.5,
+                magnesiumPpm = 1320.0,
+                notes = "Baseline, stable",
+            )
+        val logSpike =
+            logOld.copy(
+                id = "log-2",
+                timestampEpochMs = 1_700_086_400_000L,
+                ammoniaPpm = 0.5,
+                nitritePpm = 0.3,
+                notes = "",
+            )
+        val clown = SpeciesCatalog.findById("ocellaris_clownfish")!!
         val tasks =
             listOf(
                 MaintenanceTask(

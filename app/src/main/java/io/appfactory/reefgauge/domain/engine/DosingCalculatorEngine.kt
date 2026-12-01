@@ -91,6 +91,7 @@ object DosingCalculatorEngine {
      * - Magnesium stock: ~47,000 ppm Mg (1 mL raises 1 L by 47 ppm)
      * Enforces safe max daily rises: Alk <= 1.0 dKH/day, Ca <= 50 ppm/day, Mg <= 100 ppm/day.
      */
+    @Suppress("LongParameterList")
     fun calculateReefTwoPart(
         netVolumeLiters: Double,
         currentCaPpm: Double,

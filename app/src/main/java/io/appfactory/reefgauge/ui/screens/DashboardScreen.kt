@@ -147,35 +147,11 @@ fun DashboardScreen(
         }
 
         item(key = "recent_logs_header") {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(text = "Recent Water Tests", style = MaterialTheme.typography.titleMedium)
-                Text(
-                    text = "${state.activeTankLogs.size} logged",
-                    style = MonoMetricSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            RecentLogsHeader(count = state.activeTankLogs.size)
         }
 
         if (state.activeTankLogs.isEmpty()) {
-            item(key = "empty_logs") {
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-                ) {
-                    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("No water tests logged yet.", style = MaterialTheme.typography.titleSmall)
-                        Text(
-                            "Tap 'Log Test' to record NH3, NO2, NO3, pH, KH, GH, and Temperature.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-            }
+            item(key = "empty_logs") { EmptyLogsCard() }
         } else {
             items(state.activeTankLogs.take(6), key = { it.id }) { log ->
                 WaterTestLogRow(
@@ -184,6 +160,36 @@ fun DashboardScreen(
                     onDelete = { onDeleteLog(log.id) },
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun RecentLogsHeader(count: Int) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(text = "Recent Water Tests", style = MaterialTheme.typography.titleMedium)
+        Text(
+            text = "$count logged",
+            style = MonoMetricSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun EmptyLogsCard() {
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("No water tests logged yet.", style = MaterialTheme.typography.titleSmall)
+            Text(
+                "Tap 'Log Test' to record NH3, NO2, NO3, pH, KH, GH, and Temperature.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

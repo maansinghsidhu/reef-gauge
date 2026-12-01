@@ -205,57 +205,73 @@ fun ColorimetricSafeZoneGauge(
             }
         }
 
-        // Colorimetric Test-Strip Spectrum Bar
-        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text(
-                    text = "Reagent Colorimetric Strip",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                )
-                val safeRangeText =
-                    if (assessment.kind == ParameterKind.TEMP && useFahrenheit) {
-                        "Safe ${AquariumChemistryEngine.celsiusToFahrenheit(assessment.safeMin)}" +
-                            "–${AquariumChemistryEngine.celsiusToFahrenheit(assessment.safeMax)}°F"
-                    } else {
-                        "Safe ${AquariumChemistryEngine.round2(assessment.safeMin)}" +
-                            "–${AquariumChemistryEngine.round2(assessment.safeMax)} ${assessment.kind.unit}"
-                    }
-                Text(
-                    text = safeRangeText,
-                    style = MonoMetricSmall,
-                    color = KelpEmerald,
-                    maxLines = 1,
-                )
-            }
-            Spacer(modifier = Modifier.height(6.dp))
-            Canvas(
-                modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .height(18.dp)
-                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(9.dp)),
-            ) {
-                drawRoundRect(
-                    brush = Brush.horizontalGradient(colors = stripColors),
-                    cornerRadius = CornerRadius(9.dp.toPx(), 9.dp.toPx()),
-                )
-                val markerX = (animatedNeedle * size.width).coerceIn(6.dp.toPx(), size.width - 6.dp.toPx())
-                drawCircle(
-                    color = Color.White,
-                    radius = 7.dp.toPx(),
-                    center = Offset(markerX, size.height / 2f),
-                )
-                drawCircle(
-                    color = activeAccent,
-                    radius = 4.5.dp.toPx(),
-                    center = Offset(markerX, size.height / 2f),
-                )
-            }
+        ColorimetricStripBar(
+            assessment = assessment,
+            useFahrenheit = useFahrenheit,
+            animatedNeedle = animatedNeedle,
+            activeAccent = activeAccent,
+            stripColors = stripColors,
+        )
+    }
+}
+
+@Composable
+private fun ColorimetricStripBar(
+    assessment: ParameterReadingAssessment,
+    useFahrenheit: Boolean,
+    animatedNeedle: Float,
+    activeAccent: Color,
+    stripColors: List<Color>,
+) {
+    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(
+                text = "Reagent Colorimetric Strip",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+            )
+            val safeRangeText =
+                if (assessment.kind == ParameterKind.TEMP && useFahrenheit) {
+                    "Safe ${AquariumChemistryEngine.celsiusToFahrenheit(assessment.safeMin)}" +
+                        "–${AquariumChemistryEngine.celsiusToFahrenheit(assessment.safeMax)}°F"
+                } else {
+                    "Safe ${AquariumChemistryEngine.round2(assessment.safeMin)}" +
+                        "–${AquariumChemistryEngine.round2(assessment.safeMax)} ${assessment.kind.unit}"
+                }
+            Text(
+                text = safeRangeText,
+                style = MonoMetricSmall,
+                color = KelpEmerald,
+                maxLines = 1,
+            )
+        }
+        Spacer(modifier = Modifier.height(6.dp))
+        Canvas(
+            modifier =
+            Modifier
+                .fillMaxWidth()
+                .height(18.dp)
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(9.dp)),
+        ) {
+            drawRoundRect(
+                brush = Brush.horizontalGradient(colors = stripColors),
+                cornerRadius = CornerRadius(9.dp.toPx(), 9.dp.toPx()),
+            )
+            val markerX = (animatedNeedle * size.width).coerceIn(6.dp.toPx(), size.width - 6.dp.toPx())
+            drawCircle(
+                color = Color.White,
+                radius = 7.dp.toPx(),
+                center = Offset(markerX, size.height / 2f),
+            )
+            drawCircle(
+                color = activeAccent,
+                radius = 4.5.dp.toPx(),
+                center = Offset(markerX, size.height / 2f),
+            )
         }
     }
 }
@@ -348,26 +364,36 @@ fun WaterTrendChart(
                 )
             }
         }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Text(
-                text = "Min: ${AquariumChemistryEngine.round2(minVal)} ${kind.unit}",
-                style = MonoMetricSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(
-                text = "Latest: ${AquariumChemistryEngine.round2(values.last())} ${kind.unit}",
-                style = MonoMetricSmall,
-                color = MaterialTheme.colorScheme.primary,
-            )
-            Text(
-                text = "Max: ${AquariumChemistryEngine.round2(maxVal)} ${kind.unit}",
-                style = MonoMetricSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+        TrendChartFooter(minVal = minVal, latestVal = values.last(), maxVal = maxVal, unit = kind.unit)
+    }
+}
+
+@Composable
+private fun TrendChartFooter(
+    minVal: Double,
+    latestVal: Double,
+    maxVal: Double,
+    unit: String,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Text(
+            text = "Min: ${AquariumChemistryEngine.round2(minVal)} $unit",
+            style = MonoMetricSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            text = "Latest: ${AquariumChemistryEngine.round2(latestVal)} $unit",
+            style = MonoMetricSmall,
+            color = MaterialTheme.colorScheme.primary,
+        )
+        Text(
+            text = "Max: ${AquariumChemistryEngine.round2(maxVal)} $unit",
+            style = MonoMetricSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
