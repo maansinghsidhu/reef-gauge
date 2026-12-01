@@ -22,11 +22,24 @@
 -keepclassmembers class <1> {
     static <1>$Companion Companion;
 }
+-keep class io.appfactory.reefgauge.domain.model.** { *; }
 
-# Room & domain models
+# Room database, entities, DAOs, and generated implementations
 -keep class * extends androidx.room.RoomDatabase
+-keep class * extends androidx.room.RoomOpenHelper
 -keep @androidx.room.Entity class * { *; }
 -keep @androidx.room.Dao class * { *; }
+-keep class io.appfactory.reefgauge.data.local.**_Impl { *; }
+-keep class io.appfactory.reefgauge.data.local.**_Impl$* { *; }
 
-# Coroutines
+# Glance Widgets & BroadcastReceivers
+-keep class * extends androidx.glance.appwidget.GlanceAppWidgetReceiver { *; }
+-keep class * extends androidx.glance.appwidget.GlanceAppWidget { *; }
+-keep class io.appfactory.reefgauge.platform.TankHealthWidgetReceiver { *; }
+-keep class io.appfactory.reefgauge.platform.TankHealthWidget { *; }
+-keep class io.appfactory.reefgauge.platform.MaintenanceActionReceiver { *; }
+
+# Coroutines & Play Firebase AI optional classes
 -dontwarn kotlinx.coroutines.debug.**
+-dontwarn com.google.firebase.**
+-dontwarn com.google.android.gms.**

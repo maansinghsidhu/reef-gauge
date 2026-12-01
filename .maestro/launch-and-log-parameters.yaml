@@ -1,0 +1,29 @@
+appId: io.appfactory.reefgauge
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Nature Aquascape 75L"
+    timeout: 15000
+- tapOn:
+    id: "dismiss_onboarding_button"
+    optional: true
+- assertVisible: "ReefGauge"
+- tapOn:
+    id: "param_chip_NITRATE"
+    optional: true
+- tapOn:
+    id: "param_chip_PH"
+    optional: true
+- takeScreenshot: "01-dashboard-safe-zone-gauge"
+- tapOn:
+    id: "log_test_fab"
+- extendedWaitUntil:
+    visible: "Save Reading"
+    timeout: 10000
+- tapOn:
+    id: "save_water_test_button"
+- extendedWaitUntil:
+    visible: "Water test logged"
+    timeout: 10000
+- takeScreenshot: "02-dashboard-after-water-test"

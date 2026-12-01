@@ -13,7 +13,7 @@ import io.appfactory.reefgauge.domain.model.WaterTestLog
 import kotlin.math.PI
 import kotlin.math.max
 import kotlin.math.pow
-import kotlin.math.roundToInt
+import kotlin.math.round
 
 object AquariumChemistryEngine {
     private const val LITERS_PER_US_GALLON = 3.785411784
@@ -203,7 +203,7 @@ object AquariumChemistryEngine {
     fun round2(value: Double): Double = roundScaled(value, 100.0)
 }
 
-private fun roundScaled(value: Double, scale: Double): Double = (value * scale).roundToInt() / scale
+private fun roundScaled(value: Double, scale: Double): Double = round(value * scale) / scale
 
 private fun buildSpikeAlerts(log: WaterTestLog): List<String> {
     val alerts = mutableListOf<String>()

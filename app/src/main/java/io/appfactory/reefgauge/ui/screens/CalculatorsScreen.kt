@@ -390,10 +390,12 @@ private fun DosingAndAdvancedChemistryPanel(defaultVolumeLiters: Double) {
                 )
                 if (method == DosingMethod.REEF_TWO_PART) {
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        NumericField("Cur Ca", currentCa, { currentCa = it }, Modifier.weight(1f))
-                        NumericField("Tgt Ca", targetCa, { targetCa = it }, Modifier.weight(1f))
-                        NumericField("Cur Alk", currentAlk, { currentAlk = it }, Modifier.weight(1f))
-                        NumericField("Tgt Alk", targetAlk, { targetAlk = it }, Modifier.weight(1f))
+                        NumericField("Cur Ca (ppm)", currentCa, { currentCa = it }, Modifier.weight(1f))
+                        NumericField("Tgt Ca (ppm)", targetCa, { targetCa = it }, Modifier.weight(1f))
+                    }
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        NumericField("Cur Alk (dKH)", currentAlk, { currentAlk = it }, Modifier.weight(1f))
+                        NumericField("Tgt Alk (dKH)", targetAlk, { targetAlk = it }, Modifier.weight(1f))
                     }
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         NumericField("Cur Mg (ppm)", currentMg, { currentMg = it }, Modifier.weight(1f))
@@ -464,10 +466,12 @@ private fun ToxicAmmoniaAndCo2Card() {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("Toxic Free-Ammonia (NH3) & CO2 Drop-Checker", style = MaterialTheme.typography.titleMedium)
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                NumericField("TAN ppm", tanPpm, { tanPpm = it }, Modifier.weight(1f))
+                NumericField("TAN (ppm)", tanPpm, { tanPpm = it }, Modifier.weight(1f))
                 NumericField("pH", phText, { phText = it }, Modifier.weight(1f))
-                NumericField("Temp °C", tempText, { tempText = it }, Modifier.weight(1f))
-                NumericField("KH dKH", khText, { khText = it }, Modifier.weight(1f))
+            }
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                NumericField("Temp (°C)", tempText, { tempText = it }, Modifier.weight(1f))
+                NumericField("KH (dKH)", khText, { khText = it }, Modifier.weight(1f))
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 MetricChipBox(

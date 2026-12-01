@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -59,14 +60,28 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 fun statusColor(status: ParameterStatus): Color = when (status) {
-    ParameterStatus.OPTIMAL -> KelpEmerald
-    ParameterStatus.CAUTION -> ReefAmber
-    ParameterStatus.DANGER -> CoralSalmon
+    ParameterStatus.OPTIMAL -> Color(0xFF047857)
+    ParameterStatus.CAUTION -> Color(0xFFB45309)
+    ParameterStatus.DANGER -> Color(0xFFBE123C)
+}
+
+@Composable
+fun statusTextColor(status: ParameterStatus): Color {
+    val isDark = MaterialTheme.colorScheme.background.red < 0.2f
+    return if (isDark) {
+        when (status) {
+            ParameterStatus.OPTIMAL -> Color(0xFF34D399)
+            ParameterStatus.CAUTION -> Color(0xFFFBBF24)
+            ParameterStatus.DANGER -> Color(0xFFFDA4AF)
+        }
+    } else {
+        statusColor(status)
+    }
 }
 
 @Composable
 fun StatusPill(label: String, status: ParameterStatus, modifier: Modifier = Modifier) {
-    val accent = statusColor(status)
+    val accent = statusTextColor(status)
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(50),
@@ -167,7 +182,7 @@ private fun SafeZoneArcBox(
     surfaceColor: Color,
 ) {
     Box(
-        modifier = Modifier.fillMaxWidth().height(175.dp),
+        modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 190.dp),
         contentAlignment = Alignment.Center,
     ) {
         Canvas(modifier = Modifier.size(175.dp)) {
@@ -221,6 +236,7 @@ private fun SafeZoneArcBox(
                 style = MonoMetricLarge,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
             Spacer(modifier = Modifier.height(4.dp))
             StatusPill(label = assessment.label, status = assessment.status)
