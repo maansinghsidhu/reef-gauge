@@ -21,8 +21,7 @@ appId: io.appfactory.reefgauge
 - extendedWaitUntil:
     visible: "Save Reading"
     timeout: 10000
-- tapOn:
-    id: "save_water_test_button"
+- tapOn: "Save Reading"
 - extendedWaitUntil:
     visible: "Water test logged"
     timeout: 10000

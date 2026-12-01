@@ -24,8 +24,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -34,7 +37,7 @@ import io.appfactory.reefgauge.domain.model.TankType
 import io.appfactory.reefgauge.domain.model.WaterTestLog
 import java.util.UUID
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun LogWaterTestSheet(tank: TankProfile, onDismiss: () -> Unit, onSave: (WaterTestLog) -> Unit) {
     val defaultPh = ((tank.targetPhMin + tank.targetPhMax) / 2.0).toString()
@@ -56,6 +59,7 @@ fun LogWaterTestSheet(tank: TankProfile, onDismiss: () -> Unit, onSave: (WaterTe
             modifier =
             Modifier
                 .fillMaxWidth()
+                .semantics { testTagsAsResourceId = true }
                 .imePadding()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 8.dp),
@@ -197,7 +201,7 @@ private fun MarineParameterFields(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun AddTankSheet(onDismiss: () -> Unit, onSave: (TankProfile) -> Unit) {
     var name by rememberSaveable { mutableStateOf("") }
@@ -213,6 +217,7 @@ fun AddTankSheet(onDismiss: () -> Unit, onSave: (TankProfile) -> Unit) {
             modifier =
             Modifier
                 .fillMaxWidth()
+                .semantics { testTagsAsResourceId = true }
                 .imePadding()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 8.dp),
