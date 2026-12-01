@@ -33,13 +33,13 @@ object SpeciesCompatibilityEngine {
         val phLabel = checkPhOverlap(speciesList, issues)
         checkTemperament(speciesList, issues)
 
-        val penalty =
+        val penalty: Int =
             issues.sumOf {
                 when (it.severity) {
                     ParameterStatus.DANGER -> 30
                     ParameterStatus.CAUTION -> 12
                     ParameterStatus.OPTIMAL -> 0
-                }
+                }.toInt()
             }
         val score = max(0, min(100, 100 - penalty))
         val overall =

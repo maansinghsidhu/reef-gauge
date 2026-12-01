@@ -222,7 +222,7 @@ private fun buildSpikeAlerts(log: WaterTestLog): List<String> {
 }
 
 private fun computeHealthScore(assessments: List<ParameterReadingAssessment>): Int {
-    val penalty =
+    val penalty: Int =
         assessments.sumOf { item ->
             when (item.status) {
                 ParameterStatus.OPTIMAL -> 0
@@ -230,7 +230,7 @@ private fun computeHealthScore(assessments: List<ParameterReadingAssessment>): I
                 ParameterStatus.DANGER -> {
                     if (item.kind == ParameterKind.AMMONIA || item.kind == ParameterKind.NITRITE) 35 else 20
                 }
-            }
+            }.toInt()
         }
     return (100 - penalty).coerceIn(0, 100)
 }
