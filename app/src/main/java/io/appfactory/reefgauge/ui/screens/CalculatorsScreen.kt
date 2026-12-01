@@ -57,59 +57,61 @@ fun CalculatorsScreen(
     var selectedTab by rememberSaveable(initialTab) { mutableIntStateOf(initialTab) }
     val tabs = listOf("Cycle", "Volume", "Dosing (Pro)")
 
-    LazyColumn(
-        modifier = modifier.fillMaxSize().testTag("calculators_screen"),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 96.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
-        item(key = "calc_header") {
-            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                tabs.forEachIndexed { index, label ->
-                    val tag =
-                        when (index) {
-                            0 -> "calc_tab_cycle"
-                            1 -> "calc_tab_volume"
-                            else -> "calc_tab_dosing"
-                        }
-                    SegmentedButton(
-                        selected = selectedTab == index,
-                        onClick = { selectedTab = index },
-                        shape = SegmentedButtonDefaults.itemShape(index = index, count = tabs.size),
-                        modifier = Modifier.testTag(tag),
-                    ) {
-                        Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Column(modifier = modifier.fillMaxSize().testTag("calculators_screen")) {
+        SingleChoiceSegmentedButtonRow(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+        ) {
+            tabs.forEachIndexed { index, label ->
+                val tag =
+                    when (index) {
+                        0 -> "calc_tab_cycle"
+                        1 -> "calc_tab_volume"
+                        else -> "calc_tab_dosing"
                     }
+                SegmentedButton(
+                    selected = selectedTab == index,
+                    onClick = { selectedTab = index },
+                    shape = SegmentedButtonDefaults.itemShape(index = index, count = tabs.size),
+                    modifier = Modifier.testTag(tag),
+                ) {
+                    Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
 
-        when (selectedTab) {
-            0 -> {
-                item(key = "cycle_panel") {
-                    NitrogenCyclePanel(assessment = state.cycleAssessment)
-                }
-            }
-            1 -> {
-                item(key = "volume_panel") {
-                    TankVolumeCalculatorPanel()
-                }
-            }
-            else -> {
-                if (state.isPro) {
-                    item(key = "dosing_panel") {
-                        DosingAndAdvancedChemistryPanel(
-                            defaultVolumeLiters = state.activeTank?.volumeLiters ?: 75.0,
-                        )
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 96.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            when (selectedTab) {
+                0 -> {
+                    item(key = "cycle_panel") {
+                        NitrogenCyclePanel(assessment = state.cycleAssessment)
                     }
-                } else {
-                    item(key = "dosing_pro_gate") {
-                        ProFeatureGateCard(
-                            title = "Pro Dosing & Advanced Chemistry",
-                            description =
-                            "Unlock Planted EI / PPS-Pro fertilizer schedules, Reef Two-Part " +
-                                "Ca/Alk/Mg dosing, Toxic Free-Ammonia (NH3), and CO2 Drop-Checker calculators.",
-                            onEnableProPreview = onEnableProPreview,
-                        )
+                }
+                1 -> {
+                    item(key = "volume_panel") {
+                        TankVolumeCalculatorPanel()
+                    }
+                }
+                else -> {
+                    if (state.isPro) {
+                        item(key = "dosing_panel") {
+                            DosingAndAdvancedChemistryPanel(
+                                defaultVolumeLiters = state.activeTank?.volumeLiters ?: 75.0,
+                            )
+                        }
+                    } else {
+                        item(key = "dosing_pro_gate") {
+                            ProFeatureGateCard(
+                                title = "Pro Dosing & Advanced Chemistry",
+                                description =
+                                "Unlock Planted EI / PPS-Pro fertilizer schedules, Reef Two-Part " +
+                                    "Ca/Alk/Mg dosing, Toxic Free-Ammonia (NH3), and CO2 Drop-Checker calculators.",
+                                onEnableProPreview = onEnableProPreview,
+                            )
+                        }
                     }
                 }
             }

@@ -60,7 +60,9 @@ class AppRootUiTest {
         composeRule.onNodeWithText("ReefGauge PRO").assertIsDisplayed()
 
         composeRule.onNodeWithTag("nav_calculators").performClick()
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("calc_tab_dosing").performClick()
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("dosing_schedule_card").assertExists()
         composeRule.onNodeWithText("Fertilizer & Reef Dosing Calculator").assertIsDisplayed()
 
