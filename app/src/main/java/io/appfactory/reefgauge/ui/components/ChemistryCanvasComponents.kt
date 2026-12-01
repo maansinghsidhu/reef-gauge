@@ -137,73 +137,17 @@ fun ColorimetricSafeZoneGauge(
         modifier = modifier.fillMaxWidth().testTag("colorimetric_safe_zone_gauge"),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(
-            modifier = Modifier.fillMaxWidth().height(175.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Canvas(modifier = Modifier.size(175.dp)) {
-                val strokeWidth = 16.dp.toPx()
-                val arcSize = Size(size.width - strokeWidth, size.height - strokeWidth)
-                val topLeft = Offset(strokeWidth / 2f, strokeWidth / 2f)
-                val startAngle = 150f
-                val sweepTotal = 240f
-
-                // Base track
-                drawArc(
-                    color = trackColor.copy(alpha = 0.45f),
-                    startAngle = startAngle,
-                    sweepAngle = sweepTotal,
-                    useCenter = false,
-                    topLeft = topLeft,
-                    size = arcSize,
-                    style = Stroke(width = strokeWidth, cap = StrokeCap.Round),
-                )
-
-                // Safe zone arc segment
-                val safeStartFrac = ((assessment.safeMin - gaugeMin) / (gaugeMax - gaugeMin)).toFloat().coerceIn(0f, 1f)
-                val safeEndFrac = ((assessment.safeMax - gaugeMin) / (gaugeMax - gaugeMin)).toFloat().coerceIn(0f, 1f)
-                val safeSweep = ((safeEndFrac - safeStartFrac).coerceAtLeast(0.08f)) * sweepTotal
-                drawArc(
-                    color = KelpEmerald.copy(alpha = 0.85f),
-                    startAngle = startAngle + (safeStartFrac * sweepTotal),
-                    sweepAngle = safeSweep.coerceAtMost(sweepTotal),
-                    useCenter = false,
-                    topLeft = topLeft,
-                    size = arcSize,
-                    style = Stroke(width = strokeWidth, cap = StrokeCap.Round),
-                )
-
-                // Active reading indicator dot on arc
-                val needleAngleRad = ((startAngle + animatedNeedle * sweepTotal) * PI / 180.0).toFloat()
-                val radius = arcSize.width / 2f
-                val center = Offset(size.width / 2f, size.height / 2f)
-                val dotOffset =
-                    Offset(
-                        x = center.x + radius * cos(needleAngleRad),
-                        y = center.y + radius * sin(needleAngleRad),
-                    )
-                drawCircle(color = activeAccent, radius = 10.dp.toPx(), center = dotOffset)
-                drawCircle(color = surfaceColor, radius = 4.5.dp.toPx(), center = dotOffset)
-            }
-
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    text = assessment.kind.fullName,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    text = "$displayValue $displayUnit",
-                    style = MonoMetricLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                StatusPill(label = assessment.label, status = assessment.status)
-            }
-        }
+        SafeZoneArcBox(
+            assessment = assessment,
+            gaugeMin = gaugeMin,
+            gaugeMax = gaugeMax,
+            animatedNeedle = animatedNeedle,
+            displayValue = displayValue,
+            displayUnit = displayUnit,
+            trackColor = trackColor,
+            activeAccent = activeAccent,
+            surfaceColor = surfaceColor,
+        )
 
         ColorimetricStripBar(
             assessment = assessment,
@@ -212,6 +156,80 @@ fun ColorimetricSafeZoneGauge(
             activeAccent = activeAccent,
             stripColors = stripColors,
         )
+    }
+}
+
+@Composable
+private fun SafeZoneArcBox(
+    assessment: ParameterReadingAssessment,
+    gaugeMin: Double,
+    gaugeMax: Double,
+    animatedNeedle: Float,
+    displayValue: String,
+    displayUnit: String,
+    trackColor: Color,
+    activeAccent: Color,
+    surfaceColor: Color,
+) {
+    Box(
+        modifier = Modifier.fillMaxWidth().height(175.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Canvas(modifier = Modifier.size(175.dp)) {
+            val strokeWidth = 16.dp.toPx()
+            val arcSize = Size(size.width - strokeWidth, size.height - strokeWidth)
+            val topLeft = Offset(strokeWidth / 2f, strokeWidth / 2f)
+            val startAngle = 150f
+            val sweepTotal = 240f
+
+            drawArc(
+                color = trackColor.copy(alpha = 0.45f),
+                startAngle = startAngle,
+                sweepAngle = sweepTotal,
+                useCenter = false,
+                topLeft = topLeft,
+                size = arcSize,
+                style = Stroke(width = strokeWidth, cap = StrokeCap.Round),
+            )
+
+            val safeStartFrac = ((assessment.safeMin - gaugeMin) / (gaugeMax - gaugeMin)).toFloat().coerceIn(0f, 1f)
+            val safeEndFrac = ((assessment.safeMax - gaugeMin) / (gaugeMax - gaugeMin)).toFloat().coerceIn(0f, 1f)
+            val safeSweep = ((safeEndFrac - safeStartFrac).coerceAtLeast(0.08f)) * sweepTotal
+            drawArc(
+                color = KelpEmerald.copy(alpha = 0.85f),
+                startAngle = startAngle + (safeStartFrac * sweepTotal),
+                sweepAngle = safeSweep.coerceAtMost(sweepTotal),
+                useCenter = false,
+                topLeft = topLeft,
+                size = arcSize,
+                style = Stroke(width = strokeWidth, cap = StrokeCap.Round),
+            )
+
+            val needleAngleRad = ((startAngle + animatedNeedle * sweepTotal) * PI / 180.0).toFloat()
+            val radius = arcSize.width / 2f
+            val center = Offset(size.width / 2f, size.height / 2f)
+            val dotOffset = Offset(center.x + radius * cos(needleAngleRad), center.y + radius * sin(needleAngleRad))
+            drawCircle(color = activeAccent, radius = 10.dp.toPx(), center = dotOffset)
+            drawCircle(color = surfaceColor, radius = 4.5.dp.toPx(), center = dotOffset)
+        }
+
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                text = assessment.kind.fullName,
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = "$displayValue $displayUnit",
+                style = MonoMetricLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            StatusPill(label = assessment.label, status = assessment.status)
+        }
     }
 }
 

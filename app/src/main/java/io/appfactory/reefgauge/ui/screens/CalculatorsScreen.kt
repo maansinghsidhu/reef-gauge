@@ -246,29 +246,37 @@ private fun TankVolumeCalculatorPanel() {
                 onWcChange = { wcPct = it },
             )
 
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                MetricChipBox(
-                    label = "Net Water (L)",
-                    value = "${result.netWaterLiters} L",
-                    accent = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.weight(1f).testTag("volume_result_liters"),
-                )
-                MetricChipBox(
-                    label = "US Gallons",
-                    value = "${result.netUsGallons} gal",
-                    accent = MaterialTheme.colorScheme.secondary,
-                    modifier = Modifier.weight(1f),
-                )
-            }
-            Text(
-                text = "Gross: ${result.grossLiters} L · Substrate displaced: ${result.substrateLiters} L · " +
-                    "Water change (${wcPct.ifBlank { "0" }}%): ${result.waterChangeLiters} L " +
-                    "(${result.waterChangeUsGallons} gal)",
-                style = MonoMetricSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            VolumeResultSummary(result = result, wcPct = wcPct)
         }
     }
+}
+
+@Composable
+private fun VolumeResultSummary(
+    result: io.appfactory.reefgauge.domain.model.TankVolumeResult,
+    wcPct: String,
+) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        MetricChipBox(
+            label = "Net Water (L)",
+            value = "${result.netWaterLiters} L",
+            accent = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.weight(1f).testTag("volume_result_liters"),
+        )
+        MetricChipBox(
+            label = "US Gallons",
+            value = "${result.netUsGallons} gal",
+            accent = MaterialTheme.colorScheme.secondary,
+            modifier = Modifier.weight(1f),
+        )
+    }
+    Text(
+        text = "Gross: ${result.grossLiters} L · Substrate displaced: ${result.substrateLiters} L · " +
+            "Water change (${wcPct.ifBlank { "0" }}%): ${result.waterChangeLiters} L " +
+            "(${result.waterChangeUsGallons} gal)",
+        style = MonoMetricSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 @Composable

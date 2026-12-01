@@ -164,48 +164,7 @@ private fun buildStarterSeed(nowEpochMs: Long): StarterSeed {
             lastWaterChangeEpochMs = nowEpochMs - (5L * DAY_MS),
             createdEpochMs = nowEpochMs - (21L * DAY_MS),
         )
-    val tests =
-        listOf(
-            WaterTestLog(
-                id = "log-seed-1",
-                tankId = tankId,
-                timestampEpochMs = nowEpochMs - (14L * DAY_MS),
-                ammoniaPpm = 0.5,
-                nitritePpm = 0.25,
-                nitratePpm = 5.0,
-                ph = 6.8,
-                khDkh = 4.0,
-                ghDgh = 6.0,
-                tempC = 24.5,
-                notes = "Mid-cycle check",
-            ),
-            WaterTestLog(
-                id = "log-seed-2",
-                tankId = tankId,
-                timestampEpochMs = nowEpochMs - (7L * DAY_MS),
-                ammoniaPpm = 0.0,
-                nitritePpm = 0.1,
-                nitratePpm = 12.0,
-                ph = 6.7,
-                khDkh = 4.0,
-                ghDgh = 6.0,
-                tempC = 24.6,
-                notes = "Nitrite clearing",
-            ),
-            WaterTestLog(
-                id = "log-seed-3",
-                tankId = tankId,
-                timestampEpochMs = nowEpochMs - (1L * DAY_MS),
-                ammoniaPpm = 0.0,
-                nitritePpm = 0.0,
-                nitratePpm = 15.0,
-                ph = 6.6,
-                khDkh = 4.0,
-                ghDgh = 6.0,
-                tempC = 24.5,
-                notes = "Cycled & stable",
-            ),
-        )
+    val tests = buildStarterTests(tankId, nowEpochMs)
     val tasks =
         listOf(
             MaintenanceTask(
@@ -232,3 +191,49 @@ private fun buildStarterSeed(nowEpochMs: Long): StarterSeed {
         )
     return StarterSeed(tank, tests, tasks, stock)
 }
+
+private fun buildStarterTests(
+    tankId: String,
+    nowEpochMs: Long,
+): List<WaterTestLog> =
+    listOf(
+        WaterTestLog(
+            id = "log-seed-1",
+            tankId = tankId,
+            timestampEpochMs = nowEpochMs - (14L * DAY_MS),
+            ammoniaPpm = 0.5,
+            nitritePpm = 0.25,
+            nitratePpm = 5.0,
+            ph = 6.8,
+            khDkh = 4.0,
+            ghDgh = 6.0,
+            tempC = 24.5,
+            notes = "Mid-cycle check",
+        ),
+        WaterTestLog(
+            id = "log-seed-2",
+            tankId = tankId,
+            timestampEpochMs = nowEpochMs - (7L * DAY_MS),
+            ammoniaPpm = 0.0,
+            nitritePpm = 0.1,
+            nitratePpm = 12.0,
+            ph = 6.7,
+            khDkh = 4.0,
+            ghDgh = 6.0,
+            tempC = 24.6,
+            notes = "Nitrite clearing",
+        ),
+        WaterTestLog(
+            id = "log-seed-3",
+            tankId = tankId,
+            timestampEpochMs = nowEpochMs - (1L * DAY_MS),
+            ammoniaPpm = 0.0,
+            nitritePpm = 0.0,
+            nitratePpm = 15.0,
+            ph = 6.6,
+            khDkh = 4.0,
+            ghDgh = 6.0,
+            tempC = 24.5,
+            notes = "Cycled & stable",
+        ),
+    )

@@ -107,58 +107,35 @@ fun DashboardScreen(
 
         val health = state.healthSummary
         if (health != null && health.spikeAlerts.isNotEmpty()) {
-            item(key = "spike_alerts") {
-                SpikeAlertBanner(alerts = health.spikeAlerts)
-            }
+            item(key = "spike_alerts") { SpikeAlertBanner(alerts = health.spikeAlerts) }
         }
-
         item(key = "gauge_card") {
             SafeZoneGaugeCard(
-                tank = activeTank,
-                health = health,
-                selectedKind = state.selectedGaugeParameter,
-                useFahrenheit = state.preferences.useFahrenheit,
-                onSelectKind = onSelectGaugeParam,
-                onOpenLogTest = onOpenLogTest,
+                activeTank,
+                health,
+                state.selectedGaugeParameter,
+                state.preferences.useFahrenheit,
+                onSelectGaugeParam,
+                onOpenLogTest,
             )
         }
-
         item(key = "trend_card") {
-            TrendSparklineCard(
-                logs = state.activeTankLogs,
-                selectedKind = state.selectedGaugeParameter,
-            )
+            TrendSparklineCard(state.activeTankLogs, state.selectedGaugeParameter)
         }
-
         if (state.activeTankTasks.isNotEmpty()) {
             item(key = "maintenance_header") {
-                Text(
-                    text = "Water Change & Maintenance",
-                    style = MaterialTheme.typography.titleMedium,
-                )
+                Text("Water Change & Maintenance", style = MaterialTheme.typography.titleMedium)
             }
             items(state.activeTankTasks, key = { it.id }) { task ->
-                MaintenanceTaskCard(
-                    task = task,
-                    onMarkDone = { onMarkTaskDone(task.id) },
-                    onSnooze = { onSnoozeTask(task.id) },
-                )
+                MaintenanceTaskCard(task, { onMarkTaskDone(task.id) }, { onSnoozeTask(task.id) })
             }
         }
-
-        item(key = "recent_logs_header") {
-            RecentLogsHeader(count = state.activeTankLogs.size)
-        }
-
+        item(key = "recent_logs_header") { RecentLogsHeader(count = state.activeTankLogs.size) }
         if (state.activeTankLogs.isEmpty()) {
             item(key = "empty_logs") { EmptyLogsCard() }
         } else {
             items(state.activeTankLogs.take(6), key = { it.id }) { log ->
-                WaterTestLogRow(
-                    log = log,
-                    useFahrenheit = state.preferences.useFahrenheit,
-                    onDelete = { onDeleteLog(log.id) },
-                )
+                WaterTestLogRow(log, state.preferences.useFahrenheit) { onDeleteLog(log.id) }
             }
         }
     }

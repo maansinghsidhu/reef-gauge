@@ -138,18 +138,17 @@ fun AppRootContent(
     var showRestoreDialog by rememberSaveable { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
 
-    LaunchedEffect(initialShortcutAction) {
-        when (initialShortcutAction) {
-            MaintenanceNotificationHelper.ACTION_LOG_TEST -> {
-                selectedTabIndex = ReefTab.DASHBOARD.ordinal
-                showLogSheet = true
-            }
-            MaintenanceNotificationHelper.ACTION_DOSING_CALC -> {
-                calcInitialTab = 2
-                selectedTabIndex = ReefTab.CALCULATORS.ordinal
-            }
-        }
-    }
+    ShortcutHandlerEffect(
+        action = initialShortcutAction,
+        onOpenLogTest = {
+            selectedTabIndex = ReefTab.DASHBOARD.ordinal
+            showLogSheet = true
+        },
+        onOpenDosingCalc = {
+            calcInitialTab = 2
+            selectedTabIndex = ReefTab.CALCULATORS.ordinal
+        },
+    )
 
     LaunchedEffect(state.snackbarMessage) {
         val msg = state.snackbarMessage ?: return@LaunchedEffect
@@ -173,40 +172,35 @@ fun AppRootContent(
                 )
             }
         },
-        bottomBar = {
-            ReefGaugeBottomBar(
-                selectedTabIndex = selectedTabIndex,
-                onSelectTab = { selectedTabIndex = it },
-            )
-        },
+        bottomBar = { ReefGaugeBottomBar(selectedTabIndex) { selectedTabIndex = it } },
     ) { innerPadding ->
         AppTabHost(
-            currentTab = currentTab,
-            calcInitialTab = calcInitialTab,
-            state = state,
-            onSelectTank = onSelectTank,
-            onOpenAddTank = { showAddTankSheet = true },
-            onOpenLogTest = { showLogSheet = true },
-            onOpenRestoreBackup = { showRestoreDialog = true },
-            onSelectGaugeParam = onSelectGaugeParam,
-            onMarkTaskDone = onMarkTaskDone,
-            onSnoozeTask = onSnoozeTask,
-            onDeleteLog = onDeleteLog,
-            onToggleStockSpecies = onToggleStockSpecies,
-            onRunAdvisor = onRunAdvisor,
-            onExportPdf = onExportPdf,
-            onExportCsv = onExportCsv,
-            onSetTier = onSetTier,
-            onSetUseFahrenheit = onSetUseFahrenheit,
-            onSetUseGallons = onSetUseGallons,
-            onSetThemeMode = onSetThemeMode,
-            onSetDynamicColor = onSetDynamicColor,
-            onDismissOnboarding = onDismissOnboarding,
-            onExportBackup = onExportBackup,
-            onSendTestNotification = onSendTestNotification,
-            onSignIn = onSignIn,
-            onSignOut = onSignOut,
-            modifier = Modifier.padding(innerPadding),
+            currentTab,
+            calcInitialTab,
+            state,
+            onSelectTank,
+            { showAddTankSheet = true },
+            { showLogSheet = true },
+            { showRestoreDialog = true },
+            onSelectGaugeParam,
+            onMarkTaskDone,
+            onSnoozeTask,
+            onDeleteLog,
+            onToggleStockSpecies,
+            onRunAdvisor,
+            onExportPdf,
+            onExportCsv,
+            onSetTier,
+            onSetUseFahrenheit,
+            onSetUseGallons,
+            onSetThemeMode,
+            onSetDynamicColor,
+            onDismissOnboarding,
+            onExportBackup,
+            onSendTestNotification,
+            onSignIn,
+            onSignOut,
+            Modifier.padding(innerPadding),
         )
     }
 
@@ -222,6 +216,20 @@ fun AppRootContent(
         onSaveTank = onSaveTank,
         onRestoreBackup = onRestoreBackup,
     )
+}
+
+@Composable
+private fun ShortcutHandlerEffect(
+    action: String?,
+    onOpenLogTest: () -> Unit,
+    onOpenDosingCalc: () -> Unit,
+) {
+    LaunchedEffect(action) {
+        when (action) {
+            MaintenanceNotificationHelper.ACTION_LOG_TEST -> onOpenLogTest()
+            MaintenanceNotificationHelper.ACTION_DOSING_CALC -> onOpenDosingCalc()
+        }
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

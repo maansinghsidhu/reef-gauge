@@ -478,7 +478,7 @@ object SpeciesCatalog {
         ),
     )
 
-    private fun marineAndReef(): List<SpeciesProfile> = marineReefPartA() + marineReefPartB()
+    private fun marineAndReef(): List<SpeciesProfile> = marineReefPartA() + marineReefPartB() + marineReefPartC()
 
     private fun marineReefPartA(): List<SpeciesProfile> = listOf(
         sp(
@@ -537,6 +537,9 @@ object SpeciesCatalog {
             "Herbivore (marine algae sheets, nori, spirulina flakes)",
             "Stunning canary-yellow surgeonfish. Active grazer requiring ample swimming length."
         ),
+    )
+
+    private fun marineReefPartB(): List<SpeciesProfile> = listOf(
         sp(
             "blue_hippo_tang", "Blue Hippo Tang", "Paracanthurus hepatus", WaterType.MARINE,
             "Tang", 24.0, 28.0, 8.1, 8.4, 0.0, 0.0, 450,
@@ -565,9 +568,6 @@ object SpeciesCatalog {
             "Carnivore (brine shrimp, mysis, flatworms, copepods)",
             "Active pink-and-blue striped wrasse that controls pest pyramidellid snails."
         ),
-    )
-
-    private fun marineReefPartB(): List<SpeciesProfile> = listOf(
         sp(
             "banggai_cardinalfish", "Banggai Cardinalfish", "Pterapogon kauderni", WaterType.MARINE,
             "Cardinalfish", 24.0, 27.0, 8.1, 8.4, 0.0, 0.0, 110,
@@ -582,6 +582,9 @@ object SpeciesCatalog {
             "Carnivore (mysis, brine shrimp, prepared marine foods)",
             "Polka-dotted body with yellow face and dark mid-body band. Peaceful shoaler."
         ),
+    )
+
+    private fun marineReefPartC(): List<SpeciesProfile> = listOf(
         sp(
             "tailspot_blenny", "Tailspot Blenny", "Ecsenius stigmatura", WaterType.MARINE,
             "Blenny", 24.0, 27.0, 8.1, 8.4, 0.0, 0.0, 75,

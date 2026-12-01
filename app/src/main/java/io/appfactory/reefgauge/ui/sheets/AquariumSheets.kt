@@ -65,17 +65,22 @@ fun LogWaterTestSheet(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text("Log Water Test · ${tank.name}", style = MaterialTheme.typography.titleLarge)
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SheetDecimalField("NH3 (ppm)", nh3, { nh3 = it }, Modifier.weight(1f).testTag("input_nh3"))
-                SheetDecimalField("NO2 (ppm)", no2, { no2 = it }, Modifier.weight(1f).testTag("input_no2"))
-                SheetDecimalField("NO3 (ppm)", no3, { no3 = it }, Modifier.weight(1f).testTag("input_no3"))
-            }
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SheetDecimalField("pH", ph, { ph = it }, Modifier.weight(1f).testTag("input_ph"))
-                SheetDecimalField("KH (dKH)", kh, { kh = it }, Modifier.weight(1f).testTag("input_kh"))
-                SheetDecimalField("GH (dGH)", gh, { gh = it }, Modifier.weight(1f).testTag("input_gh"))
-            }
-            SheetDecimalField("Temp (°C)", tempC, { tempC = it }, Modifier.fillMaxWidth().testTag("input_temp"))
+            CoreParameterFields(
+                nh3 = nh3,
+                no2 = no2,
+                no3 = no3,
+                ph = ph,
+                kh = kh,
+                gh = gh,
+                tempC = tempC,
+                onNh3Change = { nh3 = it },
+                onNo2Change = { no2 = it },
+                onNo3Change = { no3 = it },
+                onPhChange = { ph = it },
+                onKhChange = { kh = it },
+                onGhChange = { gh = it },
+                onTempChange = { tempC = it },
+            )
 
             if (tank.tankType.isMarine) {
                 MarineParameterFields(
@@ -127,6 +132,36 @@ fun LogWaterTestSheet(
             )
         }
     }
+}
+
+@Composable
+private fun CoreParameterFields(
+    nh3: String,
+    no2: String,
+    no3: String,
+    ph: String,
+    kh: String,
+    gh: String,
+    tempC: String,
+    onNh3Change: (String) -> Unit,
+    onNo2Change: (String) -> Unit,
+    onNo3Change: (String) -> Unit,
+    onPhChange: (String) -> Unit,
+    onKhChange: (String) -> Unit,
+    onGhChange: (String) -> Unit,
+    onTempChange: (String) -> Unit,
+) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        SheetDecimalField("NH3 (ppm)", nh3, onNh3Change, Modifier.weight(1f).testTag("input_nh3"))
+        SheetDecimalField("NO2 (ppm)", no2, onNo2Change, Modifier.weight(1f).testTag("input_no2"))
+        SheetDecimalField("NO3 (ppm)", no3, onNo3Change, Modifier.weight(1f).testTag("input_no3"))
+    }
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        SheetDecimalField("pH", ph, onPhChange, Modifier.weight(1f).testTag("input_ph"))
+        SheetDecimalField("KH (dKH)", kh, onKhChange, Modifier.weight(1f).testTag("input_kh"))
+        SheetDecimalField("GH (dGH)", gh, onGhChange, Modifier.weight(1f).testTag("input_gh"))
+    }
+    SheetDecimalField("Temp (°C)", tempC, onTempChange, Modifier.fillMaxWidth().testTag("input_temp"))
 }
 
 @Composable
