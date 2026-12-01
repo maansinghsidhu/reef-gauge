@@ -253,8 +253,12 @@ class ReefGaugeViewModel(
     fun setPreviewTier(tier: AppTier) {
         viewModelScope.launch(Dispatchers.IO) {
             entitlementRepository.setPreviewTier(tier)
+            if (tier == AppTier.FREE) {
+                advisorReport.value = null
+            }
             snackbarMessage.value =
                 if (tier == AppTier.PRO) "Pro Preview enabled" else "Switched to Free tier"
+            TankHealthWidgetUpdater.refreshAsync(appContext)
         }
     }
 

@@ -369,19 +369,7 @@ private fun DosingAndAdvancedChemistryPanel(defaultVolumeLiters: Double) {
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text("Fertilizer & Reef Dosing Calculator", style = MaterialTheme.typography.titleLarge)
-                Row(
-                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    DosingMethod.entries.forEach { option ->
-                        FilterChip(
-                            selected = option == method,
-                            onClick = { methodName = option.name },
-                            modifier = Modifier.testTag("dosing_method_${option.name}"),
-                            label = { Text(option.displayName, maxLines = 1) },
-                        )
-                    }
-                }
+                DosingMethodChipRow(selected = method, onSelect = { methodName = it.name })
                 NumericField(
                     label = "Net Water Volume (L)",
                     value = volumeText,
@@ -389,16 +377,20 @@ private fun DosingAndAdvancedChemistryPanel(defaultVolumeLiters: Double) {
                     modifier = Modifier.fillMaxWidth(),
                 )
                 if (method == DosingMethod.REEF_TWO_PART) {
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        NumericField("Cur Ca", currentCa, { currentCa = it }, Modifier.weight(1f))
-                        NumericField("Tgt Ca", targetCa, { targetCa = it }, Modifier.weight(1f))
-                        NumericField("Cur Alk", currentAlk, { currentAlk = it }, Modifier.weight(1f))
-                        NumericField("Tgt Alk", targetAlk, { targetAlk = it }, Modifier.weight(1f))
-                    }
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        NumericField("Cur Mg (ppm)", currentMg, { currentMg = it }, Modifier.weight(1f))
-                        NumericField("Tgt Mg (ppm)", targetMg, { targetMg = it }, Modifier.weight(1f))
-                    }
+                    ReefTwoPartFields(
+                        currentCa,
+                        targetCa,
+                        currentAlk,
+                        targetAlk,
+                        currentMg,
+                        targetMg,
+                        { currentCa = it },
+                        { targetCa = it },
+                        { currentAlk = it },
+                        { targetAlk = it },
+                        { currentMg = it },
+                        { targetMg = it },
+                    )
                 }
                 Text(text = dosingPlan.headline, style = MaterialTheme.typography.titleSmall)
                 DosingScheduleEntries(schedule = dosingPlan.schedule)
@@ -411,6 +403,52 @@ private fun DosingAndAdvancedChemistryPanel(defaultVolumeLiters: Double) {
         }
 
         ToxicAmmoniaAndCo2Card()
+    }
+}
+
+@Composable
+private fun DosingMethodChipRow(selected: DosingMethod, onSelect: (DosingMethod) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        DosingMethod.entries.forEach { option ->
+            FilterChip(
+                selected = option == selected,
+                onClick = { onSelect(option) },
+                modifier = Modifier.testTag("dosing_method_${option.name}"),
+                label = { Text(option.displayName, maxLines = 1) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun ReefTwoPartFields(
+    currentCa: String,
+    targetCa: String,
+    currentAlk: String,
+    targetAlk: String,
+    currentMg: String,
+    targetMg: String,
+    onCurrentCaChange: (String) -> Unit,
+    onTargetCaChange: (String) -> Unit,
+    onCurrentAlkChange: (String) -> Unit,
+    onTargetAlkChange: (String) -> Unit,
+    onCurrentMgChange: (String) -> Unit,
+    onTargetMgChange: (String) -> Unit,
+) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        NumericField("Cur Ca (ppm)", currentCa, onCurrentCaChange, Modifier.weight(1f))
+        NumericField("Tgt Ca (ppm)", targetCa, onTargetCaChange, Modifier.weight(1f))
+    }
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        NumericField("Cur Alk (dKH)", currentAlk, onCurrentAlkChange, Modifier.weight(1f))
+        NumericField("Tgt Alk (dKH)", targetAlk, onTargetAlkChange, Modifier.weight(1f))
+    }
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        NumericField("Cur Mg (ppm)", currentMg, onCurrentMgChange, Modifier.weight(1f))
+        NumericField("Tgt Mg (ppm)", targetMg, onTargetMgChange, Modifier.weight(1f))
     }
 }
 
@@ -464,10 +502,12 @@ private fun ToxicAmmoniaAndCo2Card() {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("Toxic Free-Ammonia (NH3) & CO2 Drop-Checker", style = MaterialTheme.typography.titleMedium)
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                NumericField("TAN ppm", tanPpm, { tanPpm = it }, Modifier.weight(1f))
+                NumericField("TAN (ppm)", tanPpm, { tanPpm = it }, Modifier.weight(1f))
                 NumericField("pH", phText, { phText = it }, Modifier.weight(1f))
-                NumericField("Temp °C", tempText, { tempText = it }, Modifier.weight(1f))
-                NumericField("KH dKH", khText, { khText = it }, Modifier.weight(1f))
+            }
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                NumericField("Temp (°C)", tempText, { tempText = it }, Modifier.weight(1f))
+                NumericField("KH (dKH)", khText, { khText = it }, Modifier.weight(1f))
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 MetricChipBox(

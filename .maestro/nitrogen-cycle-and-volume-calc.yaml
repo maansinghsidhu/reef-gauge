@@ -1,0 +1,21 @@
+appId: io.appfactory.reefgauge
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Nature Aquascape 75L"
+    timeout: 15000
+- tapOn:
+    id: "nav_calculators"
+- extendedWaitUntil:
+    visible: "Nitrogen Cycle Tracker"
+    timeout: 10000
+- takeScreenshot: "03-nitrogen-cycle-tracker"
+- tapOn:
+    id: "calc_tab_volume"
+- extendedWaitUntil:
+    visible: "Tank Volume & Water-Change Calculator"
+    timeout: 10000
+- tapOn: "Bowfront"
+- assertVisible: "Net Water (L)"
+- takeScreenshot: "04-tank-volume-calculator"

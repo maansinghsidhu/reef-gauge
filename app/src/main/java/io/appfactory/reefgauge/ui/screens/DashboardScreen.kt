@@ -458,19 +458,19 @@ private fun MaintenanceTaskCard(task: MaintenanceTask, onMarkDone: () -> Unit, o
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
                     onClick = onMarkDone,
-                    modifier = Modifier.testTag("mark_task_done_button"),
+                    modifier = Modifier.testTag("mark_task_done_${task.id}"),
                 ) {
                     Icon(Icons.Filled.Check, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Mark Done", maxLines = 1)
+                    Text("Mark Done", maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 OutlinedButton(
                     onClick = onSnooze,
-                    modifier = Modifier.testTag("snooze_task_button"),
+                    modifier = Modifier.testTag("snooze_task_${task.id}"),
                 ) {
                     Icon(Icons.Filled.Snooze, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Snooze 1d", maxLines = 1)
+                    Text("Snooze 1d", maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }

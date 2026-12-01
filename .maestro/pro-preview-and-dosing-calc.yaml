@@ -1,0 +1,43 @@
+appId: io.appfactory.reefgauge
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Nature Aquascape 75L"
+    timeout: 15000
+- tapOn:
+    id: "nav_settings"
+- extendedWaitUntil:
+    visible: "Pro Preview"
+    timeout: 10000
+- tapOn:
+    id: "tier_toggle_pro"
+- extendedWaitUntil:
+    visible: "ReefGauge PRO"
+    timeout: 10000
+- takeScreenshot: "05-settings-pro-preview"
+- tapOn:
+    id: "nav_calculators"
+- extendedWaitUntil:
+    visible: "Dosing"
+    timeout: 10000
+- tapOn:
+    id: "calc_tab_dosing"
+- extendedWaitUntil:
+    visible: "Fertilizer & Reef Dosing Calculator"
+    timeout: 10000
+- tapOn:
+    id: "dosing_method_REEF_TWO_PART"
+    optional: true
+- takeScreenshot: "06-pro-dosing-calculator"
+- tapOn:
+    id: "nav_advisor"
+- extendedWaitUntil:
+    visible: "AI Aquascape & Chemistry Advisor"
+    timeout: 10000
+- tapOn:
+    id: "run_advisor_button"
+- extendedWaitUntil:
+    visible: "Recommended Actions"
+    timeout: 10000
+- takeScreenshot: "07-pro-ai-advisor"

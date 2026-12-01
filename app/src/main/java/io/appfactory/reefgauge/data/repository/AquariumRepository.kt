@@ -1,5 +1,6 @@
 package io.appfactory.reefgauge.data.repository
 
+import androidx.room.withTransaction
 import io.appfactory.reefgauge.data.local.ReefGaugeDatabase
 import io.appfactory.reefgauge.data.local.toDomain
 import io.appfactory.reefgauge.data.local.toEntity
@@ -115,15 +116,21 @@ class AquariumRepository(private val database: ReefGaugeDatabase) {
     }
 
     suspend fun restoreBackupJson(rawJson: String): Result<Int> =
-        BackupAndReportEngine.decodeBackup(rawJson).map { payload ->
-            database.tankStockDao().deleteAll()
-            database.maintenanceTaskDao().deleteAll()
-            database.waterTestDao().deleteAll()
-            database.tankDao().deleteAll()
-            database.tankDao().upsertAll(payload.tanks.map { it.toEntity() })
-            database.waterTestDao().upsertAll(payload.waterTests.map { it.toEntity() })
-            database.maintenanceTaskDao().upsertAll(payload.maintenanceTasks.map { it.toEntity() })
-            database.tankStockDao().upsertAll(payload.stockItems.map { it.toEntity() })
+        BackupAndReportEngine.decodeBackup(rawJson).mapCatching { payload ->
+            val validTankIds = payload.tanks.map { it.id }.toSet()
+            val validTests = payload.waterTests.filter { it.tankId in validTankIds }
+            val validTasks = payload.maintenanceTasks.filter { it.tankId in validTankIds }
+            val validStock = payload.stockItems.filter { it.tankId in validTankIds }
+            database.withTransaction {
+                database.tankStockDao().deleteAll()
+                database.maintenanceTaskDao().deleteAll()
+                database.waterTestDao().deleteAll()
+                database.tankDao().deleteAll()
+                database.tankDao().upsertAll(payload.tanks.map { it.toEntity() })
+                database.waterTestDao().upsertAll(validTests.map { it.toEntity() })
+                database.maintenanceTaskDao().upsertAll(validTasks.map { it.toEntity() })
+                database.tankStockDao().upsertAll(validStock.map { it.toEntity() })
+            }
             payload.tanks.size
         }
 }

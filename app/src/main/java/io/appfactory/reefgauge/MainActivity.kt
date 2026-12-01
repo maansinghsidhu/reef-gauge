@@ -26,7 +26,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        shortcutActionState.value = intent?.action
+        if (savedInstanceState == null) {
+            shortcutActionState.value = intent?.action
+        }
 
         setContent {
             val state by viewModel.uiState.collectAsStateWithLifecycle()
