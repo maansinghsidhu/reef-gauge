@@ -108,31 +108,63 @@ fun LogWaterTestSheet(
                 confirmTag = "save_water_test_button",
                 onDismiss = onDismiss,
                 onConfirm = {
-                    onSave(
-                        WaterTestLog(
-                            id = UUID.randomUUID().toString(),
-                            tankId = tank.id,
-                            timestampEpochMs = System.currentTimeMillis(),
-                            ammoniaPpm = nh3.toDoubleOrNull() ?: 0.0,
-                            nitritePpm = no2.toDoubleOrNull() ?: 0.0,
-                            nitratePpm = no3.toDoubleOrNull() ?: 0.0,
-                            ph = ph.toDoubleOrNull() ?: 7.0,
-                            khDkh = kh.toDoubleOrNull() ?: 4.0,
-                            ghDgh = gh.toDoubleOrNull() ?: 6.0,
-                            tempC = tempC.toDoubleOrNull() ?: 25.0,
-                            salinitySg = if (tank.tankType.isMarine) salinitySg.toDoubleOrNull() else null,
-                            calciumPpm = if (tank.tankType.isMarine) caPpm.toDoubleOrNull() else null,
-                            alkalinityDkh = if (tank.tankType.isMarine) alkDkh.toDoubleOrNull() else null,
-                            magnesiumPpm = if (tank.tankType.isMarine) mgPpm.toDoubleOrNull() else null,
-                            notes = notes.trim(),
-                        ),
-                    )
+                    val log =
+                        buildWaterTestLog(
+                            tank,
+                            nh3,
+                            no2,
+                            no3,
+                            ph,
+                            kh,
+                            gh,
+                            tempC,
+                            salinitySg,
+                            caPpm,
+                            alkDkh,
+                            mgPpm,
+                            notes,
+                        )
+                    onSave(log)
                     onDismiss()
                 },
             )
         }
     }
 }
+
+@Suppress("LongParameterList")
+private fun buildWaterTestLog(
+    tank: TankProfile,
+    nh3: String,
+    no2: String,
+    no3: String,
+    ph: String,
+    kh: String,
+    gh: String,
+    tempC: String,
+    salinitySg: String,
+    caPpm: String,
+    alkDkh: String,
+    mgPpm: String,
+    notes: String,
+): WaterTestLog =
+    WaterTestLog(
+        id = UUID.randomUUID().toString(),
+        tankId = tank.id,
+        timestampEpochMs = System.currentTimeMillis(),
+        ammoniaPpm = nh3.toDoubleOrNull() ?: 0.0,
+        nitritePpm = no2.toDoubleOrNull() ?: 0.0,
+        nitratePpm = no3.toDoubleOrNull() ?: 0.0,
+        ph = ph.toDoubleOrNull() ?: 7.0,
+        khDkh = kh.toDoubleOrNull() ?: 4.0,
+        ghDgh = gh.toDoubleOrNull() ?: 6.0,
+        tempC = tempC.toDoubleOrNull() ?: 25.0,
+        salinitySg = if (tank.tankType.isMarine) salinitySg.toDoubleOrNull() else null,
+        calciumPpm = if (tank.tankType.isMarine) caPpm.toDoubleOrNull() else null,
+        alkalinityDkh = if (tank.tankType.isMarine) alkDkh.toDoubleOrNull() else null,
+        magnesiumPpm = if (tank.tankType.isMarine) mgPpm.toDoubleOrNull() else null,
+        notes = notes.trim(),
+    )
 
 @Composable
 private fun CoreParameterFields(

@@ -64,6 +64,33 @@ private enum class ReefTab(
     SETTINGS("Settings", Icons.Filled.Settings, "nav_settings"),
 }
 
+@Suppress("LongParameterList")
+data class AppRootActions(
+    val onSelectTank: (String) -> Unit = {},
+    val onSaveTank: (TankProfile) -> Unit = {},
+    val onLogWaterTest: (WaterTestLog) -> Unit = {},
+    val onDeleteLog: (String) -> Unit = {},
+    val onSelectGaugeParam: (ParameterKind) -> Unit = {},
+    val onMarkTaskDone: (String) -> Unit = {},
+    val onSnoozeTask: (String) -> Unit = {},
+    val onToggleStockSpecies: (String) -> Unit = {},
+    val onRunAdvisor: () -> Unit = {},
+    val onExportPdf: () -> Unit = {},
+    val onExportCsv: () -> Unit = {},
+    val onSetTier: (AppTier) -> Unit = {},
+    val onSetUseFahrenheit: (Boolean) -> Unit = {},
+    val onSetUseGallons: (Boolean) -> Unit = {},
+    val onSetThemeMode: (ThemeMode) -> Unit = {},
+    val onSetDynamicColor: (Boolean) -> Unit = {},
+    val onDismissOnboarding: () -> Unit = {},
+    val onExportBackup: () -> Unit = {},
+    val onRestoreBackup: (String) -> Unit = {},
+    val onSendTestNotification: () -> Unit = {},
+    val onSignIn: (Activity?) -> Unit = {},
+    val onSignOut: () -> Unit = {},
+    val onClearSnackbar: () -> Unit = {},
+)
+
 @Composable
 fun AppRoot(
     viewModel: ReefGaugeViewModel,
@@ -71,64 +98,47 @@ fun AppRoot(
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val actions =
+        remember(viewModel) {
+            AppRootActions(
+                onSelectTank = viewModel::selectTank,
+                onSaveTank = viewModel::saveTank,
+                onLogWaterTest = viewModel::logWaterTest,
+                onDeleteLog = viewModel::deleteWaterTest,
+                onSelectGaugeParam = viewModel::selectGaugeParameter,
+                onMarkTaskDone = viewModel::markTaskDone,
+                onSnoozeTask = viewModel::snoozeTask,
+                onToggleStockSpecies = viewModel::toggleStockSpecies,
+                onRunAdvisor = viewModel::runAiAdvisor,
+                onExportPdf = viewModel::exportPdfReport,
+                onExportCsv = viewModel::exportCsvReport,
+                onSetTier = viewModel::setPreviewTier,
+                onSetUseFahrenheit = viewModel::setUseFahrenheit,
+                onSetUseGallons = viewModel::setUseGallons,
+                onSetThemeMode = viewModel::setThemeMode,
+                onSetDynamicColor = viewModel::setDynamicColor,
+                onDismissOnboarding = viewModel::dismissOnboarding,
+                onExportBackup = viewModel::exportBackupJson,
+                onRestoreBackup = viewModel::restoreBackupJson,
+                onSendTestNotification = viewModel::sendTestMaintenanceNotification,
+                onSignIn = viewModel::signIn,
+                onSignOut = viewModel::signOut,
+                onClearSnackbar = viewModel::clearSnackbar,
+            )
+        }
     AppRootContent(
         state = state,
         initialShortcutAction = initialShortcutAction,
-        onSelectTank = viewModel::selectTank,
-        onSaveTank = viewModel::saveTank,
-        onLogWaterTest = viewModel::logWaterTest,
-        onDeleteLog = viewModel::deleteWaterTest,
-        onSelectGaugeParam = viewModel::selectGaugeParameter,
-        onMarkTaskDone = viewModel::markTaskDone,
-        onSnoozeTask = viewModel::snoozeTask,
-        onToggleStockSpecies = viewModel::toggleStockSpecies,
-        onRunAdvisor = viewModel::runAiAdvisor,
-        onExportPdf = viewModel::exportPdfReport,
-        onExportCsv = viewModel::exportCsvReport,
-        onSetTier = viewModel::setPreviewTier,
-        onSetUseFahrenheit = viewModel::setUseFahrenheit,
-        onSetUseGallons = viewModel::setUseGallons,
-        onSetThemeMode = viewModel::setThemeMode,
-        onSetDynamicColor = viewModel::setDynamicColor,
-        onDismissOnboarding = viewModel::dismissOnboarding,
-        onExportBackup = viewModel::exportBackupJson,
-        onRestoreBackup = viewModel::restoreBackupJson,
-        onSendTestNotification = viewModel::sendTestMaintenanceNotification,
-        onSignIn = viewModel::signIn,
-        onSignOut = viewModel::signOut,
-        onClearSnackbar = viewModel::clearSnackbar,
+        actions = actions,
         modifier = modifier,
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppRootContent(
     state: ReefGaugeUiState,
     initialShortcutAction: String? = null,
-    onSelectTank: (String) -> Unit = {},
-    onSaveTank: (TankProfile) -> Unit = {},
-    onLogWaterTest: (WaterTestLog) -> Unit = {},
-    onDeleteLog: (String) -> Unit = {},
-    onSelectGaugeParam: (ParameterKind) -> Unit = {},
-    onMarkTaskDone: (String) -> Unit = {},
-    onSnoozeTask: (String) -> Unit = {},
-    onToggleStockSpecies: (String) -> Unit = {},
-    onRunAdvisor: () -> Unit = {},
-    onExportPdf: () -> Unit = {},
-    onExportCsv: () -> Unit = {},
-    onSetTier: (AppTier) -> Unit = {},
-    onSetUseFahrenheit: (Boolean) -> Unit = {},
-    onSetUseGallons: (Boolean) -> Unit = {},
-    onSetThemeMode: (ThemeMode) -> Unit = {},
-    onSetDynamicColor: (Boolean) -> Unit = {},
-    onDismissOnboarding: () -> Unit = {},
-    onExportBackup: () -> Unit = {},
-    onRestoreBackup: (String) -> Unit = {},
-    onSendTestNotification: () -> Unit = {},
-    onSignIn: (Activity?) -> Unit = {},
-    onSignOut: () -> Unit = {},
-    onClearSnackbar: () -> Unit = {},
+    actions: AppRootActions = AppRootActions(),
     modifier: Modifier = Modifier,
 ) {
     var selectedTabIndex by rememberSaveable { mutableIntStateOf(0) }
@@ -153,7 +163,7 @@ fun AppRootContent(
     LaunchedEffect(state.snackbarMessage) {
         val msg = state.snackbarMessage ?: return@LaunchedEffect
         snackbarHostState.showSnackbar(msg)
-        onClearSnackbar()
+        actions.onClearSnackbar()
     }
 
     val currentTab = ReefTab.entries.getOrElse(selectedTabIndex) { ReefTab.DASHBOARD }
@@ -163,44 +173,22 @@ fun AppRootContent(
         topBar = { ReefGaugeTopBar(isPro = state.isPro) },
         snackbarHost = { SnackbarHost(snackbarHostState) },
         floatingActionButton = {
-            if (currentTab == ReefTab.DASHBOARD && state.activeTank != null) {
-                ExtendedFloatingActionButton(
-                    onClick = { showLogSheet = true },
-                    modifier = Modifier.testTag("log_test_fab"),
-                    icon = { Icon(Icons.Filled.Add, contentDescription = null) },
-                    text = { Text("Log Test", maxLines = 1) },
-                )
-            }
+            ReefGaugeLogFab(
+                visible = currentTab == ReefTab.DASHBOARD && state.activeTank != null,
+                onClick = { showLogSheet = true },
+            )
         },
         bottomBar = { ReefGaugeBottomBar(selectedTabIndex) { selectedTabIndex = it } },
     ) { innerPadding ->
         AppTabHost(
-            currentTab,
-            calcInitialTab,
-            state,
-            onSelectTank,
-            { showAddTankSheet = true },
-            { showLogSheet = true },
-            { showRestoreDialog = true },
-            onSelectGaugeParam,
-            onMarkTaskDone,
-            onSnoozeTask,
-            onDeleteLog,
-            onToggleStockSpecies,
-            onRunAdvisor,
-            onExportPdf,
-            onExportCsv,
-            onSetTier,
-            onSetUseFahrenheit,
-            onSetUseGallons,
-            onSetThemeMode,
-            onSetDynamicColor,
-            onDismissOnboarding,
-            onExportBackup,
-            onSendTestNotification,
-            onSignIn,
-            onSignOut,
-            Modifier.padding(innerPadding),
+            currentTab = currentTab,
+            calcInitialTab = calcInitialTab,
+            state = state,
+            actions = actions,
+            onOpenAddTank = { showAddTankSheet = true },
+            onOpenLogTest = { showLogSheet = true },
+            onOpenRestoreBackup = { showRestoreDialog = true },
+            modifier = Modifier.padding(innerPadding),
         )
     }
 
@@ -212,9 +200,23 @@ fun AppRootContent(
         onDismissLogSheet = { showLogSheet = false },
         onDismissAddTankSheet = { showAddTankSheet = false },
         onDismissRestoreDialog = { showRestoreDialog = false },
-        onLogWaterTest = onLogWaterTest,
-        onSaveTank = onSaveTank,
-        onRestoreBackup = onRestoreBackup,
+        onLogWaterTest = actions.onLogWaterTest,
+        onSaveTank = actions.onSaveTank,
+        onRestoreBackup = actions.onRestoreBackup,
+    )
+}
+
+@Composable
+private fun ReefGaugeLogFab(
+    visible: Boolean,
+    onClick: () -> Unit,
+) {
+    if (!visible) return
+    ExtendedFloatingActionButton(
+        onClick = onClick,
+        modifier = Modifier.testTag("log_test_fab"),
+        icon = { Icon(Icons.Filled.Add, contentDescription = null) },
+        text = { Text("Log Test", maxLines = 1) },
     )
 }
 
@@ -271,81 +273,63 @@ private fun AppTabHost(
     currentTab: ReefTab,
     calcInitialTab: Int,
     state: ReefGaugeUiState,
-    onSelectTank: (String) -> Unit,
+    actions: AppRootActions,
     onOpenAddTank: () -> Unit,
     onOpenLogTest: () -> Unit,
     onOpenRestoreBackup: () -> Unit,
-    onSelectGaugeParam: (ParameterKind) -> Unit,
-    onMarkTaskDone: (String) -> Unit,
-    onSnoozeTask: (String) -> Unit,
-    onDeleteLog: (String) -> Unit,
-    onToggleStockSpecies: (String) -> Unit,
-    onRunAdvisor: () -> Unit,
-    onExportPdf: () -> Unit,
-    onExportCsv: () -> Unit,
-    onSetTier: (AppTier) -> Unit,
-    onSetUseFahrenheit: (Boolean) -> Unit,
-    onSetUseGallons: (Boolean) -> Unit,
-    onSetThemeMode: (ThemeMode) -> Unit,
-    onSetDynamicColor: (Boolean) -> Unit,
-    onDismissOnboarding: () -> Unit,
-    onExportBackup: () -> Unit,
-    onSendTestNotification: () -> Unit,
-    onSignIn: (Activity?) -> Unit,
-    onSignOut: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     when (currentTab) {
         ReefTab.DASHBOARD ->
             DashboardScreen(
                 state = state,
-                onSelectTank = onSelectTank,
+                onSelectTank = actions.onSelectTank,
                 onOpenAddTank = onOpenAddTank,
                 onOpenLogTest = onOpenLogTest,
-                onSelectGaugeParam = onSelectGaugeParam,
-                onMarkTaskDone = onMarkTaskDone,
-                onSnoozeTask = onSnoozeTask,
-                onDeleteLog = onDeleteLog,
-                onDismissOnboarding = onDismissOnboarding,
-                onEnableProPreview = { onSetTier(AppTier.PRO) },
+                onSelectGaugeParam = actions.onSelectGaugeParam,
+                onMarkTaskDone = actions.onMarkTaskDone,
+                onSnoozeTask = actions.onSnoozeTask,
+                onDeleteLog = actions.onDeleteLog,
+                onDismissOnboarding = actions.onDismissOnboarding,
+                onEnableProPreview = { actions.onSetTier(AppTier.PRO) },
                 modifier = modifier,
             )
         ReefTab.CALCULATORS ->
             CalculatorsScreen(
                 state = state,
                 initialTab = calcInitialTab,
-                onEnableProPreview = { onSetTier(AppTier.PRO) },
+                onEnableProPreview = { actions.onSetTier(AppTier.PRO) },
                 modifier = modifier,
             )
         ReefTab.SPECIES ->
             SpeciesScreen(
                 state = state,
-                onToggleStockSpecies = onToggleStockSpecies,
-                onEnableProPreview = { onSetTier(AppTier.PRO) },
+                onToggleStockSpecies = actions.onToggleStockSpecies,
+                onEnableProPreview = { actions.onSetTier(AppTier.PRO) },
                 modifier = modifier,
             )
         ReefTab.ADVISOR ->
             AdvisorScreen(
                 state = state,
-                onRunAdvisor = onRunAdvisor,
-                onExportPdf = onExportPdf,
-                onExportCsv = onExportCsv,
-                onEnableProPreview = { onSetTier(AppTier.PRO) },
+                onRunAdvisor = actions.onRunAdvisor,
+                onExportPdf = actions.onExportPdf,
+                onExportCsv = actions.onExportCsv,
+                onEnableProPreview = { actions.onSetTier(AppTier.PRO) },
                 modifier = modifier,
             )
         ReefTab.SETTINGS ->
             SettingsScreen(
                 state = state,
-                onSetTier = onSetTier,
-                onSetUseFahrenheit = onSetUseFahrenheit,
-                onSetUseGallons = onSetUseGallons,
-                onSetThemeMode = onSetThemeMode,
-                onSetDynamicColor = onSetDynamicColor,
-                onExportBackup = onExportBackup,
+                onSetTier = actions.onSetTier,
+                onSetUseFahrenheit = actions.onSetUseFahrenheit,
+                onSetUseGallons = actions.onSetUseGallons,
+                onSetThemeMode = actions.onSetThemeMode,
+                onSetDynamicColor = actions.onSetDynamicColor,
+                onExportBackup = actions.onExportBackup,
                 onOpenRestoreBackup = onOpenRestoreBackup,
-                onSendTestNotification = onSendTestNotification,
-                onSignIn = onSignIn,
-                onSignOut = onSignOut,
+                onSendTestNotification = actions.onSendTestNotification,
+                onSignIn = actions.onSignIn,
+                onSignOut = actions.onSignOut,
                 modifier = modifier,
             )
     }
