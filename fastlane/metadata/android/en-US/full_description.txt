@@ -1,8 +1,17 @@
-ReefGauge is an open-source, offline-first Android app built for speed, clarity, and privacy.
+ReefGauge is the ultimate offline aquarium water parameter tracker, nitrogen cycle monitor, and planted tank fertilizer dosing calculator designed for both marine reef enthusiasts and freshwater planted tank keepers. Say goodbye to subscription paywalls and intrusive cloud trackers—ReefGauge runs 100% locally on your device with local Room storage, giving you absolute privacy and lightning-fast performance.
 
-Features:
-- Works 100% offline with zero account required
-- Zero ads, zero analytics, zero tracking
-- Modern Material 3 design with dark mode
+### Key Features
 
-Open source under an OSI-approved license.
+• **Comprehensive Parameter Tracking**: Effortlessly log pH, Salinity (Specific Gravity), Temperature, Ammonia, Nitrite, Nitrate, Phosphate, Alkalinity (KH), Calcium (Ca), Magnesium (Mg), and Iodine.
+• **Aquarium Nitrogen Cycle Tracker**: Visual graphs and historical timelines to monitor ammonia spikes, nitrite conversion, and nitrate stability during fish tank cycling.
+• **Planted Tank Fertilizer Dosing Calculator**: Calculate precise micro and macro fertilizer dosages (NPK, Iron, Trace elements) tailored to your aquarium volume and target ppm.
+• **Glance Widgets & Quick Actions**: View your latest parameter status and quick-log measurements directly from your home screen with native Android Glance widgets and Quick Settings tiles.
+• **App Shortcuts & Notifications**: Quick-launch parameter logging right from your app drawer shortcuts.
+• **Free & Pro Preview**: Enjoy robust core tracking for free with zero ads. Unlock advanced analytics, exportable CSV reports, and multi-tank management instantly using the built-in Pro Preview toggle in Settings—no mandatory sign-up required.
+
+### Privacy & Open Source Guarantee
+
+• **100% Offline-First**: Your aquarium data stays on your device. No mandatory user accounts, no cloud tracking, and no telemetry.
+• **Open Source**: Built with Kotlin, Jetpack Compose, and Material 3 under open-source principles. Inspect the code, verify builds, and contribute freely on GitHub.
+
+Download ReefGauge today and master your aquarium water parameters with complete peace of mind!
