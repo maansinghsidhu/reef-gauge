@@ -853,7 +853,7 @@ object SpeciesCatalog {
             ),
         )
 
-    private fun shrimpAndInverts(): List<SpeciesProfile> =
+    private val shrimpAndInverts: List<SpeciesProfile> =
         listOf(
             sp(
                 "cherry_shrimp",
@@ -1057,7 +1057,7 @@ object SpeciesCatalog {
             ),
         )
 
-    private fun cichlidAndBrackish(): List<SpeciesProfile> =
+    private val cichlidAndBrackish: List<SpeciesProfile> =
         listOf(
             sp(
                 "yellow_lab_cichlid",
@@ -1261,9 +1261,9 @@ object SpeciesCatalog {
             ),
         )
 
-    private fun marineAndReef(): List<SpeciesProfile> = marineReefPartA() + marineReefPartB() + marineReefPartC()
+    private fun marineAndReef(): List<SpeciesProfile> = marineReefPartA + marineReefPartB + marineReefPartC
 
-    private fun marineReefPartA(): List<SpeciesProfile> =
+    private val marineReefPartA: List<SpeciesProfile> =
         listOf(
             sp(
                 "ocellaris_clownfish",
@@ -1427,7 +1427,7 @@ object SpeciesCatalog {
             ),
         )
 
-    private fun marineReefPartB(): List<SpeciesProfile> =
+    private val marineReefPartB: List<SpeciesProfile> =
         listOf(
             sp(
                 "blue_hippo_tang",
@@ -1551,7 +1551,7 @@ object SpeciesCatalog {
             ),
         )
 
-    private fun marineReefPartC(): List<SpeciesProfile> =
+    private val marineReefPartC: List<SpeciesProfile> =
         listOf(
             sp(
                 "tailspot_blenny",
@@ -1756,7 +1756,7 @@ object SpeciesCatalog {
         )
 
     val allSpecies: List<SpeciesProfile> by lazy {
-        freshwaterCommunity + shrimpAndInverts() + cichlidAndBrackish() + marineAndReef()
+        freshwaterCommunity + shrimpAndInverts + cichlidAndBrackish + marineAndReef()
     }
 
     fun findById(id: String): SpeciesProfile? = allSpecies.find { it.id == id }
