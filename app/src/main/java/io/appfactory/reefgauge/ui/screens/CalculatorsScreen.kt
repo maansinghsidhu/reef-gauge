@@ -17,9 +17,8 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -55,12 +54,10 @@ fun CalculatorsScreen(
     modifier: Modifier = Modifier,
 ) {
     var selectedTab by rememberSaveable(initialTab) { mutableIntStateOf(initialTab) }
-    val tabs = listOf("Cycle", "Volume", "Dosing (Pro)")
+    val tabs = listOf("Cycle", "Volume", "Dosing")
 
     Column(modifier = modifier.fillMaxSize().testTag("calculators_screen")) {
-        SingleChoiceSegmentedButtonRow(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
-        ) {
+        TabRow(selectedTabIndex = selectedTab) {
             tabs.forEachIndexed { index, label ->
                 val tag =
                     when (index) {
@@ -68,14 +65,12 @@ fun CalculatorsScreen(
                         1 -> "calc_tab_volume"
                         else -> "calc_tab_dosing"
                     }
-                SegmentedButton(
+                Tab(
                     selected = selectedTab == index,
                     onClick = { selectedTab = index },
-                    shape = SegmentedButtonDefaults.itemShape(index = index, count = tabs.size),
                     modifier = Modifier.testTag(tag),
-                ) {
-                    Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
+                    text = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                )
             }
         }
 
