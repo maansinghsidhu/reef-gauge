@@ -1,20 +1,55 @@
 package io.appfactory.reefgauge
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.reefgauge.domain.model.ThemeMode
 import io.appfactory.reefgauge.ui.AppRoot
+import io.appfactory.reefgauge.ui.state.ReefGaugeViewModel
 import io.appfactory.reefgauge.ui.theme.AppFactoryTheme
 
 class MainActivity : ComponentActivity() {
+    private val shortcutActionState = mutableStateOf<String?>(null)
+
+    private val viewModel: ReefGaugeViewModel by viewModels {
+        val app = application as ReefGaugeApplication
+        ReefGaugeViewModel.Factory(applicationContext, app.container)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        shortcutActionState.value = intent?.action
+
         setContent {
-            AppFactoryTheme {
-                AppRoot()
+            val state by viewModel.uiState.collectAsStateWithLifecycle()
+            val darkTheme =
+                when (state.preferences.themeMode) {
+                    ThemeMode.SYSTEM -> isSystemInDarkTheme()
+                    ThemeMode.LIGHT -> false
+                    ThemeMode.DARK -> true
+                }
+            AppFactoryTheme(
+                darkTheme = darkTheme,
+                dynamicColor = state.preferences.dynamicColor,
+            ) {
+                AppRoot(
+                    viewModel = viewModel,
+                    initialShortcutAction = shortcutActionState.value,
+                )
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        shortcutActionState.value = intent.action
     }
 }

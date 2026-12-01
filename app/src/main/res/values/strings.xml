@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ReefGauge</string>
+    <string name="widget_description">Tank Health Status &amp; Next Water Change</string>
+    <string name="notification_channel_name">Aquarium Maintenance</string>
+    <string name="notification_channel_description">Water change and filter maintenance reminders with quick actions</string>
+    <string name="shortcut_log_test_short">Log Water Test</string>
+    <string name="shortcut_log_test_long">Log Aquarium Water Parameters</string>
+    <string name="shortcut_dosing_short">Dosing Calc</string>
+    <string name="shortcut_dosing_long">Open Fertilizer &amp; Reef Dosing Calculator</string>
 </resources>

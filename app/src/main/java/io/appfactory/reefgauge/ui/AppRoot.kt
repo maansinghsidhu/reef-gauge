@@ -1,39 +1,342 @@
 package io.appfactory.reefgauge.ui
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import android.app.Activity
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Calculate
+import androidx.compose.material.icons.filled.Pets
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.WaterDrop
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import io.appfactory.reefgauge.platform.DistributionInfo
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.reefgauge.domain.model.ParameterKind
+import io.appfactory.reefgauge.domain.model.TankProfile
+import io.appfactory.reefgauge.domain.model.ThemeMode
+import io.appfactory.reefgauge.domain.model.WaterTestLog
+import io.appfactory.reefgauge.platform.AppTier
+import io.appfactory.reefgauge.platform.MaintenanceNotificationHelper
+import io.appfactory.reefgauge.ui.screens.AdvisorScreen
+import io.appfactory.reefgauge.ui.screens.CalculatorsScreen
+import io.appfactory.reefgauge.ui.screens.DashboardScreen
+import io.appfactory.reefgauge.ui.screens.SettingsScreen
+import io.appfactory.reefgauge.ui.screens.SpeciesScreen
+import io.appfactory.reefgauge.ui.sheets.AddTankSheet
+import io.appfactory.reefgauge.ui.sheets.LogWaterTestSheet
+import io.appfactory.reefgauge.ui.sheets.RestoreBackupDialog
+import io.appfactory.reefgauge.ui.state.ReefGaugeUiState
+import io.appfactory.reefgauge.ui.state.ReefGaugeViewModel
+
+private enum class ReefTab(val label: String, val icon: ImageVector, val tag: String) {
+    DASHBOARD("Tank", Icons.Filled.WaterDrop, "nav_dashboard"),
+    CALCULATORS("Cycle", Icons.Filled.Calculate, "nav_calculators"),
+    SPECIES("Species", Icons.Filled.Pets, "nav_species"),
+    ADVISOR("Advisor", Icons.Filled.AutoAwesome, "nav_advisor"),
+    SETTINGS("Settings", Icons.Filled.Settings, "nav_settings"),
+}
+
+@Suppress("LongParameterList")
+data class AppRootActions(
+    val onSelectTank: (String) -> Unit = {},
+    val onSaveTank: (TankProfile) -> Unit = {},
+    val onLogWaterTest: (WaterTestLog) -> Unit = {},
+    val onDeleteLog: (String) -> Unit = {},
+    val onSelectGaugeParam: (ParameterKind) -> Unit = {},
+    val onMarkTaskDone: (String) -> Unit = {},
+    val onSnoozeTask: (String) -> Unit = {},
+    val onToggleStockSpecies: (String) -> Unit = {},
+    val onRunAdvisor: () -> Unit = {},
+    val onExportPdf: () -> Unit = {},
+    val onExportCsv: () -> Unit = {},
+    val onSetTier: (AppTier) -> Unit = {},
+    val onSetUseFahrenheit: (Boolean) -> Unit = {},
+    val onSetUseGallons: (Boolean) -> Unit = {},
+    val onSetThemeMode: (ThemeMode) -> Unit = {},
+    val onSetDynamicColor: (Boolean) -> Unit = {},
+    val onDismissOnboarding: () -> Unit = {},
+    val onExportBackup: () -> Unit = {},
+    val onRestoreBackup: (String) -> Unit = {},
+    val onSendTestNotification: () -> Unit = {},
+    val onSignIn: (Activity?) -> Unit = {},
+    val onSignOut: () -> Unit = {},
+    val onClearSnackbar: () -> Unit = {},
+)
 
 @Composable
-fun AppRoot(modifier: Modifier = Modifier) {
-    Scaffold(modifier = modifier.fillMaxSize()) { innerPadding ->
-        Column(
-            modifier =
-            Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .padding(24.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Text(
-                text = "ReefGauge",
-                style = MaterialTheme.typography.headlineMedium,
-            )
-            Text(
-                text = "Distribution: ${DistributionInfo.CHANNEL}",
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.padding(top = 8.dp),
+fun AppRoot(viewModel: ReefGaugeViewModel, initialShortcutAction: String? = null, modifier: Modifier = Modifier) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val actions =
+        remember(viewModel) {
+            AppRootActions(
+                onSelectTank = viewModel::selectTank,
+                onSaveTank = viewModel::saveTank,
+                onLogWaterTest = viewModel::logWaterTest,
+                onDeleteLog = viewModel::deleteWaterTest,
+                onSelectGaugeParam = viewModel::selectGaugeParameter,
+                onMarkTaskDone = viewModel::markTaskDone,
+                onSnoozeTask = viewModel::snoozeTask,
+                onToggleStockSpecies = viewModel::toggleStockSpecies,
+                onRunAdvisor = viewModel::runAiAdvisor,
+                onExportPdf = viewModel::exportPdfReport,
+                onExportCsv = viewModel::exportCsvReport,
+                onSetTier = viewModel::setPreviewTier,
+                onSetUseFahrenheit = viewModel::setUseFahrenheit,
+                onSetUseGallons = viewModel::setUseGallons,
+                onSetThemeMode = viewModel::setThemeMode,
+                onSetDynamicColor = viewModel::setDynamicColor,
+                onDismissOnboarding = viewModel::dismissOnboarding,
+                onExportBackup = viewModel::exportBackupJson,
+                onRestoreBackup = viewModel::restoreBackupJson,
+                onSendTestNotification = viewModel::sendTestMaintenanceNotification,
+                onSignIn = viewModel::signIn,
+                onSignOut = viewModel::signOut,
+                onClearSnackbar = viewModel::clearSnackbar,
             )
         }
+    AppRootContent(
+        state = state,
+        initialShortcutAction = initialShortcutAction,
+        actions = actions,
+        modifier = modifier,
+    )
+}
+
+@Composable
+fun AppRootContent(
+    state: ReefGaugeUiState,
+    initialShortcutAction: String? = null,
+    actions: AppRootActions = AppRootActions(),
+    modifier: Modifier = Modifier,
+) {
+    var selectedTabIndex by rememberSaveable { mutableIntStateOf(0) }
+    var calcInitialTab by rememberSaveable { mutableIntStateOf(0) }
+    var showLogSheet by rememberSaveable { mutableStateOf(false) }
+    var showAddTankSheet by rememberSaveable { mutableStateOf(false) }
+    var showRestoreDialog by rememberSaveable { mutableStateOf(false) }
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    ShortcutHandlerEffect(
+        action = initialShortcutAction,
+        onOpenLogTest = {
+            selectedTabIndex = ReefTab.DASHBOARD.ordinal
+            showLogSheet = true
+        },
+        onOpenDosingCalc = {
+            calcInitialTab = 2
+            selectedTabIndex = ReefTab.CALCULATORS.ordinal
+        },
+    )
+
+    LaunchedEffect(state.snackbarMessage) {
+        val msg = state.snackbarMessage ?: return@LaunchedEffect
+        snackbarHostState.showSnackbar(msg)
+        actions.onClearSnackbar()
+    }
+
+    val currentTab = ReefTab.entries.getOrElse(selectedTabIndex) { ReefTab.DASHBOARD }
+
+    Scaffold(
+        modifier = modifier.fillMaxSize(),
+        topBar = { ReefGaugeTopBar(isPro = state.isPro) },
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+        floatingActionButton = {
+            ReefGaugeLogFab(
+                visible = currentTab == ReefTab.DASHBOARD && state.activeTank != null,
+                onClick = { showLogSheet = true },
+            )
+        },
+        bottomBar = { ReefGaugeBottomBar(selectedTabIndex) { selectedTabIndex = it } },
+    ) { innerPadding ->
+        AppTabHost(
+            currentTab = currentTab,
+            calcInitialTab = calcInitialTab,
+            state = state,
+            actions = actions,
+            onOpenAddTank = { showAddTankSheet = true },
+            onOpenLogTest = { showLogSheet = true },
+            onOpenRestoreBackup = { showRestoreDialog = true },
+            modifier = Modifier.padding(innerPadding),
+        )
+    }
+
+    AppModalSheets(
+        activeTank = state.activeTank,
+        showLogSheet = showLogSheet,
+        showAddTankSheet = showAddTankSheet,
+        showRestoreDialog = showRestoreDialog,
+        onDismissLogSheet = { showLogSheet = false },
+        onDismissAddTankSheet = { showAddTankSheet = false },
+        onDismissRestoreDialog = { showRestoreDialog = false },
+        onLogWaterTest = actions.onLogWaterTest,
+        onSaveTank = actions.onSaveTank,
+        onRestoreBackup = actions.onRestoreBackup,
+    )
+}
+
+@Composable
+private fun ReefGaugeLogFab(visible: Boolean, onClick: () -> Unit) {
+    if (!visible) return
+    ExtendedFloatingActionButton(
+        onClick = onClick,
+        modifier = Modifier.testTag("log_test_fab"),
+        icon = { Icon(Icons.Filled.Add, contentDescription = null) },
+        text = { Text("Log Test", maxLines = 1) },
+    )
+}
+
+@Composable
+private fun ShortcutHandlerEffect(action: String?, onOpenLogTest: () -> Unit, onOpenDosingCalc: () -> Unit) {
+    LaunchedEffect(action) {
+        when (action) {
+            MaintenanceNotificationHelper.ACTION_LOG_TEST -> onOpenLogTest()
+            MaintenanceNotificationHelper.ACTION_DOSING_CALC -> onOpenDosingCalc()
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ReefGaugeTopBar(isPro: Boolean) {
+    TopAppBar(
+        title = {
+            Text(
+                text = if (isPro) "ReefGauge PRO" else "ReefGauge",
+                style = MaterialTheme.typography.titleLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        },
+        colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
+    )
+}
+
+@Composable
+private fun ReefGaugeBottomBar(selectedTabIndex: Int, onSelectTab: (Int) -> Unit) {
+    NavigationBar {
+        ReefTab.entries.forEachIndexed { idx, tab ->
+            NavigationBarItem(
+                selected = selectedTabIndex == idx,
+                onClick = { onSelectTab(idx) },
+                icon = { Icon(tab.icon, contentDescription = tab.label) },
+                label = { Text(tab.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                modifier = Modifier.testTag(tab.tag),
+            )
+        }
+    }
+}
+
+@Composable
+private fun AppTabHost(
+    currentTab: ReefTab,
+    calcInitialTab: Int,
+    state: ReefGaugeUiState,
+    actions: AppRootActions,
+    onOpenAddTank: () -> Unit,
+    onOpenLogTest: () -> Unit,
+    onOpenRestoreBackup: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    when (currentTab) {
+        ReefTab.DASHBOARD ->
+            DashboardScreen(
+                state = state,
+                onSelectTank = actions.onSelectTank,
+                onOpenAddTank = onOpenAddTank,
+                onOpenLogTest = onOpenLogTest,
+                onSelectGaugeParam = actions.onSelectGaugeParam,
+                onMarkTaskDone = actions.onMarkTaskDone,
+                onSnoozeTask = actions.onSnoozeTask,
+                onDeleteLog = actions.onDeleteLog,
+                onDismissOnboarding = actions.onDismissOnboarding,
+                onEnableProPreview = { actions.onSetTier(AppTier.PRO) },
+                modifier = modifier,
+            )
+        ReefTab.CALCULATORS ->
+            CalculatorsScreen(
+                state = state,
+                initialTab = calcInitialTab,
+                onEnableProPreview = { actions.onSetTier(AppTier.PRO) },
+                modifier = modifier,
+            )
+        ReefTab.SPECIES ->
+            SpeciesScreen(
+                state = state,
+                onToggleStockSpecies = actions.onToggleStockSpecies,
+                onEnableProPreview = { actions.onSetTier(AppTier.PRO) },
+                modifier = modifier,
+            )
+        ReefTab.ADVISOR ->
+            AdvisorScreen(
+                state = state,
+                onRunAdvisor = actions.onRunAdvisor,
+                onExportPdf = actions.onExportPdf,
+                onExportCsv = actions.onExportCsv,
+                onEnableProPreview = { actions.onSetTier(AppTier.PRO) },
+                modifier = modifier,
+            )
+        ReefTab.SETTINGS ->
+            SettingsScreen(
+                state = state,
+                onSetTier = actions.onSetTier,
+                onSetUseFahrenheit = actions.onSetUseFahrenheit,
+                onSetUseGallons = actions.onSetUseGallons,
+                onSetThemeMode = actions.onSetThemeMode,
+                onSetDynamicColor = actions.onSetDynamicColor,
+                onExportBackup = actions.onExportBackup,
+                onOpenRestoreBackup = onOpenRestoreBackup,
+                onSendTestNotification = actions.onSendTestNotification,
+                onSignIn = actions.onSignIn,
+                onSignOut = actions.onSignOut,
+                modifier = modifier,
+            )
+    }
+}
+
+@Composable
+private fun AppModalSheets(
+    activeTank: TankProfile?,
+    showLogSheet: Boolean,
+    showAddTankSheet: Boolean,
+    showRestoreDialog: Boolean,
+    onDismissLogSheet: () -> Unit,
+    onDismissAddTankSheet: () -> Unit,
+    onDismissRestoreDialog: () -> Unit,
+    onLogWaterTest: (WaterTestLog) -> Unit,
+    onSaveTank: (TankProfile) -> Unit,
+    onRestoreBackup: (String) -> Unit,
+) {
+    if (showLogSheet && activeTank != null) {
+        LogWaterTestSheet(tank = activeTank, onDismiss = onDismissLogSheet, onSave = onLogWaterTest)
+    }
+    if (showAddTankSheet) {
+        AddTankSheet(onDismiss = onDismissAddTankSheet, onSave = onSaveTank)
+    }
+    if (showRestoreDialog) {
+        RestoreBackupDialog(onDismiss = onDismissRestoreDialog, onRestore = onRestoreBackup)
     }
 }

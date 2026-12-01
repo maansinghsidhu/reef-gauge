@@ -1,1 +1,6 @@
-Initial release of ReefGauge.
+Initial release of ReefGauge v1.0.0! 
+- Offline aquarium water parameter tracker (pH, KH, Ca, Mg, Salinity, Ammonia, Nitrite, Nitrate, Phosphate).
+- Planted tank fertilizer dosing calculator.
+- Nitrogen cycle historical charts & timelines.
+- Glance home screen widgets & quick actions.
+- 100% local Room storage with zero trackers or subscriptions.

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@android:drawable/ic_input_add"
+        android:shortcutId="log_water_test"
+        android:shortcutLongLabel="@string/shortcut_log_test_long"
+        android:shortcutShortLabel="@string/shortcut_log_test_short">
+        <intent
+            android:action="io.appfactory.reefgauge.ACTION_LOG_TEST"
+            android:targetClass="io.appfactory.reefgauge.MainActivity"
+            android:targetPackage="io.appfactory.reefgauge" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@android:drawable/ic_menu_compass"
+        android:shortcutId="dosing_calc"
+        android:shortcutLongLabel="@string/shortcut_dosing_long"
+        android:shortcutShortLabel="@string/shortcut_dosing_short">
+        <intent
+            android:action="io.appfactory.reefgauge.ACTION_DOSING_CALC"
+            android:targetClass="io.appfactory.reefgauge.MainActivity"
+            android:targetPackage="io.appfactory.reefgauge" />
+    </shortcut>
+</shortcuts>
