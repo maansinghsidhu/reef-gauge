@@ -315,7 +315,12 @@ private fun VolumeDimensionFields(
         if (shape == TankShape.BOWFRONT) {
             NumericField("Bow (cm)", bowDepthCm, onBowChange, Modifier.weight(1f))
         }
-        NumericField("Substrate (cm)", substrateCm, onSubstrateChange, Modifier.weight(1f).testTag("input_substrate_cm"))
+        NumericField(
+            label = "Substrate (cm)",
+            value = substrateCm,
+            onValueChange = onSubstrateChange,
+            modifier = Modifier.weight(1f).testTag("input_substrate_cm"),
+        )
         NumericField("Hardscape %", hardscapePct, onHardscapeChange, Modifier.weight(1f))
         NumericField("WC %", wcPct, onWcChange, Modifier.weight(1f))
     }

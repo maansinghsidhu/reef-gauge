@@ -276,7 +276,14 @@ private fun buildParameterAssessments(
             )
         }
         log.calciumPpm?.let { ca ->
-            list += assessRange(ParameterKind.CALCIUM, ca, tank.targetCaPpm - 30.0, tank.targetCaPpm + 30.0, 50.0, 550.0)
+            list += assessRange(
+                ParameterKind.CALCIUM,
+                ca,
+                tank.targetCaPpm - 30.0,
+                tank.targetCaPpm + 30.0,
+                50.0,
+                550.0,
+            )
         }
         log.alkalinityDkh?.let { alk ->
             list += assessRange(
