@@ -84,9 +84,9 @@ fun StatusPill(
         ) {
             Box(
                 modifier =
-                Modifier
-                    .size(7.dp)
-                    .background(accent, CircleShape),
+                    Modifier
+                        .size(7.dp)
+                        .background(accent, CircleShape),
             )
             Text(
                 text = label,
@@ -270,10 +270,10 @@ private fun ColorimetricStripBar(
         Spacer(modifier = Modifier.height(6.dp))
         Canvas(
             modifier =
-            Modifier
-                .fillMaxWidth()
-                .height(18.dp)
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(9.dp)),
+                Modifier
+                    .fillMaxWidth()
+                    .height(18.dp)
+                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(9.dp)),
         ) {
             drawRoundRect(
                 brush = Brush.horizontalGradient(colors = stripColors),
@@ -334,9 +334,9 @@ fun WaterTrendChart(
     Column(modifier = modifier.fillMaxWidth()) {
         Canvas(
             modifier =
-            Modifier
-                .fillMaxWidth()
-                .height(100.dp),
+                Modifier
+                    .fillMaxWidth()
+                    .height(100.dp),
         ) {
             val padH = 12.dp.toPx()
             val padV = 12.dp.toPx()
@@ -455,9 +455,9 @@ fun NitrogenCycleGraph(
     Column(modifier = modifier.fillMaxWidth().testTag("nitrogen_cycle_graph")) {
         Canvas(
             modifier =
-            Modifier
-                .fillMaxWidth()
-                .height(130.dp),
+                Modifier
+                    .fillMaxWidth()
+                    .height(130.dp),
         ) {
             val pad = 12.dp.toPx()
             val w = size.width - pad * 2

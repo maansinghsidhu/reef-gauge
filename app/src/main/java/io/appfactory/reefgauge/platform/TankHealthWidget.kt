@@ -75,11 +75,11 @@ private fun TankHealthWidgetContent(
     val openIntent = Intent(context, MainActivity::class.java)
     Column(
         modifier =
-        GlanceModifier
-            .fillMaxSize()
-            .background(GlanceTheme.colors.widgetBackground)
-            .clickable(actionStartActivity(openIntent))
-            .padding(14.dp),
+            GlanceModifier
+                .fillMaxSize()
+                .background(GlanceTheme.colors.widgetBackground)
+                .clickable(actionStartActivity(openIntent))
+                .padding(14.dp),
     ) {
         Text(
             text = "REEFGAUGE · TANK HEALTH",

@@ -105,8 +105,9 @@ fun CalculatorsScreen(
                     item(key = "dosing_pro_gate") {
                         ProFeatureGateCard(
                             title = "Pro Dosing & Advanced Chemistry",
-                            description = "Unlock Planted EI / PPS-Pro fertilizer schedules, Reef Two-Part " +
-                                "Ca/Alk/Mg dosing, Toxic Free-Ammonia (NH3), and CO2 Drop-Checker calculators.",
+                            description =
+                                "Unlock Planted EI / PPS-Pro fertilizer schedules, Reef Two-Part " +
+                                    "Ca/Alk/Mg dosing, Toxic Free-Ammonia (NH3), and CO2 Drop-Checker calculators.",
                             onEnableProPreview = onEnableProPreview,
                         )
                     }
@@ -173,11 +174,12 @@ private fun NitrogenCyclePanel(assessment: NitrogenCycleAssessment?) {
                 )
             }
             Text(
-                text = if (assessment.estimatedDaysRemaining == 0) {
-                    "Cycle complete — ready for steady stocking."
-                } else {
-                    "Estimated ~${assessment.estimatedDaysRemaining} days remaining."
-                },
+                text =
+                    if (assessment.estimatedDaysRemaining == 0) {
+                        "Cycle complete — ready for steady stocking."
+                    } else {
+                        "Estimated ~${assessment.estimatedDaysRemaining} days remaining."
+                    },
                 style = MonoMetricSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -271,9 +273,10 @@ private fun VolumeResultSummary(
         )
     }
     Text(
-        text = "Gross: ${result.grossLiters} L · Substrate displaced: ${result.substrateLiters} L · " +
-            "Water change (${wcPct.ifBlank { "0" }}%): ${result.waterChangeLiters} L " +
-            "(${result.waterChangeUsGallons} gal)",
+        text =
+            "Gross: ${result.grossLiters} L · Substrate displaced: ${result.substrateLiters} L · " +
+                "Water change (${wcPct.ifBlank { "0" }}%): ${result.waterChangeLiters} L " +
+                "(${result.waterChangeUsGallons} gal)",
         style = MonoMetricSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -418,9 +421,7 @@ private fun DosingAndAdvancedChemistryPanel(defaultVolumeLiters: Double) {
 }
 
 @Composable
-private fun DosingScheduleEntries(
-    schedule: List<io.appfactory.reefgauge.domain.model.DosingScheduleEntry>,
-) {
+private fun DosingScheduleEntries(schedule: List<io.appfactory.reefgauge.domain.model.DosingScheduleEntry>) {
     schedule.forEach { entry ->
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
             Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {

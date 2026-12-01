@@ -90,8 +90,9 @@ object SpeciesCompatibilityEngine {
                 CompatibilityIssue(
                     severity = ParameterStatus.DANGER,
                     title = "${sp.commonName} mismatches tank water",
-                    detail = "${sp.commonName} requires ${sp.waterType.displayName}, " +
-                        "but ${tank.name} is ${tank.tankType.displayName}.",
+                    detail =
+                        "${sp.commonName} requires ${sp.waterType.displayName}, " +
+                            "but ${tank.name} is ${tank.tankType.displayName}.",
                 )
         }
         if (isReefTank) {
@@ -109,8 +110,9 @@ object SpeciesCompatibilityEngine {
                 CompatibilityIssue(
                     severity = ParameterStatus.DANGER,
                     title = "Tank too small for ${sp.commonName}",
-                    detail = "Requires at least ${sp.minTankLiters} L; current tank is " +
-                        "${AquariumChemistryEngine.round1(tank.volumeLiters)} L.",
+                    detail =
+                        "Requires at least ${sp.minTankLiters} L; current tank is " +
+                            "${AquariumChemistryEngine.round1(tank.volumeLiters)} L.",
                 )
         }
     }
@@ -130,8 +132,9 @@ object SpeciesCompatibilityEngine {
                 CompatibilityIssue(
                     severity = ParameterStatus.DANGER,
                     title = "Temperature Range Mismatch",
-                    detail = "No overlapping temperature band across selected species " +
-                        "(min ${overlapMin}°C > max ${overlapMax}°C).",
+                    detail =
+                        "No overlapping temperature band across selected species " +
+                            "(min $overlapMin°C > max $overlapMax°C).",
                 )
             "No overlap"
         }

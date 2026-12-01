@@ -59,13 +59,14 @@ object OfflineChemistryAdvisorEngine {
         AdvisorReport(
             headline = "Log Your First Water Test",
             severity = ParameterStatus.CAUTION,
-            summary = "No water chemistry logs exist yet for ${tank.name}. " +
-                "Log NH3, NO2, NO3, pH, and KH to unlock tailored trend analysis.",
+            summary =
+                "No water chemistry logs exist yet for ${tank.name}. " +
+                    "Log NH3, NO2, NO3, pH, and KH to unlock tailored trend analysis.",
             actionSteps =
-            listOf(
-                "Measure Ammonia (NH3), Nitrite (NO2), Nitrate (NO3), pH, and Temperature.",
-                "Record baseline readings before dosing fertilizers or adding new livestock.",
-            ),
+                listOf(
+                    "Measure Ammonia (NH3), Nitrite (NO2), Nitrate (NO3), pH, and Temperature.",
+                    "Record baseline readings before dosing fertilizers or adding new livestock.",
+                ),
             dosingGuidance = "Hold all optional dosing until baseline KH and NO3 are recorded.",
             sourceLabel = sourceLabel,
             generatedAtEpochMs = nowEpochMs,
@@ -83,14 +84,14 @@ object OfflineChemistryAdvisorEngine {
         val steps = mutableListOf<String>()
         if (latest.ammoniaPpm >= 0.25 || latest.nitritePpm >= 0.25) {
             val wcVol = AquariumChemistryEngine.round1(tank.volumeLiters * 0.4)
-            steps += "Perform an immediate 40% (${wcVol} L) temperature-matched water change."
+            steps += "Perform an immediate 40% ($wcVol L) temperature-matched water change."
             steps += "Pause feeding for 48 hours and dose a detoxifying water conditioner."
             steps += "Verify filter flow and avoid rinsing biological media in tap water."
         }
         if (latest.nitratePpm > tank.tankType.maxSafeNitratePpm) {
             val wcVol = AquariumChemistryEngine.round1(tank.volumeLiters * 0.3)
             steps += "Nitrate (${latest.nitratePpm} ppm) exceeds target (${tank.tankType.maxSafeNitratePpm} ppm) — " +
-                "perform a 30% (${wcVol} L) water change and vacuum detritus."
+                "perform a 30% ($wcVol L) water change and vacuum detritus."
         } else if (previous != null && (latest.nitratePpm - previous.nitratePpm) >= 10.0) {
             val rise = AquariumChemistryEngine.round1(latest.nitratePpm - previous.nitratePpm)
             steps += "Nitrate rose +$rise ppm since last test — consider shortening your water-change interval."
@@ -111,7 +112,7 @@ object OfflineChemistryAdvisorEngine {
         if (steps.isEmpty()) {
             val wcVol = AquariumChemistryEngine.round1(tank.volumeLiters * tank.waterChangePercent / 100.0)
             steps += "All core parameters are stable (Health Score $healthScore/100, $cycleStageName)."
-            steps += "Maintain your regular ${tank.waterChangePercent}% (${wcVol} L) water change every " +
+            steps += "Maintain your regular ${tank.waterChangePercent}% ($wcVol L) water change every " +
                 "${tank.waterChangeIntervalDays} days."
         }
         return steps

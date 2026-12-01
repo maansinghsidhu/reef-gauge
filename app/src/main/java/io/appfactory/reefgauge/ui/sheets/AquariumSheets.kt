@@ -58,11 +58,11 @@ fun LogWaterTestSheet(
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
             modifier =
-            Modifier
-                .fillMaxWidth()
-                .imePadding()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 8.dp),
+                Modifier
+                    .fillMaxWidth()
+                    .imePadding()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text("Log Water Test · ${tank.name}", style = MaterialTheme.typography.titleLarge)
@@ -222,11 +222,11 @@ fun AddTankSheet(
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
             modifier =
-            Modifier
-                .fillMaxWidth()
-                .imePadding()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 8.dp),
+                Modifier
+                    .fillMaxWidth()
+                    .imePadding()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text("Add Aquarium", style = MaterialTheme.typography.titleLarge)

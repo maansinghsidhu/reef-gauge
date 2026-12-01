@@ -75,8 +75,9 @@ fun SpeciesScreen(
             } else {
                 ProFeatureGateCard(
                     title = "Livestock Compatibility Matrix (Pro)",
-                    description = "Check temperature, pH, tank-size, reef-safe, and temperament conflicts " +
-                        "across all species stocked in your tank.",
+                    description =
+                        "Check temperature, pH, tank-size, reef-safe, and temperament conflicts " +
+                            "across all species stocked in your tank.",
                     onEnableProPreview = onEnableProPreview,
                 )
             }
@@ -209,17 +210,19 @@ private fun SpeciesCareCard(
                 }
             }
             Text(
-                text = "Temp ${species.tempMinC}–${species.tempMaxC}°C · " +
-                    "pH ${species.phMin}–${species.phMax} · " +
-                    "Min ${species.minTankLiters} L · ${species.temperament.displayName}",
+                text =
+                    "Temp ${species.tempMinC}–${species.tempMaxC}°C · " +
+                        "pH ${species.phMin}–${species.phMax} · " +
+                        "Min ${species.minTankLiters} L · ${species.temperament.displayName}",
                 style = MonoMetricSmall,
                 color = MaterialTheme.colorScheme.primary,
             )
-            val reefTag = if (species.waterType == WaterType.MARINE) {
-                if (species.reefSafe) "Reef-Safe · " else "Caution w/ Corals · "
-            } else {
-                ""
-            }
+            val reefTag =
+                if (species.waterType == WaterType.MARINE) {
+                    if (species.reefSafe) "Reef-Safe · " else "Caution w/ Corals · "
+                } else {
+                    ""
+                }
             Text(
                 text = "$reefTag${species.careLevel.displayName} · ${species.diet} — ${species.notes}",
                 style = MaterialTheme.typography.bodySmall,

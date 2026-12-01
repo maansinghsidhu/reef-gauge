@@ -41,9 +41,10 @@ class UserPreferencesRepository(
                 activeTankId = prefs[activeTankIdKey] ?: "",
                 useFahrenheit = prefs[useFahrenheitKey] ?: false,
                 useGallons = prefs[useGallonsKey] ?: false,
-                themeMode = runCatching {
-                    ThemeMode.valueOf(prefs[themeModeKey] ?: ThemeMode.SYSTEM.name)
-                }.getOrDefault(ThemeMode.SYSTEM),
+                themeMode =
+                    runCatching {
+                        ThemeMode.valueOf(prefs[themeModeKey] ?: ThemeMode.SYSTEM.name)
+                    }.getOrDefault(ThemeMode.SYSTEM),
                 dynamicColor = prefs[dynamicColorKey] ?: false,
                 onboardingDismissed = prefs[onboardingDismissedKey] ?: false,
             )

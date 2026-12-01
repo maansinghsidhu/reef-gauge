@@ -266,44 +266,48 @@ private fun buildParameterAssessments(
 
     if (tank.tankType.isMarine) {
         log.salinitySg?.let { sg ->
-            list += assessRange(
-                ParameterKind.SALINITY,
-                sg,
-                tank.targetSalinitySg - 0.002,
-                tank.targetSalinitySg + 0.002,
-                0.004,
-                1.032,
-            )
+            list +=
+                assessRange(
+                    ParameterKind.SALINITY,
+                    sg,
+                    tank.targetSalinitySg - 0.002,
+                    tank.targetSalinitySg + 0.002,
+                    0.004,
+                    1.032,
+                )
         }
         log.calciumPpm?.let { ca ->
-            list += assessRange(
-                ParameterKind.CALCIUM,
-                ca,
-                tank.targetCaPpm - 30.0,
-                tank.targetCaPpm + 30.0,
-                50.0,
-                550.0,
-            )
+            list +=
+                assessRange(
+                    ParameterKind.CALCIUM,
+                    ca,
+                    tank.targetCaPpm - 30.0,
+                    tank.targetCaPpm + 30.0,
+                    50.0,
+                    550.0,
+                )
         }
         log.alkalinityDkh?.let { alk ->
-            list += assessRange(
-                ParameterKind.ALKALINITY,
-                alk,
-                tank.targetAlkDkh - 0.8,
-                tank.targetAlkDkh + 0.8,
-                1.2,
-                14.0,
-            )
+            list +=
+                assessRange(
+                    ParameterKind.ALKALINITY,
+                    alk,
+                    tank.targetAlkDkh - 0.8,
+                    tank.targetAlkDkh + 0.8,
+                    1.2,
+                    14.0,
+                )
         }
         log.magnesiumPpm?.let { mg ->
-            list += assessRange(
-                ParameterKind.MAGNESIUM,
-                mg,
-                tank.targetMgPpm - 70.0,
-                tank.targetMgPpm + 70.0,
-                120.0,
-                1600.0,
-            )
+            list +=
+                assessRange(
+                    ParameterKind.MAGNESIUM,
+                    mg,
+                    tank.targetMgPpm - 70.0,
+                    tank.targetMgPpm + 70.0,
+                    120.0,
+                    1600.0,
+                )
         }
     }
     return list

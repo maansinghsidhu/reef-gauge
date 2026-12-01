@@ -124,7 +124,9 @@ enum class TankType(
 }
 
 @Serializable
-enum class TankShape(val displayName: String) {
+enum class TankShape(
+    val displayName: String,
+) {
     RECTANGULAR("Rectangular"),
     BOWFRONT("Bowfront"),
     CYLINDER("Cylinder"),
@@ -158,7 +160,10 @@ enum class ParameterStatus {
 }
 
 @Serializable
-enum class NitrogenCycleStage(val displayName: String, val progressPercent: Int) {
+enum class NitrogenCycleStage(
+    val displayName: String,
+    val progressPercent: Int,
+) {
     NOT_STARTED("Not Started", 5),
     AMMONIA_SPIKE("Ammonia Spike", 25),
     NITRITE_SPIKE("Nitrite Spike", 55),
@@ -167,7 +172,9 @@ enum class NitrogenCycleStage(val displayName: String, val progressPercent: Int)
 }
 
 @Serializable
-enum class MaintenanceTaskType(val displayName: String) {
+enum class MaintenanceTaskType(
+    val displayName: String,
+) {
     WATER_CHANGE("Water Change"),
     FILTER_RINSE("Filter Maintenance"),
     GLASS_CLEAN("Glass & Algae"),
@@ -176,28 +183,36 @@ enum class MaintenanceTaskType(val displayName: String) {
 }
 
 @Serializable
-enum class WaterType(val displayName: String) {
+enum class WaterType(
+    val displayName: String,
+) {
     FRESHWATER("Freshwater"),
     MARINE("Marine / Reef"),
     BRACKISH("Brackish"),
 }
 
 @Serializable
-enum class Temperament(val displayName: String) {
+enum class Temperament(
+    val displayName: String,
+) {
     PEACEFUL("Peaceful"),
     SEMI_AGGRESSIVE("Semi-Aggressive"),
     AGGRESSIVE("Aggressive"),
 }
 
 @Serializable
-enum class CareLevel(val displayName: String) {
+enum class CareLevel(
+    val displayName: String,
+) {
     BEGINNER("Beginner"),
     INTERMEDIATE("Intermediate"),
     ADVANCED("Advanced"),
 }
 
 @Serializable
-enum class DosingMethod(val displayName: String) {
+enum class DosingMethod(
+    val displayName: String,
+) {
     ESTIMATIVE_INDEX("Planted EI (Weekly)"),
     PPS_PRO("Planted PPS-Pro (Daily)"),
     REEF_TWO_PART("Reef Two-Part (Ca/Alk/Mg)"),

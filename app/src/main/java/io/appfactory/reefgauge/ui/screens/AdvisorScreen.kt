@@ -57,8 +57,9 @@ fun AdvisorScreen(
             item(key = "advisor_gate") {
                 ProFeatureGateCard(
                     title = "Unlock AI Water-Chemistry Advisor & PDF Reports",
-                    description = "Toggle Pro Preview to test trend interpretation, dosing recommendations, " +
-                        "and printable Tank Care PDF/CSV reports with zero billing.",
+                    description =
+                        "Toggle Pro Preview to test trend interpretation, dosing recommendations, " +
+                            "and printable Tank Care PDF/CSV reports with zero billing.",
                     onEnableProPreview = onEnableProPreview,
                 )
             }
@@ -115,8 +116,9 @@ private fun AdvisorHeroCard(providerLabel: String) {
                 color = MaterialTheme.colorScheme.primary,
             )
             Text(
-                text = "Interprets your NH3, NO2, NO3, pH, and KH trends to recommend safe water-change " +
-                    "volumes and dosing actions tailored to your tank type.",
+                text =
+                    "Interprets your NH3, NO2, NO3, pH, and KH trends to recommend safe water-change " +
+                        "volumes and dosing actions tailored to your tank type.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

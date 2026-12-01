@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -207,8 +206,9 @@ private fun OnboardingWelcomeCard(
                 }
             }
             Text(
-                text = "100% offline aquarium logbook with colorimetric safe-zone gauges, " +
-                    "nitrogen-cycle tracking, 84 species care cards, and zero subscriptions.",
+                text =
+                    "100% offline aquarium logbook with colorimetric safe-zone gauges, " +
+                        "nitrogen-cycle tracking, 84 species care cards, and zero subscriptions.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
             )
@@ -555,8 +555,9 @@ private fun WaterTestLogRow(
                 )
             }
             Text(
-                text = "KH ${log.khDkh} dKH · GH ${log.ghDgh} dGH · $tempLabel" +
-                    if (log.notes.isNotBlank()) " · ${log.notes}" else "",
+                text =
+                    "KH ${log.khDkh} dKH · GH ${log.ghDgh} dGH · $tempLabel" +
+                        if (log.notes.isNotBlank()) " · ${log.notes}" else "",
                 style = MonoMetricSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 2,

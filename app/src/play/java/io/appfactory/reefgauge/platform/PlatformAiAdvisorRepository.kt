@@ -43,7 +43,12 @@ class PlatformAiAdvisorRepository(
         return runCatching {
             val model = Firebase.ai(backend = GenerativeBackend.googleAI()).generativeModel("gemini-2.5-flash")
             val prompt = OfflineChemistryAdvisorEngine.buildPrompt(tank, recentLogs, stockedSpecies)
-            val responseText = model.generateContent(prompt).text.orEmpty().trim()
+            val responseText =
+                model
+                    .generateContent(prompt)
+                    .text
+                    .orEmpty()
+                    .trim()
             if (responseText.isBlank()) {
                 baseline
             } else {
@@ -69,6 +74,5 @@ object PlatformFactories {
     fun createAccountAuth(context: Context): AccountAuthRepository =
         PlatformAccountAuthRepository(context.applicationContext)
 
-    fun createAiAdvisor(context: Context): AiAdvisorRepository =
-        PlatformAiAdvisorRepository(context.applicationContext)
+    fun createAiAdvisor(context: Context): AiAdvisorRepository = PlatformAiAdvisorRepository(context.applicationContext)
 }

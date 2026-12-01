@@ -116,8 +116,9 @@ private fun TierPreviewCard(
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("Tier Preview (Zero Billing)", style = MaterialTheme.typography.titleMedium)
             Text(
-                text = "Test both Free and Pro features locally before Google Play Billing is enabled " +
-                    "(BILLING_ENABLED=${BuildConfig.BILLING_ENABLED}, Source=$sourceLabel).",
+                text =
+                    "Test both Free and Pro features locally before Google Play Billing is enabled " +
+                        "(BILLING_ENABLED=${BuildConfig.BILLING_ENABLED}, Source=$sourceLabel).",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

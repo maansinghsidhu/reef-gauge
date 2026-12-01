@@ -32,7 +32,12 @@ class ReportExportManager(
         tank: TankProfile,
         logs: List<WaterTestLog>,
     ): File {
-        val safeSlug = tank.name.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-').ifBlank { "tank" }
+        val safeSlug =
+            tank.name
+                .lowercase()
+                .replace(Regex("[^a-z0-9]+"), "-")
+                .trim('-')
+                .ifBlank { "tank" }
         val file = File(exportDir(), "reefgauge-$safeSlug-history.csv")
         file.writeText(BackupAndReportEngine.exportWaterHistoryCsv(tank, logs))
         return file
@@ -42,7 +47,12 @@ class ReportExportManager(
         tank: TankProfile,
         logs: List<WaterTestLog>,
     ): File {
-        val safeSlug = tank.name.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-').ifBlank { "tank" }
+        val safeSlug =
+            tank.name
+                .lowercase()
+                .replace(Regex("[^a-z0-9]+"), "-")
+                .trim('-')
+                .ifBlank { "tank" }
         val file = File(exportDir(), "reefgauge-$safeSlug-report.pdf")
         val document = PdfDocument()
         val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
