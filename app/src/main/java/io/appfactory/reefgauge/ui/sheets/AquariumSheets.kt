@@ -41,10 +41,11 @@ fun LogWaterTestSheet(
     onDismiss: () -> Unit,
     onSave: (WaterTestLog) -> Unit,
 ) {
+    val defaultPh = ((tank.targetPhMin + tank.targetPhMax) / 2.0).toString()
     var nh3 by rememberSaveable { mutableStateOf("0.0") }
     var no2 by rememberSaveable { mutableStateOf("0.0") }
     var no3 by rememberSaveable { mutableStateOf("10.0") }
-    var ph by rememberSaveable { mutableStateOf(((tank.targetPhMin + tank.targetPhMax) / 2.0).toString()) }
+    var ph by rememberSaveable { mutableStateOf(defaultPh) }
     var kh by rememberSaveable { mutableStateOf("4.0") }
     var gh by rememberSaveable { mutableStateOf("6.0") }
     var tempC by rememberSaveable { mutableStateOf("25.0") }
@@ -66,35 +67,33 @@ fun LogWaterTestSheet(
         ) {
             Text("Log Water Test · ${tank.name}", style = MaterialTheme.typography.titleLarge)
             CoreParameterFields(
-                nh3 = nh3,
-                no2 = no2,
-                no3 = no3,
-                ph = ph,
-                kh = kh,
-                gh = gh,
-                tempC = tempC,
-                onNh3Change = { nh3 = it },
-                onNo2Change = { no2 = it },
-                onNo3Change = { no3 = it },
-                onPhChange = { ph = it },
-                onKhChange = { kh = it },
-                onGhChange = { gh = it },
-                onTempChange = { tempC = it },
+                nh3,
+                no2,
+                no3,
+                ph,
+                kh,
+                gh,
+                tempC,
+                { nh3 = it },
+                { no2 = it },
+                { no3 = it },
+                { ph = it },
+                { kh = it },
+                { gh = it },
+                { tempC = it },
             )
-
             if (tank.tankType.isMarine) {
                 MarineParameterFields(
-                    salinitySg = salinitySg,
-                    caPpm = caPpm,
-                    alkDkh = alkDkh,
-                    mgPpm = mgPpm,
-                    onSalinityChange = { salinitySg = it },
-                    onCaChange = { caPpm = it },
-                    onAlkChange = { alkDkh = it },
-                    onMgChange = { mgPpm = it },
+                    salinitySg,
+                    caPpm,
+                    alkDkh,
+                    mgPpm,
+                    { salinitySg = it },
+                    { caPpm = it },
+                    { alkDkh = it },
+                    { mgPpm = it },
                 )
             }
-
             OutlinedTextField(
                 value = notes,
                 onValueChange = { notes = it },
@@ -102,29 +101,14 @@ fun LogWaterTestSheet(
                 modifier = Modifier.fillMaxWidth().testTag("input_notes"),
                 singleLine = true,
             )
-
             SheetActionButtons(
                 confirmLabel = "Save Reading",
                 confirmTag = "save_water_test_button",
                 onDismiss = onDismiss,
                 onConfirm = {
-                    val log =
-                        buildWaterTestLog(
-                            tank,
-                            nh3,
-                            no2,
-                            no3,
-                            ph,
-                            kh,
-                            gh,
-                            tempC,
-                            salinitySg,
-                            caPpm,
-                            alkDkh,
-                            mgPpm,
-                            notes,
-                        )
-                    onSave(log)
+                    val values =
+                        LogTestValues(nh3, no2, no3, ph, kh, gh, tempC, salinitySg, caPpm, alkDkh, mgPpm, notes)
+                    onSave(buildWaterTestLog(tank, values))
                     onDismiss()
                 },
             )
@@ -133,37 +117,41 @@ fun LogWaterTestSheet(
 }
 
 @Suppress("LongParameterList")
+private data class LogTestValues(
+    val nh3: String,
+    val no2: String,
+    val no3: String,
+    val ph: String,
+    val kh: String,
+    val gh: String,
+    val tempC: String,
+    val salinitySg: String,
+    val caPpm: String,
+    val alkDkh: String,
+    val mgPpm: String,
+    val notes: String,
+)
+
 private fun buildWaterTestLog(
     tank: TankProfile,
-    nh3: String,
-    no2: String,
-    no3: String,
-    ph: String,
-    kh: String,
-    gh: String,
-    tempC: String,
-    salinitySg: String,
-    caPpm: String,
-    alkDkh: String,
-    mgPpm: String,
-    notes: String,
+    v: LogTestValues,
 ): WaterTestLog =
     WaterTestLog(
         id = UUID.randomUUID().toString(),
         tankId = tank.id,
         timestampEpochMs = System.currentTimeMillis(),
-        ammoniaPpm = nh3.toDoubleOrNull() ?: 0.0,
-        nitritePpm = no2.toDoubleOrNull() ?: 0.0,
-        nitratePpm = no3.toDoubleOrNull() ?: 0.0,
-        ph = ph.toDoubleOrNull() ?: 7.0,
-        khDkh = kh.toDoubleOrNull() ?: 4.0,
-        ghDgh = gh.toDoubleOrNull() ?: 6.0,
-        tempC = tempC.toDoubleOrNull() ?: 25.0,
-        salinitySg = if (tank.tankType.isMarine) salinitySg.toDoubleOrNull() else null,
-        calciumPpm = if (tank.tankType.isMarine) caPpm.toDoubleOrNull() else null,
-        alkalinityDkh = if (tank.tankType.isMarine) alkDkh.toDoubleOrNull() else null,
-        magnesiumPpm = if (tank.tankType.isMarine) mgPpm.toDoubleOrNull() else null,
-        notes = notes.trim(),
+        ammoniaPpm = v.nh3.toDoubleOrNull() ?: 0.0,
+        nitritePpm = v.no2.toDoubleOrNull() ?: 0.0,
+        nitratePpm = v.no3.toDoubleOrNull() ?: 0.0,
+        ph = v.ph.toDoubleOrNull() ?: 7.0,
+        khDkh = v.kh.toDoubleOrNull() ?: 4.0,
+        ghDgh = v.gh.toDoubleOrNull() ?: 6.0,
+        tempC = v.tempC.toDoubleOrNull() ?: 25.0,
+        salinitySg = if (tank.tankType.isMarine) v.salinitySg.toDoubleOrNull() else null,
+        calciumPpm = if (tank.tankType.isMarine) v.caPpm.toDoubleOrNull() else null,
+        alkalinityDkh = if (tank.tankType.isMarine) v.alkDkh.toDoubleOrNull() else null,
+        magnesiumPpm = if (tank.tankType.isMarine) v.mgPpm.toDoubleOrNull() else null,
+        notes = v.notes.trim(),
     )
 
 @Composable
