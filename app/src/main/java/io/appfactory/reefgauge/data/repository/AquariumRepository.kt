@@ -77,9 +77,7 @@ class AquariumRepository(private val database: ReefGaugeDatabase) {
         val updated = existing.copy(lastDoneEpochMs = nowEpochMs, snoozedUntilEpochMs = 0L)
         database.maintenanceTaskDao().upsert(updated)
         if (existing.taskType == MaintenanceTaskType.WATER_CHANGE.name) {
-            database.tankDao().getById(existing.tankId)?.let { tank ->
-                database.tankDao().upsert(tank.copy(lastWaterChangeEpochMs = nowEpochMs))
-            }
+            database.tankDao().updateLastWaterChange(existing.tankId, nowEpochMs)
         }
     }
 

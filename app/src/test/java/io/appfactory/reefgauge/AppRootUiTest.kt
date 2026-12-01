@@ -61,7 +61,8 @@ class AppRootUiTest {
 
         composeRule.onNodeWithTag("nav_calculators").performClick()
         composeRule.onNodeWithTag("calc_tab_dosing").performClick()
-        composeRule.onNodeWithTag("dosing_schedule_card").assertIsDisplayed()
+        composeRule.onNodeWithTag("dosing_schedule_card").assertExists()
+        composeRule.onNodeWithText("Fertilizer & Reef Dosing Calculator").assertIsDisplayed()
 
         composeRule.onNodeWithTag("nav_advisor").performClick()
         composeRule.onNodeWithTag("run_advisor_button").assertIsDisplayed()

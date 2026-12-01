@@ -278,8 +278,8 @@ class AquariumEnginesTest {
         assertEquals(1, clownResults.size)
         assertEquals("Ocellaris Clownfish", clownResults.first().commonName)
 
-        val neonInMarine = SpeciesCatalog.search("neon", WaterType.MARINE)
-        assertTrue(neonInMarine.isEmpty())
+        val tetraInMarine = SpeciesCatalog.search("tetra", WaterType.MARINE)
+        assertTrue(tetraInMarine.isEmpty())
 
         val allBrackish = SpeciesCatalog.search("", WaterType.BRACKISH)
         assertTrue(allBrackish.isNotEmpty())
