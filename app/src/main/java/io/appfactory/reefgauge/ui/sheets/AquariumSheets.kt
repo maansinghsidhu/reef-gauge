@@ -19,6 +19,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -53,8 +54,9 @@ fun LogWaterTestSheet(tank: TankProfile, onDismiss: () -> Unit, onSave: (WaterTe
     var alkDkh by rememberSaveable { mutableStateOf("8.5") }
     var mgPpm by rememberSaveable { mutableStateOf("1320") }
     var notes by rememberSaveable { mutableStateOf("") }
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             modifier =
             Modifier
@@ -213,8 +215,9 @@ fun AddTankSheet(onDismiss: () -> Unit, onSave: (TankProfile) -> Unit) {
     var wcInterval by rememberSaveable { mutableStateOf("7") }
 
     val selectedType = runCatching { TankType.valueOf(tankTypeName) }.getOrDefault(TankType.FRESHWATER_COMMUNITY)
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             modifier =
             Modifier
