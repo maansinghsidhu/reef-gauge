@@ -38,6 +38,7 @@ class RepositoryAndPrefsTest {
             assertEquals(ThemeMode.SYSTEM, defaults.themeMode)
             assertFalse(defaults.dynamicColor)
             assertFalse(defaults.onboardingDismissed)
+            assertTrue(defaults.hapticsEnabled)
 
             repo.setActiveTankId("tank-42")
             repo.setUseFahrenheit(true)
@@ -45,6 +46,7 @@ class RepositoryAndPrefsTest {
             repo.setThemeMode(ThemeMode.DARK)
             repo.setDynamicColor(true)
             repo.setOnboardingDismissed(true)
+            repo.setHapticsEnabled(false)
 
             val updated = repo.preferences.first()
             assertEquals("tank-42", updated.activeTankId)
@@ -53,6 +55,7 @@ class RepositoryAndPrefsTest {
             assertEquals(ThemeMode.DARK, updated.themeMode)
             assertTrue(updated.dynamicColor)
             assertTrue(updated.onboardingDismissed)
+            assertFalse(updated.hapticsEnabled)
         } finally {
             tempDir.deleteRecursively()
         }
@@ -124,6 +127,14 @@ class RepositoryAndPrefsTest {
             val badRestore = repo.restoreBackupJson("not-valid-json")
             assertTrue(badRestore.isFailure)
             assertEquals(4, repo.waterTests.first().size)
+
+            val (boundedJson, itemCount) = repo.exportBoundedBackupSnapshot(maxBytes = 480_000, nowEpochMs = doneNow)
+            assertTrue(boundedJson.toByteArray(Charsets.UTF_8).size <= 480_000)
+            assertTrue(itemCount >= 5)
+
+            val mergeResult = repo.mergeBackupJson(backupJson)
+            assertTrue(mergeResult.isSuccess)
+            assertEquals(1, mergeResult.getOrNull())
         } finally {
             db.close()
         }

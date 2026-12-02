@@ -5,6 +5,8 @@ import com.google.firebase.Firebase
 import com.google.firebase.FirebaseApp
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.GenerativeBackend
+import io.appfactory.reefgauge.data.prefs.UserPreferencesRepository
+import io.appfactory.reefgauge.data.repository.AquariumRepository
 import io.appfactory.reefgauge.domain.engine.OfflineChemistryAdvisorEngine
 import io.appfactory.reefgauge.domain.model.AdvisorReport
 import io.appfactory.reefgauge.domain.model.SpeciesProfile
@@ -71,6 +73,16 @@ class PlatformAiAdvisorRepository(private val context: Context) : AiAdvisorRepos
 object PlatformFactories {
     fun createAccountAuth(context: Context): AccountAuthRepository =
         PlatformAccountAuthRepository(context.applicationContext)
+
+    fun createCloudSync(
+        context: Context,
+        aquariumRepository: AquariumRepository,
+        preferencesRepository: UserPreferencesRepository,
+    ): CloudSyncRepository = PlatformCloudSyncRepository(
+        context = context.applicationContext,
+        repository = aquariumRepository,
+        preferencesRepository = preferencesRepository,
+    )
 
     fun createAiAdvisor(context: Context): AiAdvisorRepository = PlatformAiAdvisorRepository(context.applicationContext)
 }

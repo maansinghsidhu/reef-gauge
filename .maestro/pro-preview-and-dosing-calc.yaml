@@ -8,10 +8,21 @@ appId: io.appfactory.reefgauge
 - tapOn:
     id: "nav_settings"
 - extendedWaitUntil:
-    visible: "Pro Preview"
+    visible: "Subscription & Plan"
     timeout: 10000
 - tapOn:
-    id: "tier_toggle_pro"
+    id: "open_subscription_button"
+- extendedWaitUntil:
+    visible: "ReefGauge Plans"
+    timeout: 10000
+- assertVisible: "Free vs. Pro"
+- tapOn:
+    id: "sub_unlock_pro_button"
+- extendedWaitUntil:
+    visible: "ReefGauge Pro Active"
+    timeout: 10000
+- tapOn:
+    id: "subscription_back_button"
 - extendedWaitUntil:
     visible: "ReefGauge PRO"
     timeout: 10000

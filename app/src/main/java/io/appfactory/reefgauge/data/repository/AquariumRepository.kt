@@ -115,6 +115,66 @@ class AquariumRepository(private val database: ReefGaugeDatabase) {
         return BackupAndReportEngine.encodeBackup(payload)
     }
 
+    suspend fun exportBoundedBackupSnapshot(
+        maxBytes: Int = 480_000,
+        nowEpochMs: Long = System.currentTimeMillis(),
+    ): Pair<String, Int> {
+        val tanks = database.tankDao().getAll().map { it.toDomain() }
+        var tests = database.waterTestDao().getAll().map { it.toDomain() }
+            .sortedByDescending { it.timestampEpochMs }
+        val tasks = database.maintenanceTaskDao().getAll().map { it.toDomain() }
+        val stock = database.tankStockDao().getAll().map { it.toDomain() }
+
+        var encoded =
+            BackupAndReportEngine.encodeBackup(
+                ReefGaugeBackupPayload(
+                    exportedAtEpochMs = nowEpochMs,
+                    tanks = tanks,
+                    waterTests = tests,
+                    maintenanceTasks = tasks,
+                    stockItems = stock,
+                ),
+            )
+        while (encoded.toByteArray(Charsets.UTF_8).size > maxBytes && tests.isNotEmpty()) {
+            val nextLimit = (tests.size * 3) / 4
+            tests = tests.take(nextLimit)
+            encoded =
+                BackupAndReportEngine.encodeBackup(
+                    ReefGaugeBackupPayload(
+                        exportedAtEpochMs = nowEpochMs,
+                        tanks = tanks,
+                        waterTests = tests,
+                        maintenanceTasks = tasks,
+                        stockItems = stock,
+                    ),
+                )
+        }
+        val itemCount = tanks.size + tests.size + tasks.size + stock.size
+        return encoded to itemCount
+    }
+
+    suspend fun snapshotItemCount(): Int =
+        database.tankDao().getAll().size +
+            database.waterTestDao().getAll().size +
+            database.maintenanceTaskDao().getAll().size +
+            database.tankStockDao().getAll().size
+
+    suspend fun mergeBackupJson(rawJson: String): Result<Int> =
+        BackupAndReportEngine.decodeBackup(rawJson).mapCatching { payload ->
+            val existingTankIds = database.tankDao().getAll().map { it.id }.toSet()
+            val allTankIds = existingTankIds + payload.tanks.map { it.id }.toSet()
+            val validTests = payload.waterTests.filter { it.tankId in allTankIds }
+            val validTasks = payload.maintenanceTasks.filter { it.tankId in allTankIds }
+            val validStock = payload.stockItems.filter { it.tankId in allTankIds }
+            database.withTransaction {
+                database.tankDao().upsertAll(payload.tanks.map { it.toEntity() })
+                database.waterTestDao().upsertAll(validTests.map { it.toEntity() })
+                database.maintenanceTaskDao().upsertAll(validTasks.map { it.toEntity() })
+                database.tankStockDao().upsertAll(validStock.map { it.toEntity() })
+            }
+            payload.tanks.size
+        }
+
     suspend fun restoreBackupJson(rawJson: String): Result<Int> =
         BackupAndReportEngine.decodeBackup(rawJson).mapCatching { payload ->
             val validTankIds = payload.tanks.map { it.id }.toSet()

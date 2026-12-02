@@ -139,7 +139,7 @@ fun ColorimetricSafeZoneGauge(
         if (assessment.kind == ParameterKind.TEMP && useFahrenheit) "°F" else assessment.kind.unit
 
     val trackColor = MaterialTheme.colorScheme.outlineVariant
-    val activeAccent = statusColor(assessment.status)
+    val activeAccent = statusTextColor(assessment.status)
     val surfaceColor = MaterialTheme.colorScheme.surface
     val stripColors = colorimetricGradientFor(assessment.kind)
 
@@ -274,7 +274,7 @@ private fun ColorimetricStripBar(
             Text(
                 text = safeRangeText,
                 style = MonoMetricSmall,
-                color = KelpEmerald,
+                color = statusTextColor(ParameterStatus.OPTIMAL),
                 maxLines = 1,
             )
         }
@@ -317,11 +317,23 @@ private fun colorimetricGradientFor(kind: ParameterKind): List<Color> = when (ki
  * Multi-parameter trend sparkline Canvas plotting recent water test history.
  */
 @Composable
-fun WaterTrendChart(logs: List<WaterTestLog>, kind: ParameterKind, modifier: Modifier = Modifier) {
+fun WaterTrendChart(
+    logs: List<WaterTestLog>,
+    kind: ParameterKind,
+    useFahrenheit: Boolean = false,
+    modifier: Modifier = Modifier,
+) {
     val chronological = logs.sortedBy { it.timestampEpochMs }.takeLast(10)
-    val values = chronological.mapNotNull { extractParameterValue(it, kind) }
-    val primaryColor = MaterialTheme.colorScheme.primary
-    val gridColor = MaterialTheme.colorScheme.outlineVariant
+    val values =
+        chronological.mapNotNull { log ->
+            val raw = extractParameterValue(log, kind) ?: return@mapNotNull null
+            if (kind == ParameterKind.TEMP && useFahrenheit) {
+                AquariumChemistryEngine.celsiusToFahrenheit(raw)
+            } else {
+                raw
+            }
+        }
+    val displayUnit = if (kind == ParameterKind.TEMP && useFahrenheit) "°F" else kind.unit
 
     if (values.size < 2) {
         Text(
@@ -335,60 +347,65 @@ fun WaterTrendChart(logs: List<WaterTestLog>, kind: ParameterKind, modifier: Mod
 
     val minVal = values.min()
     val maxVal = values.max()
-    val span = (maxVal - minVal).coerceAtLeast(0.5)
-
     Column(modifier = modifier.fillMaxWidth()) {
-        Canvas(
-            modifier =
-            Modifier
-                .fillMaxWidth()
-                .height(100.dp),
-        ) {
-            val padH = 12.dp.toPx()
-            val padV = 12.dp.toPx()
-            val w = size.width - padH * 2
-            val h = size.height - padV * 2
+        WaterTrendCanvas(values = values, kind = kind, minVal = minVal, maxVal = maxVal)
+        TrendChartFooter(minVal = minVal, latestVal = values.last(), maxVal = maxVal, unit = displayUnit)
+    }
+}
 
-            // Subtle horizontal grid lines
-            listOf(0f, 0.5f, 1f).forEach { frac ->
-                val y = padV + h * frac
-                drawLine(
-                    color = gridColor.copy(alpha = 0.45f),
-                    start = Offset(padH, y),
-                    end = Offset(size.width - padH, y),
-                    strokeWidth = 1.dp.toPx(),
-                )
-            }
+@Composable
+private fun WaterTrendCanvas(
+    values: List<Double>,
+    kind: ParameterKind,
+    minVal: Double,
+    maxVal: Double,
+) {
+    val span = (maxVal - minVal).coerceAtLeast(0.5)
+    val primaryColor = MaterialTheme.colorScheme.primary
+    val gridColor = MaterialTheme.colorScheme.outlineVariant
 
-            val stepX = w / (values.size - 1).coerceAtLeast(1)
-            val path = Path()
-            val points =
-                values.mapIndexed { index, v ->
-                    val x = padH + index * stepX
-                    val yNorm = ((v - minVal) / span).toFloat().coerceIn(0f, 1f)
-                    val y = padV + h * (1f - yNorm)
-                    Offset(x, y)
-                }
+    Canvas(
+        modifier =
+        Modifier
+            .fillMaxWidth()
+            .height(100.dp),
+    ) {
+        val padH = 12.dp.toPx()
+        val padV = 12.dp.toPx()
+        val w = size.width - padH * 2
+        val h = size.height - padV * 2
 
-            points.forEachIndexed { idx, pt ->
-                if (idx == 0) path.moveTo(pt.x, pt.y) else path.lineTo(pt.x, pt.y)
-            }
-            drawPath(
-                path = path,
-                color = primaryColor,
-                style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round),
+        listOf(0f, 0.5f, 1f).forEach { frac ->
+            val y = padV + h * frac
+            drawLine(
+                color = gridColor.copy(alpha = 0.45f),
+                start = Offset(padH, y),
+                end = Offset(size.width - padH, y),
+                strokeWidth = 1.dp.toPx(),
             )
-            points.forEachIndexed { idx, pt ->
-                val isSpike =
-                    (kind == ParameterKind.AMMONIA || kind == ParameterKind.NITRITE) && values[idx] >= 0.25
-                drawCircle(
-                    color = if (isSpike) CoralSalmon else primaryColor,
-                    radius = if (isSpike) 5.dp.toPx() else 3.5.dp.toPx(),
-                    center = pt,
-                )
-            }
         }
-        TrendChartFooter(minVal = minVal, latestVal = values.last(), maxVal = maxVal, unit = kind.unit)
+
+        val stepX = w / (values.size - 1).coerceAtLeast(1)
+        val path = Path()
+        val points =
+            values.mapIndexed { index, v ->
+                val x = padH + index * stepX
+                val yNorm = ((v - minVal) / span).toFloat().coerceIn(0f, 1f)
+                Offset(x, padV + h * (1f - yNorm))
+            }
+
+        points.forEachIndexed { idx, pt ->
+            if (idx == 0) path.moveTo(pt.x, pt.y) else path.lineTo(pt.x, pt.y)
+        }
+        drawPath(path = path, color = primaryColor, style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round))
+        points.forEachIndexed { idx, pt ->
+            val isSpike = (kind == ParameterKind.AMMONIA || kind == ParameterKind.NITRITE) && values[idx] >= 0.25
+            drawCircle(
+                color = if (isSpike) CoralSalmon else primaryColor,
+                radius = if (isSpike) 5.dp.toPx() else 3.5.dp.toPx(),
+                center = pt,
+            )
+        }
     }
 }
 
@@ -570,7 +587,7 @@ fun ProFeatureGateCard(
                 onClick = onEnableProPreview,
                 modifier = Modifier.testTag("enable_pro_preview_inline_button"),
             ) {
-                Text("Unlock via Pro Preview (Free)")
+                Text("Explore Pro Plan", maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }

@@ -1,22 +1,25 @@
 # ReefGauge — Aquarium Water Parameter Tracker & Dosing Calculator
 
-**ReefGauge** is a high-craft, offline-first Android app designed for marine reef and freshwater planted tank keepers to track water parameters, monitor the aquarium nitrogen cycle, and calculate fertilizer dosing with absolute privacy and zero subscription paywalls.
+**ReefGauge** (`io.appfactory.reefgauge`) is a high-craft, offline-first Android app designed for marine reef and freshwater planted tank keepers to track water parameters, monitor the aquarium nitrogen cycle, and calculate fertilizer dosing with absolute privacy and zero subscription paywalls.
 
 ## ✨ Features & Architecture
 
-### Free vs. Pro Preview
-- **Free Tier**: Essential parameter logging (pH, Temp, Salinity, Ammonia, Nitrite, Nitrate), basic nitrogen cycle monitoring, and local storage.
-- **Pro Preview**: Advanced parameters (KH, Ca, Mg, Phosphate), planted tank fertilizer dosing calculator, multi-tank management, and CSV data export (testable via the runtime tier toggle in Settings).
+### Free vs. Pro Tiers (Testable via Runtime Toggle)
+- **Free Tier (100% Offline, Zero Ads)**: Essential parameter logging (NH3, NO2, NO3, pH, KH, GH, Temp, Salinity, Ca, Alk, Mg), Safe-Zone Colorimetric Gauges, Nitrogen Cycle Progress Tracker, Tank Volume & Water-Change Calculator, and 84+ bundled species care cards.
+- **Pro Tier (Runtime Preview Toggle in Settings)**: Multi-Tank Dashboard, Planted EI/PPS-Pro & Reef Two-Part Dosing Calculators, Toxic Free-Ammonia & CO2 Drop-Checker calculators, Livestock Compatibility Matrix, AI Aquascape & Water-Chemistry Advisor, and printable PDF/CSV reports.
 
-### Privacy Guarantee
+### AI Aquascape & Water-Chemistry Advisor
+- Powered by **Firebase AI Logic (Gemini)** in the Play flavor, and robust offline heuristic rules in the FOSS flavor. Interprets parameter trends and recommends safe water-change and dosing actions.
+
+### Privacy Guarantee & Data Control
 | Feature | Status |
 | :--- | :--- |
-| **Cloud Storage** | None (100% Local Room Database) |
+| **Cloud Storage** | None in FOSS; Optional user-controlled cloud sync in Play |
 | **Trackers / Analytics** | None |
 | **Mandatory Account** | None (Instant Offline Cold Start) |
 
 ### Dual-Flavor Build Structure
-- `foss`: 100% open-source, zero analytics, zero proprietary dependencies. Ideal for F-Droid and GitHub Releases.
+- `foss`: 100% open-source, zero analytics, zero GMS/Firebase. Ideal for F-Droid and GitHub Releases.
 - `play`: Google Play release flavor supporting optional Google credential sign-in and cloud synchronization behind clean interfaces.
 
 ## 🚀 Quick Build Commands
@@ -26,7 +29,7 @@
 ./gradlew :apps:reef-gauge:assembleFossDebug
 
 # Run unit and Robolectric tests
-./gradlew :apps:reef-gauge:testFossDebug
+./gradlew :apps:reef-gauge:testFossDebugUnitTest
 ```
 
 ## 📄 Open Source License

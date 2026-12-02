@@ -20,6 +20,18 @@ import java.time.format.DateTimeFormatter
 class ReportExportManager(private val context: Context) {
     private fun exportDir(): File = File(context.cacheDir, "exports").apply { mkdirs() }
 
+    fun clearExportCache(): Int {
+        val dir = File(context.cacheDir, "exports")
+        if (!dir.exists()) return 0
+        var removed = 0
+        dir.listFiles()?.forEach { file ->
+            if (file.delete()) {
+                removed++
+            }
+        }
+        return removed
+    }
+
     fun writeBackupJsonFile(rawJson: String): File {
         val file = File(exportDir(), "reefgauge-backup.json")
         file.writeText(rawJson)

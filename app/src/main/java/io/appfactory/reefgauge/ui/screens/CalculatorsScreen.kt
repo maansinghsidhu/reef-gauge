@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
@@ -75,7 +76,7 @@ fun CalculatorsScreen(
         }
 
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().imePadding(),
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 96.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
@@ -309,17 +310,19 @@ private fun VolumeDimensionFields(
                 modifier = Modifier.weight(1f).testTag("input_width_cm"),
             )
         }
+    }
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         NumericField(
             label = "Height (cm)",
             value = heightCm,
             onValueChange = onHeightChange,
             modifier = Modifier.weight(1f).testTag("input_height_cm"),
         )
-    }
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         if (shape == TankShape.BOWFRONT) {
             NumericField("Bow (cm)", bowDepthCm, onBowChange, Modifier.weight(1f))
         }
+    }
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         NumericField(
             label = "Substrate (cm)",
             value = substrateCm,
@@ -327,15 +330,15 @@ private fun VolumeDimensionFields(
             modifier = Modifier.weight(1f).testTag("input_substrate_cm"),
         )
         NumericField("Hardscape %", hardscapePct, onHardscapeChange, Modifier.weight(1f))
-        NumericField("WC %", wcPct, onWcChange, Modifier.weight(1f))
     }
+    NumericField("Water Change %", wcPct, onWcChange, Modifier.fillMaxWidth())
 }
 
 @Composable
 private fun DosingAndAdvancedChemistryPanel(defaultVolumeLiters: Double) {
     var methodName by rememberSaveable { mutableStateOf(DosingMethod.ESTIMATIVE_INDEX.name) }
     val defaultVolStr = AquariumChemistryEngine.round1(defaultVolumeLiters).toString()
-    var volumeText by rememberSaveable { mutableStateOf(defaultVolStr) }
+    var volumeText by rememberSaveable(defaultVolStr) { mutableStateOf(defaultVolStr) }
     var currentCa by rememberSaveable { mutableStateOf("380") }
     var targetCa by rememberSaveable { mutableStateOf("420") }
     var currentAlk by rememberSaveable { mutableStateOf("7.2") }

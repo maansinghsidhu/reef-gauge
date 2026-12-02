@@ -1,6 +1,8 @@
 package io.appfactory.reefgauge.platform
 
 import android.content.Context
+import io.appfactory.reefgauge.data.prefs.UserPreferencesRepository
+import io.appfactory.reefgauge.data.repository.AquariumRepository
 import io.appfactory.reefgauge.domain.engine.OfflineChemistryAdvisorEngine
 import io.appfactory.reefgauge.domain.model.AdvisorReport
 import io.appfactory.reefgauge.domain.model.SpeciesProfile
@@ -29,6 +31,17 @@ object PlatformFactories {
     fun createAccountAuth(context: Context): AccountAuthRepository {
         context.applicationContext
         return PlatformAccountAuthRepository()
+    }
+
+    fun createCloudSync(
+        context: Context,
+        aquariumRepository: AquariumRepository,
+        preferencesRepository: UserPreferencesRepository,
+    ): CloudSyncRepository {
+        context.applicationContext
+        aquariumRepository.hashCode()
+        preferencesRepository.hashCode()
+        return PlatformCloudSyncRepository()
     }
 
     fun createAiAdvisor(context: Context): AiAdvisorRepository {

@@ -2,106 +2,515 @@ package io.appfactory.reefgauge.platform
 
 import android.app.Activity
 import android.content.Context
+import android.os.SystemClock
+import androidx.credentials.ClearCredentialStateRequest
 import androidx.credentials.CredentialManager
+import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
+import androidx.credentials.exceptions.ClearCredentialException
+import androidx.credentials.exceptions.GetCredentialException
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
-import com.google.firebase.FirebaseApp
+import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingException
+import com.google.firebase.FirebaseException
+import com.google.firebase.auth.EmailAuthProvider
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthRecentLoginRequiredException
+import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.GoogleAuthProvider
-import io.appfactory.reefgauge.BuildConfig
+import com.google.firebase.auth.UserProfileChangeRequest
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.launch
 
 /**
- * Play-flavor Google OAuth (Credential Manager) + Firebase Auth repository.
- * Automatically falls back to a local Google Sign-In Preview session when
- * `src/play/google-services.json` or `GOOGLE_WEB_CLIENT_ID` is not provisioned yet.
+ * Play-flavor AccountAuthRepository with strict Identity Platform tenant isolation
+ * (`BuildConfig.FIREBASE_TENANT_ID` = `"reef-gauge-itgrf"`), Credential Manager Google Sign-In,
+ * Email/Password auth, safe re-authentication before deletion, and graceful Local Preview fallback
+ * when `google-services.json` is absent in public CI or Robolectric.
  */
-class PlatformAccountAuthRepository(private val context: Context) : AccountAuthRepository {
+@Suppress("TooManyFunctions")
+class PlatformAccountAuthRepository(
+    context: Context,
+    scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
+) : AccountAuthRepository {
+    private val appContext = context.applicationContext
+    private val previewStore = PlayKeyValueStore(appContext, useSyncStore = false)
     private val _accountState = MutableStateFlow<AccountState>(AccountState.SignedOut)
+
+    @Volatile
+    private var lastVerifiedAuthElapsedMs: Long = -1L
+
     override val accountState: StateFlow<AccountState> = _accountState.asStateFlow()
 
-    private fun resolveWebClientId(): String {
-        if (BuildConfig.GOOGLE_WEB_CLIENT_ID.isNotBlank()) return BuildConfig.GOOGLE_WEB_CLIENT_ID
-        val resId = context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
-        return if (resId != 0) context.getString(resId) else ""
-    }
-
-    override val isFirebaseConfigured: Boolean
-        get() =
-            resolveWebClientId().isNotBlank() &&
-                FirebaseApp.getApps(context).isNotEmpty()
-
-    private fun tenantAuth(): FirebaseAuth = FirebaseAuth.getInstance().apply {
-        val configuredTenantId = BuildConfig.FIREBASE_TENANT_ID.trim()
-        if (configuredTenantId.isNotEmpty() && tenantId != configuredTenantId) {
-            setTenantId(configuredTenantId)
+    override val capabilities: AuthCapabilities
+        get() {
+            val liveFirebase = PlayFirebaseEnv.isFirebaseAuthReady(appContext)
+            return AuthCapabilities(
+                isSignInSupported = true,
+                isEmailAuthSupported = true,
+                isCloudSyncSupported = true,
+                isLiveFirebaseConfigured = liveFirebase,
+                providerLabel = if (liveFirebase) "Google & Email Cloud Account" else "Cloud Account (Preview)",
+            )
         }
-    }
 
     init {
-        if (FirebaseApp.getApps(context).isNotEmpty()) {
-            tenantAuth().currentUser?.let { user ->
-                _accountState.value =
-                    AccountState.SignedIn(
-                        uid = user.uid,
-                        displayName = user.displayName ?: "Google User",
-                        email = user.email ?: "",
-                        provider = "Google + Firebase",
-                        isPreviewSession = false,
-                    )
+        scope.launch { restoreInitialState() }
+    }
+
+    private fun tenantAuth(): FirebaseAuth {
+        val tenantId = PlayFirebaseEnv.configuredTenantId()
+        check(tenantId.isNotEmpty()) { "FIREBASE_TENANT_ID must be configured for Play flavor." }
+        return FirebaseAuth.getInstance().apply {
+            if (this.tenantId != tenantId) {
+                setTenantId(tenantId)
             }
         }
     }
 
-    override suspend fun signIn(activity: Activity?): Result<AccountState.SignedIn> {
-        if (!isFirebaseConfigured || activity == null) {
-            val preview =
-                AccountState.SignedIn(
-                    uid = "preview-google-user",
-                    displayName = "Google Preview User",
-                    email = "preview@appfactory.local",
-                    provider = "Google OAuth (Preview)",
-                    isPreviewSession = true,
-                )
-            _accountState.value = preview
-            return Result.success(preview)
-        }
+    private fun isLiveFirebaseReady(): Boolean = PlayFirebaseEnv.isFirebaseAuthReady(appContext)
 
-        return runCatching {
-            val googleIdOption =
-                GetGoogleIdOption
-                    .Builder()
-                    .setFilterByAuthorizedAccounts(false)
-                    .setServerClientId(resolveWebClientId())
-                    .build()
-            val request = GetCredentialRequest.Builder().addCredentialOption(googleIdOption).build()
-            val credentialManager = CredentialManager.create(activity)
-            val response = credentialManager.getCredential(activity, request)
-            val googleCred = GoogleIdTokenCredential.createFrom(response.credential.data)
-            val firebaseCred = GoogleAuthProvider.getCredential(googleCred.idToken, null)
-            val authResult = tenantAuth().signInWithCredential(firebaseCred).await()
-            val user = checkNotNull(authResult.user) { "Firebase Auth returned null user." }
-            val signedIn =
-                AccountState.SignedIn(
-                    uid = user.uid,
-                    displayName = user.displayName ?: googleCred.displayName ?: "Google User",
-                    email = user.email ?: googleCred.id,
-                    provider = "Google + Firebase",
-                    isPreviewSession = false,
-                )
-            _accountState.value = signedIn
-            signedIn
+    private fun webClientId(): String = PlayFirebaseEnv.resolveWebClientId(appContext)
+
+    private suspend fun restoreInitialState() {
+        try {
+            if (isLiveFirebaseReady()) {
+                tenantAuth().currentUser?.let { user ->
+                    _accountState.value = mapFirebaseUser(user)
+                }
+            } else {
+                val values = previewStore.readSnapshot()
+                if (values[PreviewKeys.SIGNED_IN.name] == true) {
+                    _accountState.value = readPreviewAccount(values)
+                }
+            }
+        } catch (err: CancellationException) {
+            throw err
+        } catch (_: IllegalStateException) {
+            // Non-fatal Firebase initialization fallback
+        } catch (_: SecurityException) {
+            // Non-fatal security provider fallback
         }
     }
 
-    override suspend fun signOut() {
-        if (FirebaseApp.getApps(context).isNotEmpty()) {
-            tenantAuth().signOut()
+    override suspend fun signInWithGoogle(activityContext: Context): Result<AccountState.SignedIn> {
+        val activity = PlayFirebaseEnv.unwrapActivity(activityContext)
+        val clientId = webClientId()
+        return when {
+            !isLiveFirebaseReady() ->
+                activatePreviewSession(
+                    displayName = "Aquarist Preview",
+                    email = "aquarist@reefgauge.app",
+                    provider = AuthProvider.LOCAL_PREVIEW,
+                )
+            activity == null || clientId.isBlank() ->
+                Result.failure(
+                    IllegalStateException(
+                        "Google Sign-In is unavailable on this screen. Use Email Sign-In or continue offline.",
+                    ),
+                )
+            else -> runLiveGoogleSignIn(activity, clientId)
         }
+    }
+
+    override suspend fun signInWithEmail(email: String, password: String): Result<AccountState.SignedIn> {
+        val cleanEmail = email.trim()
+        val validationError = validateCredentials(cleanEmail, password, requireLength = false)
+        return when {
+            validationError != null -> Result.failure(IllegalArgumentException(validationError))
+            !isLiveFirebaseReady() -> {
+                val fallbackName = cleanEmail.substringBefore("@").ifBlank { "Aquarist" }
+                activatePreviewSession(fallbackName, cleanEmail, AuthProvider.LOCAL_PREVIEW)
+            }
+            else ->
+                executeAuth {
+                    val authResult =
+                        PlayFirebaseEnv.awaitTask(tenantAuth().signInWithEmailAndPassword(cleanEmail, password))
+                    val user = authResult.user ?: throw IllegalStateException("Missing signed-in user")
+                    val signedIn = mapFirebaseUser(user, AuthProvider.EMAIL_FIREBASE)
+                    lastVerifiedAuthElapsedMs = SystemClock.elapsedRealtime()
+                    _accountState.value = signedIn
+                    signedIn
+                }
+        }
+    }
+
+    override suspend fun createAccountWithEmail(
+        displayName: String,
+        email: String,
+        password: String,
+    ): Result<AccountState.SignedIn> {
+        val cleanEmail = email.trim()
+        val cleanName = displayName.trim().take(MAX_NAME_LEN)
+        val validationError = validateCredentials(cleanEmail, password, requireLength = true)
+        return when {
+            validationError != null -> Result.failure(IllegalArgumentException(validationError))
+            !isLiveFirebaseReady() -> {
+                val fallbackName = cleanName.ifBlank { cleanEmail.substringBefore("@").ifBlank { "Aquarist" } }
+                activatePreviewSession(fallbackName, cleanEmail, AuthProvider.LOCAL_PREVIEW)
+            }
+            else ->
+                executeAuth {
+                    val auth = tenantAuth()
+                    val authResult =
+                        PlayFirebaseEnv.awaitTask(auth.createUserWithEmailAndPassword(cleanEmail, password))
+                    val user = authResult.user ?: throw IllegalStateException("Missing created user")
+                    if (cleanName.isNotBlank()) {
+                        val profileUpdate = UserProfileChangeRequest.Builder().setDisplayName(cleanName).build()
+                        runCatching { PlayFirebaseEnv.awaitTask(user.updateProfile(profileUpdate)) }
+                    }
+                    val signedIn = mapFirebaseUser(user, AuthProvider.EMAIL_FIREBASE, cleanName.ifBlank { null })
+                    lastVerifiedAuthElapsedMs = SystemClock.elapsedRealtime()
+                    _accountState.value = signedIn
+                    signedIn
+                }
+        }
+    }
+
+    override suspend fun sendPasswordReset(email: String): Result<Unit> {
+        val cleanEmail = email.trim()
+        return when {
+            !EMAIL_PATTERN.matches(cleanEmail) ->
+                Result.failure(IllegalArgumentException("Please enter a valid email address."))
+            !isLiveFirebaseReady() -> Result.success(Unit)
+            else ->
+                executeAuth {
+                    PlayFirebaseEnv.awaitTask(tenantAuth().sendPasswordResetEmail(cleanEmail))
+                    Unit
+                }
+        }
+    }
+
+    override suspend fun reauthenticateWithGoogle(activityContext: Context): Result<Unit> {
+        val activity = PlayFirebaseEnv.unwrapActivity(activityContext)
+        val clientId = webClientId()
+        return when {
+            !isLiveFirebaseReady() -> {
+                val now = System.currentTimeMillis()
+                previewStore.editValues(
+                    memoryUpdate = { it[PreviewKeys.LAST_SIGN_IN_MS.name] = now },
+                    prefsUpdate = { it[PreviewKeys.LAST_SIGN_IN_MS] = now },
+                )
+                Result.success(Unit)
+            }
+            activity == null || clientId.isBlank() ->
+                Result.failure(
+                    IllegalStateException("Google verification is unavailable right now. Please try again."),
+                )
+            else ->
+                executeAuth {
+                    val googleCred = requestGoogleTokenCredential(activity, clientId)
+                    val user =
+                        tenantAuth().currentUser
+                            ?: throw IllegalStateException("Please sign in first before verifying your account.")
+                    val firebaseCred = GoogleAuthProvider.getCredential(googleCred.idToken, null)
+                    PlayFirebaseEnv.awaitTask(user.reauthenticate(firebaseCred))
+                    lastVerifiedAuthElapsedMs = SystemClock.elapsedRealtime()
+                    Unit
+                }
+        }
+    }
+
+    override suspend fun reauthenticateWithEmail(password: String): Result<Unit> = when {
+        password.isBlank() ->
+            Result.failure(IllegalArgumentException("Please enter your password to confirm."))
+        !isLiveFirebaseReady() -> {
+            val now = System.currentTimeMillis()
+            previewStore.editValues(
+                memoryUpdate = { it[PreviewKeys.LAST_SIGN_IN_MS.name] = now },
+                prefsUpdate = { it[PreviewKeys.LAST_SIGN_IN_MS] = now },
+            )
+            Result.success(Unit)
+        }
+        else ->
+            executeAuth {
+                val user =
+                    tenantAuth().currentUser
+                        ?: throw IllegalStateException("Please sign in first before verifying your account.")
+                val email =
+                    user.email?.takeIf { it.isNotBlank() }
+                        ?: throw IllegalStateException("No email address associated with this account.")
+                val credential = EmailAuthProvider.getCredential(email, password)
+                PlayFirebaseEnv.awaitTask(user.reauthenticate(credential))
+                lastVerifiedAuthElapsedMs = SystemClock.elapsedRealtime()
+                Unit
+            }
+    }
+
+    override suspend fun signOut() {
+        if (isLiveFirebaseReady()) {
+            runCatching { tenantAuth().signOut() }
+            try {
+                CredentialManager.create(appContext).clearCredentialState(ClearCredentialStateRequest())
+            } catch (err: CancellationException) {
+                throw err
+            } catch (_: ClearCredentialException) {
+                // Credential state already cleared or unavailable
+            }
+        }
+        lastVerifiedAuthElapsedMs = -1L
+        clearPreviewStore()
         _accountState.value = AccountState.SignedOut
+    }
+
+    override suspend fun deleteAccount(beforeAuthDelete: suspend (uid: String) -> Result<Unit>): DeleteAccountResult {
+        if (!isLiveFirebaseReady()) {
+            return deletePreviewAccount(beforeAuthDelete)
+        }
+        val user = tenantAuth().currentUser
+        return if (user == null) {
+            DeleteAccountResult.Failure("No signed-in cloud account found.")
+        } else {
+            deleteLiveFirebaseUser(user, beforeAuthDelete)
+        }
+    }
+
+    private suspend fun deleteLiveFirebaseUser(
+        user: FirebaseUser,
+        beforeAuthDelete: suspend (uid: String) -> Result<Unit>,
+    ): DeleteAccountResult {
+        val provider = resolveProvider(user)
+        val email = user.email.orEmpty()
+        val lastSignInMs = user.metadata?.lastSignInTimestamp ?: 0L
+        val verifiedMonotonic =
+            lastVerifiedAuthElapsedMs > 0L &&
+                (SystemClock.elapsedRealtime() - lastVerifiedAuthElapsedMs) <= RECENT_LOGIN_WINDOW_MS
+        val elapsedWallMs = System.currentTimeMillis() - lastSignInMs
+        val verifiedWallClock =
+            lastSignInMs > 0L && elapsedWallMs in 0L..RECENT_LOGIN_WINDOW_MS
+        val isRecent = verifiedMonotonic || verifiedWallClock
+        return if (!isRecent) {
+            DeleteAccountResult.RequiresRecentLogin(
+                provider = provider,
+                email = email,
+                message = "For your security, please verify your sign-in before deleting your account.",
+            )
+        } else {
+            val cloudCleanup = beforeAuthDelete(user.uid)
+            if (cloudCleanup.isFailure) {
+                val msg =
+                    cloudCleanup.exceptionOrNull()?.let { PlayAuthErrorMapper.map(it) }
+                        ?: "Couldn't delete synced cloud data right now. Please try again."
+                DeleteAccountResult.Failure(msg)
+            } else {
+                finishFirebaseUserDeletion(user, provider, email)
+            }
+        }
+    }
+
+    private suspend fun finishFirebaseUserDeletion(
+        user: FirebaseUser,
+        provider: AuthProvider,
+        email: String,
+    ): DeleteAccountResult = try {
+        PlayFirebaseEnv.awaitTask(user.delete())
+        signOut()
+        DeleteAccountResult.Success
+    } catch (err: CancellationException) {
+        throw err
+    } catch (_: FirebaseAuthRecentLoginRequiredException) {
+        DeleteAccountResult.RequiresRecentLogin(
+            provider = provider,
+            email = email,
+            message = "Please verify your sign-in again to permanently delete your account.",
+        )
+    } catch (err: FirebaseException) {
+        DeleteAccountResult.Failure(PlayAuthErrorMapper.map(err))
+    }
+
+    private suspend fun deletePreviewAccount(
+        beforeAuthDelete: suspend (uid: String) -> Result<Unit>,
+    ): DeleteAccountResult {
+        val current = _accountState.value as? AccountState.SignedIn
+            ?: return DeleteAccountResult.Failure("No signed-in account found.")
+        val cleanup = beforeAuthDelete(current.uid)
+        return if (cleanup.isFailure) {
+            DeleteAccountResult.Failure("Unable to clear preview cloud backup.")
+        } else {
+            clearPreviewStore()
+            _accountState.value = AccountState.SignedOut
+            DeleteAccountResult.Success
+        }
+    }
+
+    private suspend fun runLiveGoogleSignIn(activity: Activity, clientId: String): Result<AccountState.SignedIn> =
+        executeAuth {
+            val googleCred = requestGoogleTokenCredential(activity, clientId)
+            val firebaseCred = GoogleAuthProvider.getCredential(googleCred.idToken, null)
+            val authResult = PlayFirebaseEnv.awaitTask(tenantAuth().signInWithCredential(firebaseCred))
+            val user = authResult.user
+            val signedIn =
+                AccountState.SignedIn(
+                    uid = user?.uid ?: "firebase-user",
+                    displayName = user?.displayName ?: googleCred.displayName ?: "Google User",
+                    email = user?.email ?: googleCred.id,
+                    provider = AuthProvider.GOOGLE_FIREBASE,
+                    isPreviewSession = false,
+                )
+            lastVerifiedAuthElapsedMs = SystemClock.elapsedRealtime()
+            _accountState.value = signedIn
+            signedIn
+        }
+
+    private suspend fun requestGoogleTokenCredential(activity: Activity, clientId: String): GoogleIdTokenCredential {
+        val googleIdOption =
+            GetGoogleIdOption
+                .Builder()
+                .setFilterByAuthorizedAccounts(false)
+                .setServerClientId(clientId)
+                .build()
+        val request = GetCredentialRequest.Builder().addCredentialOption(googleIdOption).build()
+        val response = CredentialManager.create(activity).getCredential(activity, request)
+        val credential = response.credential
+        if (credential is CustomCredential &&
+            credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
+        ) {
+            return GoogleIdTokenCredential.createFrom(credential.data)
+        }
+        throw IllegalStateException("Selected credential is not a Google ID token.")
+    }
+
+    private suspend fun <T> executeAuth(block: suspend () -> T): Result<T> = try {
+        Result.success(block())
+    } catch (err: CancellationException) {
+        throw err
+    } catch (err: GetCredentialException) {
+        Result.failure(IllegalStateException(PlayAuthErrorMapper.map(err), err))
+    } catch (err: GoogleIdTokenParsingException) {
+        Result.failure(IllegalStateException("Google sign-in returned an unreadable credential.", err))
+    } catch (err: FirebaseException) {
+        Result.failure(IllegalStateException(PlayAuthErrorMapper.map(err), err))
+    } catch (err: IllegalStateException) {
+        Result.failure(IllegalStateException(PlayAuthErrorMapper.map(err), err))
+    } catch (err: SecurityException) {
+        Result.failure(IllegalStateException("Google Play services is unavailable on this device.", err))
+    }
+
+    private suspend fun activatePreviewSession(
+        displayName: String,
+        email: String,
+        provider: AuthProvider,
+    ): Result<AccountState.SignedIn> {
+        val signedIn =
+            AccountState.SignedIn(
+                uid = "play-preview-user",
+                displayName = displayName,
+                email = email,
+                provider = provider,
+                isPreviewSession = true,
+            )
+        val nowMs = System.currentTimeMillis()
+        previewStore.editValues(
+            memoryUpdate = { map ->
+                map[PreviewKeys.SIGNED_IN.name] = true
+                map[PreviewKeys.UID.name] = signedIn.uid
+                map[PreviewKeys.DISPLAY_NAME.name] = signedIn.displayName
+                map[PreviewKeys.EMAIL.name] = signedIn.email
+                map[PreviewKeys.PROVIDER.name] = provider.name
+                map[PreviewKeys.LAST_SIGN_IN_MS.name] = nowMs
+            },
+            prefsUpdate = { prefs ->
+                prefs[PreviewKeys.SIGNED_IN] = true
+                prefs[PreviewKeys.UID] = signedIn.uid
+                prefs[PreviewKeys.DISPLAY_NAME] = signedIn.displayName
+                prefs[PreviewKeys.EMAIL] = signedIn.email
+                prefs[PreviewKeys.PROVIDER] = provider.name
+                prefs[PreviewKeys.LAST_SIGN_IN_MS] = nowMs
+            },
+        )
+        _accountState.value = signedIn
+        return Result.success(signedIn)
+    }
+
+    private fun readPreviewAccount(values: Map<String, Any>): AccountState.SignedIn {
+        val provider =
+            (values[PreviewKeys.PROVIDER.name] as? String)
+                ?.let { runCatching { AuthProvider.valueOf(it) }.getOrNull() }
+                ?: AuthProvider.LOCAL_PREVIEW
+        return AccountState.SignedIn(
+            uid = (values[PreviewKeys.UID.name] as? String).orEmpty().ifBlank { "play-preview-user" },
+            displayName = (values[PreviewKeys.DISPLAY_NAME.name] as? String).orEmpty().ifBlank { "Aquarist Preview" },
+            email = (values[PreviewKeys.EMAIL.name] as? String).orEmpty().ifBlank { "aquarist@reefgauge.app" },
+            provider = provider,
+            isPreviewSession = true,
+        )
+    }
+
+    private suspend fun clearPreviewStore() {
+        previewStore.editValues(
+            memoryUpdate = { it.clear() },
+            prefsUpdate = { prefs ->
+                prefs.remove(PreviewKeys.SIGNED_IN)
+                prefs.remove(PreviewKeys.UID)
+                prefs.remove(PreviewKeys.DISPLAY_NAME)
+                prefs.remove(PreviewKeys.EMAIL)
+                prefs.remove(PreviewKeys.PROVIDER)
+                prefs.remove(PreviewKeys.LAST_SIGN_IN_MS)
+            },
+        )
+    }
+
+    private fun mapFirebaseUser(
+        user: FirebaseUser,
+        fallbackProvider: AuthProvider = resolveProvider(user),
+        overrideName: String? = null,
+    ): AccountState.SignedIn {
+        val provider = resolveProvider(user, fallbackProvider)
+        val fallbackEmail = user.email.orEmpty()
+        val resolvedName =
+            overrideName
+                ?: user.displayName?.takeIf { it.isNotBlank() }
+                ?: fallbackEmail.substringBefore("@").ifBlank { "Aquarist" }
+        return AccountState.SignedIn(
+            uid = user.uid,
+            displayName = resolvedName,
+            email = fallbackEmail,
+            provider = provider,
+            isPreviewSession = false,
+        )
+    }
+
+    private fun resolveProvider(
+        user: FirebaseUser,
+        fallback: AuthProvider = AuthProvider.EMAIL_FIREBASE,
+    ): AuthProvider {
+        val ids = user.providerData.map { it.providerId }
+        return when {
+            GoogleAuthProvider.PROVIDER_ID in ids -> AuthProvider.GOOGLE_FIREBASE
+            EmailAuthProvider.PROVIDER_ID in ids -> AuthProvider.EMAIL_FIREBASE
+            else -> fallback
+        }
+    }
+
+    private fun validateCredentials(email: String, password: String, requireLength: Boolean): String? = when {
+        !EMAIL_PATTERN.matches(email) -> "Please enter a valid email address."
+        password.isBlank() -> "Please enter your password."
+        requireLength && password.length < MIN_PASSWORD_LEN -> "Password must be at least 6 characters."
+        else -> null
+    }
+
+    private object PreviewKeys {
+        val SIGNED_IN = booleanPreferencesKey("signed_in")
+        val UID = stringPreferencesKey("uid")
+        val DISPLAY_NAME = stringPreferencesKey("display_name")
+        val EMAIL = stringPreferencesKey("email")
+        val PROVIDER = stringPreferencesKey("provider")
+        val LAST_SIGN_IN_MS = longPreferencesKey("last_sign_in_ms")
+    }
+
+    private companion object {
+        const val MIN_PASSWORD_LEN = 6
+        const val MAX_NAME_LEN = 60
+        const val RECENT_LOGIN_WINDOW_MS = 4 * 60 * 1000L
+        val EMAIL_PATTERN = Regex("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")
     }
 }

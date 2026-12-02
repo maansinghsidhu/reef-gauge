@@ -21,6 +21,7 @@ data class UserPreferences(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val dynamicColor: Boolean = false,
     val onboardingDismissed: Boolean = false,
+    val hapticsEnabled: Boolean = true,
 )
 
 class UserPreferencesRepository(private val dataStore: DataStore<Preferences>) {
@@ -32,6 +33,7 @@ class UserPreferencesRepository(private val dataStore: DataStore<Preferences>) {
     private val themeModeKey = stringPreferencesKey("theme_mode")
     private val dynamicColorKey = booleanPreferencesKey("dynamic_color")
     private val onboardingDismissedKey = booleanPreferencesKey("onboarding_dismissed")
+    private val hapticsEnabledKey = booleanPreferencesKey("haptics_enabled")
 
     val preferences: Flow<UserPreferences> =
         dataStore.data.map { prefs ->
@@ -45,6 +47,7 @@ class UserPreferencesRepository(private val dataStore: DataStore<Preferences>) {
                 }.getOrDefault(ThemeMode.SYSTEM),
                 dynamicColor = prefs[dynamicColorKey] ?: false,
                 onboardingDismissed = prefs[onboardingDismissedKey] ?: false,
+                hapticsEnabled = prefs[hapticsEnabledKey] ?: true,
             )
         }
 
@@ -72,5 +75,9 @@ class UserPreferencesRepository(private val dataStore: DataStore<Preferences>) {
 
     suspend fun setOnboardingDismissed(dismissed: Boolean) {
         dataStore.edit { it[onboardingDismissedKey] = dismissed }
+    }
+
+    suspend fun setHapticsEnabled(enabled: Boolean) {
+        dataStore.edit { it[hapticsEnabledKey] = enabled }
     }
 }

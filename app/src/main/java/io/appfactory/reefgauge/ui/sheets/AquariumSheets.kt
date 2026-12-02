@@ -170,10 +170,12 @@ private fun CoreParameterFields(
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         SheetDecimalField("NH3 (ppm)", nh3, onNh3Change, Modifier.weight(1f).testTag("input_nh3"))
         SheetDecimalField("NO2 (ppm)", no2, onNo2Change, Modifier.weight(1f).testTag("input_no2"))
-        SheetDecimalField("NO3 (ppm)", no3, onNo3Change, Modifier.weight(1f).testTag("input_no3"))
     }
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        SheetDecimalField("NO3 (ppm)", no3, onNo3Change, Modifier.weight(1f).testTag("input_no3"))
         SheetDecimalField("pH", ph, onPhChange, Modifier.weight(1f).testTag("input_ph"))
+    }
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         SheetDecimalField("KH (dKH)", kh, onKhChange, Modifier.weight(1f).testTag("input_kh"))
         SheetDecimalField("GH (dGH)", gh, onGhChange, Modifier.weight(1f).testTag("input_gh"))
     }
@@ -243,13 +245,13 @@ fun AddTankSheet(onDismiss: () -> Unit, onSave: (TankProfile) -> Unit) {
                     )
                 }
             }
+            SheetDecimalField(
+                "Volume (L)",
+                volumeLiters,
+                { volumeLiters = it },
+                Modifier.fillMaxWidth().testTag("input_tank_volume"),
+            )
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SheetDecimalField(
-                    "Volume (L)",
-                    volumeLiters,
-                    { volumeLiters = it },
-                    Modifier.weight(1f).testTag("input_tank_volume"),
-                )
                 SheetDecimalField("WC %", wcPercent, { wcPercent = it }, Modifier.weight(1f))
                 SheetDecimalField("Interval (d)", wcInterval, { wcInterval = it }, Modifier.weight(1f))
             }

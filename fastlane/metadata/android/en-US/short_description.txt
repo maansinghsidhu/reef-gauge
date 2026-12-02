@@ -1,1 +1,1 @@
-Offline aquarium water parameter tracker, nitrogen cycle & dosing calc, zero ads.
+Offline aquarium water parameter tracker, nitrogen cycle & dosing calculator

@@ -1,7 +1,22 @@
 package io.appfactory.reefgauge.platform
 
-import android.app.Activity
+import android.content.Context
 import kotlinx.coroutines.flow.StateFlow
+
+enum class AuthProvider(val displayLabel: String) {
+    GOOGLE_FIREBASE("Google"),
+    EMAIL_FIREBASE("Email & Password"),
+    LOCAL_PREVIEW("Cloud Preview"),
+    NONE("Offline"),
+}
+
+data class AuthCapabilities(
+    val isSignInSupported: Boolean = false,
+    val isEmailAuthSupported: Boolean = false,
+    val isCloudSyncSupported: Boolean = false,
+    val isLiveFirebaseConfigured: Boolean = false,
+    val providerLabel: String = "Offline Only",
+)
 
 sealed interface AccountState {
     data object SignedOut : AccountState
@@ -10,21 +25,49 @@ sealed interface AccountState {
         val uid: String,
         val displayName: String,
         val email: String,
-        val provider: String,
+        val provider: AuthProvider,
         val isPreviewSession: Boolean = false,
     ) : AccountState
 }
 
+sealed interface DeleteAccountResult {
+    data object Success : DeleteAccountResult
+
+    data class RequiresRecentLogin(
+        val provider: AuthProvider,
+        val email: String,
+        val message: String,
+    ) : DeleteAccountResult
+
+    data class Failure(val message: String) : DeleteAccountResult
+}
+
 /**
- * Optional Google OAuth + Firebase Auth abstraction.
- * Never blocks offline-first launch; `foss` uses local-only profile storage and
- * `play` uses Credential Manager + Firebase Auth (with preview fallback until configured).
+ * Optional Google OAuth + Email/Password Firebase Auth abstraction.
+ * Never blocks offline-first launch; `foss` operates 100% offline with zero GMS/Firebase,
+ * while `play` uses Credential Manager + Identity Platform Tenant Auth (with preview fallback).
  */
 interface AccountAuthRepository {
     val accountState: StateFlow<AccountState>
-    val isFirebaseConfigured: Boolean
+    val capabilities: AuthCapabilities
 
-    suspend fun signIn(activity: Activity? = null): Result<AccountState.SignedIn>
+    suspend fun signInWithGoogle(activityContext: Context): Result<AccountState.SignedIn>
+
+    suspend fun signInWithEmail(email: String, password: String): Result<AccountState.SignedIn>
+
+    suspend fun createAccountWithEmail(
+        displayName: String,
+        email: String,
+        password: String,
+    ): Result<AccountState.SignedIn>
+
+    suspend fun sendPasswordReset(email: String): Result<Unit>
+
+    suspend fun reauthenticateWithGoogle(activityContext: Context): Result<Unit>
+
+    suspend fun reauthenticateWithEmail(password: String): Result<Unit>
 
     suspend fun signOut()
+
+    suspend fun deleteAccount(beforeAuthDelete: suspend (uid: String) -> Result<Unit>): DeleteAccountResult
 }

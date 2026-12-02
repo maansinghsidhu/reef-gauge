@@ -140,7 +140,11 @@ private fun AdvisorRunButton(tankName: String?, isLoading: Boolean, onClick: () 
         } else {
             Icon(Icons.Filled.AutoAwesome, contentDescription = null)
             Spacer(modifier = Modifier.width(8.dp))
-            Text("Analyze ${tankName ?: "Tank"} Chemistry")
+            Text(
+                text = "Analyze ${tankName ?: "Tank"} Chemistry",
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }

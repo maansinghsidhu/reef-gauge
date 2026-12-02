@@ -20,8 +20,10 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Snooze
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -31,7 +33,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -51,6 +58,7 @@ import io.appfactory.reefgauge.ui.components.MetricChipBox
 import io.appfactory.reefgauge.ui.components.StatusPill
 import io.appfactory.reefgauge.ui.components.WaterTrendChart
 import io.appfactory.reefgauge.ui.components.statusColor
+import io.appfactory.reefgauge.ui.components.statusTextColor
 import io.appfactory.reefgauge.ui.state.ReefGaugeUiState
 import io.appfactory.reefgauge.ui.theme.CoralSalmon
 import io.appfactory.reefgauge.ui.theme.MonoMetricSmall
@@ -59,16 +67,68 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import kotlin.math.max
 
+@Suppress("LongParameterList")
 @Composable
 fun DashboardScreen(
     state: ReefGaugeUiState,
     onSelectTank: (String) -> Unit,
     onOpenAddTank: () -> Unit,
+    onDeleteTank: (String) -> Unit,
     onOpenLogTest: () -> Unit,
     onSelectGaugeParam: (ParameterKind) -> Unit,
     onMarkTaskDone: (String) -> Unit,
     onSnoozeTask: (String) -> Unit,
     onDeleteLog: (String) -> Unit,
+    onDismissOnboarding: () -> Unit,
+    onEnableProPreview: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var pendingDeleteLogId by rememberSaveable { mutableStateOf<String?>(null) }
+    var pendingDeleteTankId by rememberSaveable { mutableStateOf<String?>(null) }
+
+    DashboardContentList(
+        state = state,
+        onSelectTank = onSelectTank,
+        onOpenAddTank = onOpenAddTank,
+        onRequestDeleteTank = { pendingDeleteTankId = it },
+        onOpenLogTest = onOpenLogTest,
+        onSelectGaugeParam = onSelectGaugeParam,
+        onMarkTaskDone = onMarkTaskDone,
+        onSnoozeTask = onSnoozeTask,
+        onRequestDeleteLog = { pendingDeleteLogId = it },
+        onDismissOnboarding = onDismissOnboarding,
+        onEnableProPreview = onEnableProPreview,
+        modifier = modifier,
+    )
+
+    DashboardConfirmDialogs(
+        pendingDeleteLogId = pendingDeleteLogId,
+        pendingDeleteTankId = pendingDeleteTankId,
+        onDismissDeleteLog = { pendingDeleteLogId = null },
+        onConfirmDeleteLog = {
+            onDeleteLog(it)
+            pendingDeleteLogId = null
+        },
+        onDismissDeleteTank = { pendingDeleteTankId = null },
+        onConfirmDeleteTank = {
+            onDeleteTank(it)
+            pendingDeleteTankId = null
+        },
+    )
+}
+
+@Suppress("LongParameterList")
+@Composable
+private fun DashboardContentList(
+    state: ReefGaugeUiState,
+    onSelectTank: (String) -> Unit,
+    onOpenAddTank: () -> Unit,
+    onRequestDeleteTank: (String) -> Unit,
+    onOpenLogTest: () -> Unit,
+    onSelectGaugeParam: (ParameterKind) -> Unit,
+    onMarkTaskDone: (String) -> Unit,
+    onSnoozeTask: (String) -> Unit,
+    onRequestDeleteLog: (String) -> Unit,
     onDismissOnboarding: () -> Unit,
     onEnableProPreview: () -> Unit,
     modifier: Modifier = Modifier,
@@ -83,7 +143,6 @@ fun DashboardScreen(
                 OnboardingWelcomeCard(onDismiss = onDismissOnboarding, onLogFirstTest = onOpenLogTest)
             }
         }
-
         item(key = "tank_switcher") {
             TankSwitcherBar(
                 tanks = state.tanks,
@@ -95,31 +154,34 @@ fun DashboardScreen(
                 onEnableProPreview = onEnableProPreview,
             )
         }
-
         val activeTank = state.activeTank
         if (activeTank == null) {
-            item(key = "empty_tank") {
-                EmptyTankCard(onAddTank = onOpenAddTank)
-            }
+            item(key = "empty_tank") { EmptyTankCard(onAddTank = onOpenAddTank) }
             return@LazyColumn
         }
-
         val health = state.healthSummary
         if (health != null && health.spikeAlerts.isNotEmpty()) {
             item(key = "spike_alerts") { SpikeAlertBanner(alerts = health.spikeAlerts) }
         }
         item(key = "gauge_card") {
             SafeZoneGaugeCard(
-                activeTank,
-                health,
-                state.selectedGaugeParameter,
-                state.preferences.useFahrenheit,
-                onSelectGaugeParam,
-                onOpenLogTest,
+                tank = activeTank,
+                health = health,
+                selectedKind = state.selectedGaugeParameter,
+                useFahrenheit = state.preferences.useFahrenheit,
+                hapticsEnabled = state.preferences.hapticsEnabled,
+                canDeleteTank = state.tanks.size > 1,
+                onSelectKind = onSelectGaugeParam,
+                onOpenLogTest = onOpenLogTest,
+                onRequestDeleteTank = { onRequestDeleteTank(activeTank.id) },
             )
         }
         item(key = "trend_card") {
-            TrendSparklineCard(state.activeTankLogs, state.selectedGaugeParameter)
+            TrendSparklineCard(
+                logs = state.activeTankLogs,
+                selectedKind = state.selectedGaugeParameter,
+                useFahrenheit = state.preferences.useFahrenheit,
+            )
         }
         if (state.activeTankTasks.isNotEmpty()) {
             item(key = "maintenance_header") {
@@ -134,9 +196,53 @@ fun DashboardScreen(
             item(key = "empty_logs") { EmptyLogsCard() }
         } else {
             items(state.activeTankLogs.take(6), key = { it.id }) { log ->
-                WaterTestLogRow(log, state.preferences.useFahrenheit) { onDeleteLog(log.id) }
+                WaterTestLogRow(log, state.preferences.useFahrenheit) { onRequestDeleteLog(log.id) }
             }
         }
+    }
+}
+
+@Composable
+private fun DashboardConfirmDialogs(
+    pendingDeleteLogId: String?,
+    pendingDeleteTankId: String?,
+    onDismissDeleteLog: () -> Unit,
+    onConfirmDeleteLog: (String) -> Unit,
+    onDismissDeleteTank: () -> Unit,
+    onConfirmDeleteTank: (String) -> Unit,
+) {
+    pendingDeleteLogId?.let { logId ->
+        AlertDialog(
+            onDismissRequest = onDismissDeleteLog,
+            title = { Text("Delete Water Test?") },
+            text = { Text("This removes the selected water parameter reading from your tank logbook.") },
+            confirmButton = {
+                Button(
+                    onClick = { onConfirmDeleteLog(logId) },
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                ) {
+                    Text("Delete")
+                }
+            },
+            dismissButton = { TextButton(onClick = onDismissDeleteLog) { Text("Cancel") } },
+        )
+    }
+
+    pendingDeleteTankId?.let { tankId ->
+        AlertDialog(
+            onDismissRequest = onDismissDeleteTank,
+            title = { Text("Remove Tank Profile?") },
+            text = { Text("Removes this tank and its local test history from ReefGauge.") },
+            confirmButton = {
+                Button(
+                    onClick = { onConfirmDeleteTank(tankId) },
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                ) {
+                    Text("Remove")
+                }
+            },
+            dismissButton = { TextButton(onClick = onDismissDeleteTank) { Text("Cancel") } },
+        )
     }
 }
 
@@ -287,18 +393,19 @@ private fun EmptyTankCard(onAddTank: () -> Unit) {
 
 @Composable
 private fun SpikeAlertBanner(alerts: List<String>) {
+    val alertAccent = statusTextColor(ParameterStatus.DANGER)
     Surface(
         modifier = Modifier.fillMaxWidth().testTag("spike_alert_banner"),
         shape = MaterialTheme.shapes.medium,
-        color = CoralSalmon.copy(alpha = 0.16f),
+        color = alertAccent.copy(alpha = 0.16f),
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Filled.Warning, contentDescription = "Toxic spike alert", tint = CoralSalmon)
+                Icon(Icons.Filled.Warning, contentDescription = "Toxic spike alert", tint = alertAccent)
                 Text(
                     text = "Immediate Chemistry Alert",
                     style = MaterialTheme.typography.titleSmall,
-                    color = CoralSalmon,
+                    color = alertAccent,
                 )
             }
             alerts.forEach { msg ->
@@ -318,8 +425,11 @@ private fun SafeZoneGaugeCard(
     health: TankHealthSummary?,
     selectedKind: ParameterKind,
     useFahrenheit: Boolean,
+    hapticsEnabled: Boolean,
+    canDeleteTank: Boolean,
     onSelectKind: (ParameterKind) -> Unit,
     onOpenLogTest: () -> Unit,
+    onRequestDeleteTank: () -> Unit,
 ) {
     val haptic = LocalHapticFeedback.current
     val assessments = health?.assessments.orEmpty()
@@ -331,37 +441,15 @@ private fun SafeZoneGaugeCard(
         shape = MaterialTheme.shapes.large,
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = tank.name,
-                        style = MaterialTheme.typography.titleLarge,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        text = "${tank.tankType.displayName} · Health ${health?.score ?: 0}/100",
-                        style = MonoMetricSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                StatusPill(
-                    label = health?.status?.name ?: "NEW",
-                    status = health?.status ?: ParameterStatus.CAUTION,
-                )
-            }
+            SafeZoneGaugeHeader(
+                tank = tank,
+                health = health,
+                canDeleteTank = canDeleteTank,
+                onRequestDeleteTank = onRequestDeleteTank,
+            )
 
             if (activeAssessment != null) {
-                ColorimetricSafeZoneGauge(
-                    assessment = activeAssessment,
-                    useFahrenheit = useFahrenheit,
-                )
+                ColorimetricSafeZoneGauge(assessment = activeAssessment, useFahrenheit = useFahrenheit)
                 Row(
                     modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -370,7 +458,9 @@ private fun SafeZoneGaugeCard(
                         FilterChip(
                             selected = item.kind == activeAssessment.kind,
                             onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                if (hapticsEnabled) {
+                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                }
                                 onSelectKind(item.kind)
                             },
                             modifier = Modifier.testTag("param_chip_${item.kind.name}"),
@@ -391,7 +481,55 @@ private fun SafeZoneGaugeCard(
 }
 
 @Composable
-private fun TrendSparklineCard(logs: List<WaterTestLog>, selectedKind: ParameterKind) {
+private fun SafeZoneGaugeHeader(
+    tank: TankProfile,
+    health: TankHealthSummary?,
+    canDeleteTank: Boolean,
+    onRequestDeleteTank: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = tank.name,
+                style = MaterialTheme.typography.titleLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = "${tank.tankType.displayName} · Health ${health?.score ?: 0}/100",
+                style = MonoMetricSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            StatusPill(
+                label = health?.status?.name ?: "NEW",
+                status = health?.status ?: ParameterStatus.CAUTION,
+            )
+            if (canDeleteTank) {
+                IconButton(onClick = onRequestDeleteTank) {
+                    Icon(
+                        imageVector = Icons.Filled.Delete,
+                        contentDescription = "Remove tank",
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TrendSparklineCard(logs: List<WaterTestLog>, selectedKind: ParameterKind, useFahrenheit: Boolean) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
@@ -404,7 +542,7 @@ private fun TrendSparklineCard(logs: List<WaterTestLog>, selectedKind: Parameter
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            WaterTrendChart(logs = logs, kind = selectedKind)
+            WaterTrendChart(logs = logs, kind = selectedKind, useFahrenheit = useFahrenheit)
         }
     }
 }
@@ -455,10 +593,10 @@ private fun MaintenanceTaskCard(task: MaintenanceTask, onMarkDone: () -> Unit, o
                 }
                 StatusPill(label = dueText, status = status)
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
                     onClick = onMarkDone,
-                    modifier = Modifier.testTag("mark_task_done_${task.id}"),
+                    modifier = Modifier.weight(1f).testTag("mark_task_done_${task.id}"),
                 ) {
                     Icon(Icons.Filled.Check, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
@@ -466,7 +604,7 @@ private fun MaintenanceTaskCard(task: MaintenanceTask, onMarkDone: () -> Unit, o
                 }
                 OutlinedButton(
                     onClick = onSnooze,
-                    modifier = Modifier.testTag("snooze_task_${task.id}"),
+                    modifier = Modifier.weight(1f).testTag("snooze_task_${task.id}"),
                 ) {
                     Icon(Icons.Filled.Snooze, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))

@@ -1,1 +1,1 @@
-ReefGauge: Aquarium Log
+ReefGauge: Aquarium Log & Calc

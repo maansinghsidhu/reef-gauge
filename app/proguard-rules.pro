@@ -39,7 +39,9 @@
 -keep class io.appfactory.reefgauge.platform.TankHealthWidget { *; }
 -keep class io.appfactory.reefgauge.platform.MaintenanceActionReceiver { *; }
 
-# Coroutines & Play Firebase AI optional classes
+# Coroutines & Play Firebase optional classes
 -dontwarn kotlinx.coroutines.debug.**
 -dontwarn com.google.firebase.**
 -dontwarn com.google.android.gms.**
+-dontwarn io.grpc.**
+-dontwarn javax.annotation.**

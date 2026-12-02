@@ -1,6 +1,10 @@
 package io.appfactory.reefgauge.ui
 
-import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -33,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
@@ -45,10 +50,15 @@ import io.appfactory.reefgauge.domain.model.WaterTestLog
 import io.appfactory.reefgauge.platform.AppTier
 import io.appfactory.reefgauge.platform.MaintenanceNotificationHelper
 import io.appfactory.reefgauge.ui.screens.AdvisorScreen
+import io.appfactory.reefgauge.ui.screens.AuthScreen
 import io.appfactory.reefgauge.ui.screens.CalculatorsScreen
 import io.appfactory.reefgauge.ui.screens.DashboardScreen
+import io.appfactory.reefgauge.ui.screens.LegalDocumentSheet
 import io.appfactory.reefgauge.ui.screens.SettingsScreen
 import io.appfactory.reefgauge.ui.screens.SpeciesScreen
+import io.appfactory.reefgauge.ui.screens.SubscriptionScreen
+import io.appfactory.reefgauge.ui.screens.privacyPolicySections
+import io.appfactory.reefgauge.ui.screens.termsOfServiceSections
 import io.appfactory.reefgauge.ui.sheets.AddTankSheet
 import io.appfactory.reefgauge.ui.sheets.LogWaterTestSheet
 import io.appfactory.reefgauge.ui.sheets.RestoreBackupDialog
@@ -67,6 +77,7 @@ private enum class ReefTab(val label: String, val icon: ImageVector, val tag: St
 data class AppRootActions(
     val onSelectTank: (String) -> Unit = {},
     val onSaveTank: (TankProfile) -> Unit = {},
+    val onDeleteTank: (String) -> Unit = {},
     val onLogWaterTest: (WaterTestLog) -> Unit = {},
     val onDeleteLog: (String) -> Unit = {},
     val onSelectGaugeParam: (ParameterKind) -> Unit = {},
@@ -77,16 +88,28 @@ data class AppRootActions(
     val onExportPdf: () -> Unit = {},
     val onExportCsv: () -> Unit = {},
     val onSetTier: (AppTier) -> Unit = {},
+    val onRestorePurchases: () -> Unit = {},
     val onSetUseFahrenheit: (Boolean) -> Unit = {},
     val onSetUseGallons: (Boolean) -> Unit = {},
     val onSetThemeMode: (ThemeMode) -> Unit = {},
     val onSetDynamicColor: (Boolean) -> Unit = {},
+    val onSetHapticsEnabled: (Boolean) -> Unit = {},
     val onDismissOnboarding: () -> Unit = {},
     val onExportBackup: () -> Unit = {},
     val onRestoreBackup: (String) -> Unit = {},
+    val onClearExportCache: () -> Unit = {},
     val onSendTestNotification: () -> Unit = {},
-    val onSignIn: (Activity?) -> Unit = {},
+    val onGoogleSignIn: (Context, () -> Unit) -> Unit = { _, _ -> },
+    val onEmailSignIn: (String, String, () -> Unit) -> Unit = { _, _, _ -> },
+    val onCreateAccount: (String, String, String, () -> Unit) -> Unit = { _, _, _, _ -> },
+    val onSendPasswordReset: (String) -> Unit = {},
+    val onClearAuthMessages: () -> Unit = {},
+    val onSyncNow: () -> Unit = {},
     val onSignOut: () -> Unit = {},
+    val onConfirmDeleteAccount: () -> Unit = {},
+    val onReauthGoogleAndDelete: (Context) -> Unit = {},
+    val onReauthEmailAndDelete: (String) -> Unit = {},
+    val onDismissDeleteReauth: () -> Unit = {},
     val onClearSnackbar: () -> Unit = {},
 )
 
@@ -98,6 +121,7 @@ fun AppRoot(viewModel: ReefGaugeViewModel, initialShortcutAction: String? = null
             AppRootActions(
                 onSelectTank = viewModel::selectTank,
                 onSaveTank = viewModel::saveTank,
+                onDeleteTank = viewModel::deleteTank,
                 onLogWaterTest = viewModel::logWaterTest,
                 onDeleteLog = viewModel::deleteWaterTest,
                 onSelectGaugeParam = viewModel::selectGaugeParameter,
@@ -108,16 +132,28 @@ fun AppRoot(viewModel: ReefGaugeViewModel, initialShortcutAction: String? = null
                 onExportPdf = viewModel::exportPdfReport,
                 onExportCsv = viewModel::exportCsvReport,
                 onSetTier = viewModel::setPreviewTier,
+                onRestorePurchases = viewModel::restorePurchasesPreview,
                 onSetUseFahrenheit = viewModel::setUseFahrenheit,
                 onSetUseGallons = viewModel::setUseGallons,
                 onSetThemeMode = viewModel::setThemeMode,
                 onSetDynamicColor = viewModel::setDynamicColor,
+                onSetHapticsEnabled = viewModel::setHapticsEnabled,
                 onDismissOnboarding = viewModel::dismissOnboarding,
                 onExportBackup = viewModel::exportBackupJson,
                 onRestoreBackup = viewModel::restoreBackupJson,
+                onClearExportCache = viewModel::clearExportCache,
                 onSendTestNotification = viewModel::sendTestMaintenanceNotification,
-                onSignIn = viewModel::signIn,
+                onGoogleSignIn = viewModel::signInWithGoogle,
+                onEmailSignIn = viewModel::signInWithEmail,
+                onCreateAccount = viewModel::createAccountWithEmail,
+                onSendPasswordReset = viewModel::sendPasswordReset,
+                onClearAuthMessages = viewModel::clearAuthMessages,
+                onSyncNow = viewModel::syncNow,
                 onSignOut = viewModel::signOut,
+                onConfirmDeleteAccount = viewModel::confirmDeleteAccount,
+                onReauthGoogleAndDelete = viewModel::reauthenticateAndDeleteWithGoogle,
+                onReauthEmailAndDelete = viewModel::reauthenticateAndDeleteWithEmail,
+                onDismissDeleteReauth = viewModel::dismissDeleteReauth,
                 onClearSnackbar = viewModel::clearSnackbar,
             )
         }
@@ -142,6 +178,9 @@ fun AppRootContent(
     var showLogSheet by rememberSaveable { mutableStateOf(false) }
     var showAddTankSheet by rememberSaveable { mutableStateOf(false) }
     var showRestoreDialog by rememberSaveable { mutableStateOf(false) }
+    var showAuthScreen by rememberSaveable { mutableStateOf(false) }
+    var showSubscriptionScreen by rememberSaveable { mutableStateOf(false) }
+    var legalSheetType by rememberSaveable { mutableStateOf<String?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
 
     ShortcutHandlerEffect(
@@ -162,44 +201,147 @@ fun AppRootContent(
         actions.onClearSnackbar()
     }
 
-    val currentTab = ReefTab.entries.getOrElse(selectedTabIndex) { ReefTab.DASHBOARD }
-
-    Scaffold(
-        modifier = modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
-        topBar = { ReefGaugeTopBar(isPro = state.isPro) },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
-        floatingActionButton = {
-            ReefGaugeLogFab(
-                visible = currentTab == ReefTab.DASHBOARD && state.activeTank != null,
-                onClick = { showLogSheet = true },
-            )
-        },
-        bottomBar = { ReefGaugeBottomBar(selectedTabIndex) { selectedTabIndex = it } },
-    ) { innerPadding ->
-        AppTabHost(
-            currentTab = currentTab,
-            calcInitialTab = calcInitialTab,
+    Box(modifier = modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
+        AppRootScreenHost(
             state = state,
             actions = actions,
-            onOpenAddTank = { showAddTankSheet = true },
-            onOpenLogTest = { showLogSheet = true },
-            onOpenRestoreBackup = { showRestoreDialog = true },
-            modifier = Modifier.padding(innerPadding),
+            selectedTabIndex = selectedTabIndex,
+            calcInitialTab = calcInitialTab,
+            showAuthScreen = showAuthScreen,
+            showSubscriptionScreen = showSubscriptionScreen,
+            snackbarHostState = snackbarHostState,
+            onSelectTab = { selectedTabIndex = it },
+            onOpenLogSheet = { showLogSheet = true },
+            onOpenAddTankSheet = { showAddTankSheet = true },
+            onOpenRestoreDialog = { showRestoreDialog = true },
+            onSetShowAuthScreen = { showAuthScreen = it },
+            onSetShowSubscriptionScreen = { showSubscriptionScreen = it },
+            onOpenLegalSheet = { legalSheetType = it },
         )
-    }
 
-    AppModalSheets(
-        activeTank = state.activeTank,
-        showLogSheet = showLogSheet,
-        showAddTankSheet = showAddTankSheet,
-        showRestoreDialog = showRestoreDialog,
-        onDismissLogSheet = { showLogSheet = false },
-        onDismissAddTankSheet = { showAddTankSheet = false },
-        onDismissRestoreDialog = { showRestoreDialog = false },
-        onLogWaterTest = actions.onLogWaterTest,
-        onSaveTank = actions.onSaveTank,
-        onRestoreBackup = actions.onRestoreBackup,
-    )
+        AppModalSheets(
+            activeTank = state.activeTank,
+            showLogSheet = showLogSheet,
+            showAddTankSheet = showAddTankSheet,
+            showRestoreDialog = showRestoreDialog,
+            onDismissLogSheet = { showLogSheet = false },
+            onDismissAddTankSheet = { showAddTankSheet = false },
+            onDismissRestoreDialog = { showRestoreDialog = false },
+            onLogWaterTest = actions.onLogWaterTest,
+            onSaveTank = actions.onSaveTank,
+            onRestoreBackup = actions.onRestoreBackup,
+        )
+
+        LegalSheetHost(legalSheetType = legalSheetType, onDismiss = { legalSheetType = null })
+    }
+}
+
+@Suppress("LongParameterList")
+@Composable
+private fun AppRootScreenHost(
+    state: ReefGaugeUiState,
+    actions: AppRootActions,
+    selectedTabIndex: Int,
+    calcInitialTab: Int,
+    showAuthScreen: Boolean,
+    showSubscriptionScreen: Boolean,
+    snackbarHostState: SnackbarHostState,
+    onSelectTab: (Int) -> Unit,
+    onOpenLogSheet: () -> Unit,
+    onOpenAddTankSheet: () -> Unit,
+    onOpenRestoreDialog: () -> Unit,
+    onSetShowAuthScreen: (Boolean) -> Unit,
+    onSetShowSubscriptionScreen: (Boolean) -> Unit,
+    onOpenLegalSheet: (String) -> Unit,
+) {
+    val context = LocalContext.current
+    val currentTab = ReefTab.entries.getOrElse(selectedTabIndex) { ReefTab.DASHBOARD }
+
+    when {
+        showAuthScreen && state.authCapabilities.isSignInSupported -> {
+            BackHandler { onSetShowAuthScreen(false) }
+            AuthScreen(
+                isBusy = state.isAuthBusy,
+                errorMessage = state.authErrorMessage,
+                infoMessage = state.authInfoMessage,
+                onGoogleSignIn = { actCtx -> actions.onGoogleSignIn(actCtx) { onSetShowAuthScreen(false) } },
+                onEmailSignIn = { email, password ->
+                    actions.onEmailSignIn(email, password) { onSetShowAuthScreen(false) }
+                },
+                onCreateAccount = { name, email, password ->
+                    actions.onCreateAccount(name, email, password) { onSetShowAuthScreen(false) }
+                },
+                onSendPasswordReset = actions.onSendPasswordReset,
+                onClearMessages = actions.onClearAuthMessages,
+                onContinueOffline = { onSetShowAuthScreen(false) },
+            )
+        }
+        showSubscriptionScreen -> {
+            BackHandler { onSetShowSubscriptionScreen(false) }
+            SubscriptionScreen(
+                currentTier = state.tier,
+                isCloudSupported = state.authCapabilities.isCloudSyncSupported,
+                snackbarMessage = state.snackbarMessage,
+                onClearSnackbar = actions.onClearSnackbar,
+                onSetTier = actions.onSetTier,
+                onRestorePurchases = actions.onRestorePurchases,
+                onManagePlaySubscription = { openPlaySubscriptions(context) },
+                onOpenPrivacyPolicy = { onOpenLegalSheet("PRIVACY") },
+                onOpenTermsOfService = { onOpenLegalSheet("TERMS") },
+                onBack = { onSetShowSubscriptionScreen(false) },
+            )
+        }
+        else -> {
+            Scaffold(
+                modifier = Modifier.fillMaxSize(),
+                topBar = { ReefGaugeTopBar(isPro = state.isPro) },
+                snackbarHost = { SnackbarHost(snackbarHostState) },
+                floatingActionButton = {
+                    ReefGaugeLogFab(
+                        visible = currentTab == ReefTab.DASHBOARD && state.activeTank != null,
+                        onClick = onOpenLogSheet,
+                    )
+                },
+                bottomBar = { ReefGaugeBottomBar(selectedTabIndex, onSelectTab) },
+            ) { innerPadding ->
+                AppTabHost(
+                    currentTab = currentTab,
+                    calcInitialTab = calcInitialTab,
+                    state = state,
+                    actions = actions,
+                    onOpenAddTank = onOpenAddTankSheet,
+                    onOpenLogTest = onOpenLogSheet,
+                    onOpenRestoreBackup = onOpenRestoreDialog,
+                    onOpenAuthScreen = {
+                        actions.onClearAuthMessages()
+                        onSetShowAuthScreen(true)
+                    },
+                    onOpenSubscriptionScreen = { onSetShowSubscriptionScreen(true) },
+                    onOpenPrivacyPolicy = { onOpenLegalSheet("PRIVACY") },
+                    onOpenTermsOfService = { onOpenLegalSheet("TERMS") },
+                    modifier = Modifier.padding(innerPadding),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun LegalSheetHost(legalSheetType: String?, onDismiss: () -> Unit) {
+    when (legalSheetType) {
+        "PRIVACY" ->
+            LegalDocumentSheet(
+                title = "Privacy Policy",
+                paragraphs = privacyPolicySections(),
+                onDismiss = onDismiss,
+            )
+        "TERMS" ->
+            LegalDocumentSheet(
+                title = "Terms of Service",
+                paragraphs = termsOfServiceSections(),
+                onDismiss = onDismiss,
+            )
+    }
 }
 
 @Composable
@@ -254,6 +396,7 @@ private fun ReefGaugeBottomBar(selectedTabIndex: Int, onSelectTab: (Int) -> Unit
     }
 }
 
+@Suppress("LongParameterList")
 @Composable
 private fun AppTabHost(
     currentTab: ReefTab,
@@ -263,6 +406,10 @@ private fun AppTabHost(
     onOpenAddTank: () -> Unit,
     onOpenLogTest: () -> Unit,
     onOpenRestoreBackup: () -> Unit,
+    onOpenAuthScreen: () -> Unit,
+    onOpenSubscriptionScreen: () -> Unit,
+    onOpenPrivacyPolicy: () -> Unit,
+    onOpenTermsOfService: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     when (currentTab) {
@@ -271,27 +418,28 @@ private fun AppTabHost(
                 state = state,
                 onSelectTank = actions.onSelectTank,
                 onOpenAddTank = onOpenAddTank,
+                onDeleteTank = actions.onDeleteTank,
                 onOpenLogTest = onOpenLogTest,
                 onSelectGaugeParam = actions.onSelectGaugeParam,
                 onMarkTaskDone = actions.onMarkTaskDone,
                 onSnoozeTask = actions.onSnoozeTask,
                 onDeleteLog = actions.onDeleteLog,
                 onDismissOnboarding = actions.onDismissOnboarding,
-                onEnableProPreview = { actions.onSetTier(AppTier.PRO) },
+                onEnableProPreview = onOpenSubscriptionScreen,
                 modifier = modifier,
             )
         ReefTab.CALCULATORS ->
             CalculatorsScreen(
                 state = state,
                 initialTab = calcInitialTab,
-                onEnableProPreview = { actions.onSetTier(AppTier.PRO) },
+                onEnableProPreview = onOpenSubscriptionScreen,
                 modifier = modifier,
             )
         ReefTab.SPECIES ->
             SpeciesScreen(
                 state = state,
                 onToggleStockSpecies = actions.onToggleStockSpecies,
-                onEnableProPreview = { actions.onSetTier(AppTier.PRO) },
+                onEnableProPreview = onOpenSubscriptionScreen,
                 modifier = modifier,
             )
         ReefTab.ADVISOR ->
@@ -300,7 +448,7 @@ private fun AppTabHost(
                 onRunAdvisor = actions.onRunAdvisor,
                 onExportPdf = actions.onExportPdf,
                 onExportCsv = actions.onExportCsv,
-                onEnableProPreview = { actions.onSetTier(AppTier.PRO) },
+                onEnableProPreview = onOpenSubscriptionScreen,
                 modifier = modifier,
             )
         ReefTab.SETTINGS ->
@@ -311,11 +459,21 @@ private fun AppTabHost(
                 onSetUseGallons = actions.onSetUseGallons,
                 onSetThemeMode = actions.onSetThemeMode,
                 onSetDynamicColor = actions.onSetDynamicColor,
+                onSetHapticsEnabled = actions.onSetHapticsEnabled,
                 onExportBackup = actions.onExportBackup,
                 onOpenRestoreBackup = onOpenRestoreBackup,
+                onClearExportCache = actions.onClearExportCache,
                 onSendTestNotification = actions.onSendTestNotification,
-                onSignIn = actions.onSignIn,
+                onOpenAuthScreen = onOpenAuthScreen,
+                onOpenSubscriptionScreen = onOpenSubscriptionScreen,
+                onSyncNow = actions.onSyncNow,
                 onSignOut = actions.onSignOut,
+                onConfirmDeleteAccount = actions.onConfirmDeleteAccount,
+                onReauthGoogleAndDelete = actions.onReauthGoogleAndDelete,
+                onReauthEmailAndDelete = actions.onReauthEmailAndDelete,
+                onDismissDeleteReauth = actions.onDismissDeleteReauth,
+                onOpenPrivacyPolicy = onOpenPrivacyPolicy,
+                onOpenTermsOfService = onOpenTermsOfService,
                 modifier = modifier,
             )
     }
@@ -343,4 +501,15 @@ private fun AppModalSheets(
     if (showRestoreDialog) {
         RestoreBackupDialog(onDismiss = onDismissRestoreDialog, onRestore = onRestoreBackup)
     }
+}
+
+private fun openPlaySubscriptions(context: Context) {
+    val intent =
+        Intent(
+            Intent.ACTION_VIEW,
+            Uri.parse("https://play.google.com/store/account/subscriptions"),
+        ).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+    runCatching { context.startActivity(intent) }
 }

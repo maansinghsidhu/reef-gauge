@@ -1,17 +1,21 @@
-ReefGauge is the ultimate offline aquarium water parameter tracker, nitrogen cycle monitor, and planted tank fertilizer dosing calculator designed for both marine reef enthusiasts and freshwater planted tank keepers. Say goodbye to subscription paywalls and intrusive cloud trackers—ReefGauge runs 100% locally on your device with local Room storage, giving you absolute privacy and lightning-fast performance.
+ReefGauge is the ultimate offline aquarium water parameter log, nitrogen cycle monitor, and dosing calculator designed for marine reef enthusiasts, planted tank hobbyists, and freshwater aquarists. Enjoy instant offline startup with zero forced logins, subscriptions, or intrusive telemetry.
 
-### Key Features
+### 🌊 Core Features (Free Tier - 100% Offline & Ad-Free)
+• **Instant Offline Start**: Zero forced account creation, zero login walls, and zero telemetry. Your data stays 100% private in a local Room database.
+• **Safe-Zone Colorimetric Gauges**: Track and log vital water parameters including Ammonia (NH3), Nitrite (NO2), Nitrate (NO3), pH, Carbonate Hardness (KH), General Hardness (GH), Water Temperature, Salinity (SG), Calcium (Ca), Alkalinity (Alk), and Magnesium (Mg).
+• **Nitrogen Cycle Progress Tracker**: Visual step-by-step cycle monitoring for new aquariums with instant status indicators and recurring water-change and filter maintenance reminders.
+• **Tank Volume & Water-Change Calculator**: Accurate volume calculation (gallons/liters) accounting for gravel and rock displacement, plus instant water-change percentage estimators.
+• **Species Care Database**: Browse 84+ bundled freshwater and marine species care cards with temperature, pH, and hardiness ranges.
+• **Local Backup & Restore**: Secure JSON backup and restore stored entirely on your device.
 
-• **Comprehensive Parameter Tracking**: Effortlessly log pH, Salinity (Specific Gravity), Temperature, Ammonia, Nitrite, Nitrate, Phosphate, Alkalinity (KH), Calcium (Ca), Magnesium (Mg), and Iodine.
-• **Aquarium Nitrogen Cycle Tracker**: Visual graphs and historical timelines to monitor ammonia spikes, nitrite conversion, and nitrate stability during fish tank cycling.
-• **Planted Tank Fertilizer Dosing Calculator**: Calculate precise micro and macro fertilizer dosages (NPK, Iron, Trace elements) tailored to your aquarium volume and target ppm.
-• **Glance Widgets & Quick Actions**: View your latest parameter status and quick-log measurements directly from your home screen with native Android Glance widgets and Quick Settings tiles.
-• **App Shortcuts & Notifications**: Quick-launch parameter logging right from your app drawer shortcuts.
-• **Free & Pro Preview**: Enjoy robust core tracking for free with zero ads. Unlock advanced analytics, exportable CSV reports, and multi-tank management instantly using the built-in Pro Preview toggle in Settings—no mandatory sign-up required.
+### ⚡ Pro Features (Local Free ↔ Pro Preview Toggle in Settings)
+• **Multi-Tank Dashboard**: Manage unlimited marine reef, freshwater planted, cichlid, and shrimp tanks with custom target ranges per tank.
+• **Advanced Dosing Calculators**: Precision Planted Tank EI/PPS-Pro macro/micro fertilizer dosing and Reef Two-Part (Ca, Alk, Mg) weekly schedules.
+• **Advanced Chemistry Calculators**: Toxic Free-Ammonia (NH3) fractions from pH & Temp, and CO2 Drop-Checker calculators.
+• **Livestock Compatibility Matrix**: Prevent aggressive stocking conflicts across species.
+• **AI Aquascape & Water-Chemistry Advisor**: Firebase AI Logic / Gemini in Play flavor (or offline heuristic rules in FOSS flavor) that interprets water parameter trends and recommends safe corrective actions.
+• **Printable Reports**: Generate professional PDF and CSV reports of your water parameter history and tank maintenance logs.
 
-### Privacy & Open Source Guarantee
-
-• **100% Offline-First**: Your aquarium data stays on your device. No mandatory user accounts, no cloud tracking, and no telemetry.
-• **Open Source**: Built with Kotlin, Jetpack Compose, and Material 3 under open-source principles. Inspect the code, verify builds, and contribute freely on GitHub.
-
-Download ReefGauge today and master your aquarium water parameters with complete peace of mind!
+### 🔒 Honest Privacy & Dual-Flavor Architecture
+• **Zero Cloud Tracking**: Pure local Room DB storage with optional, user-controlled Google/Email cloud backup in the Play flavor.
+• **Dual-Flavor Builds**: The FOSS flavor is 100% open-source with zero trackers, GMS, or Firebase dependencies. The Play flavor supports optional Google OAuth and cloud sync with full account deletion control.
