@@ -153,11 +153,10 @@ class AquariumRepository(private val database: ReefGaugeDatabase) {
         return encoded to itemCount
     }
 
-    suspend fun snapshotItemCount(): Int =
-        database.tankDao().getAll().size +
-            database.waterTestDao().getAll().size +
-            database.maintenanceTaskDao().getAll().size +
-            database.tankStockDao().getAll().size
+    suspend fun snapshotItemCount(): Int = database.tankDao().getAll().size +
+        database.waterTestDao().getAll().size +
+        database.maintenanceTaskDao().getAll().size +
+        database.tankStockDao().getAll().size
 
     suspend fun mergeBackupJson(rawJson: String): Result<Int> =
         BackupAndReportEngine.decodeBackup(rawJson).mapCatching { payload ->

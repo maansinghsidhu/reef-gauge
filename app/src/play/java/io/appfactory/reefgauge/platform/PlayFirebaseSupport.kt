@@ -48,8 +48,7 @@ internal object PlayFirebaseEnv {
 
     fun configuredTenantId(): String = BuildConfig.FIREBASE_TENANT_ID.trim()
 
-    fun configuredFirestoreDbId(): String =
-        BuildConfig.FIRESTORE_DATABASE_ID.trim().ifEmpty { "reef-gauge" }
+    fun configuredFirestoreDbId(): String = BuildConfig.FIRESTORE_DATABASE_ID.trim().ifEmpty { "reef-gauge" }
 
     fun ensureFirebaseInitialized(context: Context): Boolean = when {
         isRobolectricHost() -> false

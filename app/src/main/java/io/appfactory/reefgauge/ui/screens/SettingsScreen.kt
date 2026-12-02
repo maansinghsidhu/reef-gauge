@@ -513,11 +513,7 @@ private fun SyncStatusLine(syncState: CloudSyncState) {
 }
 
 @Composable
-private fun AccountActionButtonsRow(
-    isSyncing: Boolean,
-    onSyncNow: () -> Unit,
-    onRequestLogout: () -> Unit,
-) {
+private fun AccountActionButtonsRow(isSyncing: Boolean, onSyncNow: () -> Unit, onRequestLogout: () -> Unit) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Button(
             onClick = onSyncNow,

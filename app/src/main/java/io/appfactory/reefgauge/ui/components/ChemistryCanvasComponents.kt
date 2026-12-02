@@ -354,12 +354,7 @@ fun WaterTrendChart(
 }
 
 @Composable
-private fun WaterTrendCanvas(
-    values: List<Double>,
-    kind: ParameterKind,
-    minVal: Double,
-    maxVal: Double,
-) {
+private fun WaterTrendCanvas(values: List<Double>, kind: ParameterKind, minVal: Double, maxVal: Double) {
     val span = (maxVal - minVal).coerceAtLeast(0.5)
     val primaryColor = MaterialTheme.colorScheme.primary
     val gridColor = MaterialTheme.colorScheme.outlineVariant

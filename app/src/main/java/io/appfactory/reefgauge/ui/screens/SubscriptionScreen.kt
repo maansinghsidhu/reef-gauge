@@ -65,11 +65,7 @@ private enum class BillingPlanOption(
     LIFETIME("Lifetime", "$39.99 once", "One-time purchase, zero recurring fees", "Forever", "plan_card_lifetime"),
 }
 
-private data class FeatureComparisonRow(
-    val feature: String,
-    val freeLabel: String,
-    val proLabel: String,
-)
+private data class FeatureComparisonRow(val feature: String, val freeLabel: String, val proLabel: String)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

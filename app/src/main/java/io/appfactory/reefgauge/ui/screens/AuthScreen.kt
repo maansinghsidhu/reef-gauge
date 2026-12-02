@@ -553,11 +553,7 @@ private fun AuthFeedbackBanner(message: String, isError: Boolean, tag: String) {
 }
 
 @Composable
-private fun ForgotPasswordDialog(
-    initialEmail: String,
-    onDismiss: () -> Unit,
-    onSendReset: (String) -> Unit,
-) {
+private fun ForgotPasswordDialog(initialEmail: String, onDismiss: () -> Unit, onSendReset: (String) -> Unit) {
     var resetEmail by rememberSaveable { mutableStateOf(initialEmail) }
     var localError by rememberSaveable { mutableStateOf<String?>(null) }
 

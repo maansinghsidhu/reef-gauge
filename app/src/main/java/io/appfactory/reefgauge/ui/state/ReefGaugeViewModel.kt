@@ -159,10 +159,10 @@ class ReefGaugeViewModel(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000L),
             initialValue =
-                ReefGaugeUiState(
-                    advisorProviderLabel = aiAdvisorRepository.providerLabel,
-                    authCapabilities = accountAuthRepository.capabilities,
-                ),
+            ReefGaugeUiState(
+                advisorProviderLabel = aiAdvisorRepository.providerLabel,
+                authCapabilities = accountAuthRepository.capabilities,
+            ),
         )
 
     init {

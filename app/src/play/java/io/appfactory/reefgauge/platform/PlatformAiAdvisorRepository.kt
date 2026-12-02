@@ -84,6 +84,5 @@ object PlatformFactories {
         preferencesRepository = preferencesRepository,
     )
 
-    fun createAiAdvisor(context: Context): AiAdvisorRepository =
-        PlatformAiAdvisorRepository(context.applicationContext)
+    fun createAiAdvisor(context: Context): AiAdvisorRepository = PlatformAiAdvisorRepository(context.applicationContext)
 }

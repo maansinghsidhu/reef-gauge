@@ -48,7 +48,6 @@ class PlatformAccountAuthRepository : AccountAuthRepository {
         _accountState.value = AccountState.SignedOut
     }
 
-    override suspend fun deleteAccount(
-        beforeAuthDelete: suspend (uid: String) -> Result<Unit>,
-    ): DeleteAccountResult = DeleteAccountResult.Failure("No cloud account exists in the offline FOSS build.")
+    override suspend fun deleteAccount(beforeAuthDelete: suspend (uid: String) -> Result<Unit>): DeleteAccountResult =
+        DeleteAccountResult.Failure("No cloud account exists in the offline FOSS build.")
 }
