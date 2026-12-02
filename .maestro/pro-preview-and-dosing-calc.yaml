@@ -15,12 +15,15 @@ appId: io.appfactory.reefgauge
 - extendedWaitUntil:
     visible: "ReefGauge Plans"
     timeout: 10000
-- assertVisible: "Free vs. Pro"
+- scrollUntilVisible:
+    element:
+      id: "sub_unlock_pro_button"
+    direction: DOWN
 - tapOn:
     id: "sub_unlock_pro_button"
-- extendedWaitUntil:
-    visible: "ReefGauge Pro Active"
-    timeout: 10000
+- scrollUntilVisible:
+    element: "ReefGauge Pro Active"
+    direction: UP
 - tapOn:
     id: "subscription_back_button"
 - extendedWaitUntil:

@@ -1,10 +1,13 @@
 package io.appfactory.reefgauge
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import io.appfactory.reefgauge.data.prefs.UserPreferences
 import io.appfactory.reefgauge.domain.engine.AquariumChemistryEngine
 import io.appfactory.reefgauge.domain.engine.NitrogenCycleEngine
@@ -59,6 +62,7 @@ class AppRootUiTest {
         composeRule.onNodeWithTag("open_subscription_button").performClick()
         composeRule.onNodeWithTag("subscription_screen").assertIsDisplayed()
         composeRule.onNodeWithTag("plan_card_yearly").assertIsDisplayed()
+        composeRule.onNodeWithTag("subscription_list").performScrollToNode(hasTestTag("sub_unlock_pro_button"))
         composeRule.onNodeWithTag("sub_unlock_pro_button").assertIsDisplayed()
     }
 
@@ -105,14 +109,12 @@ class AppRootUiTest {
         composeRule.onNodeWithTag("nav_settings").performClick()
         composeRule.onNodeWithTag("settings_sign_in_button").performClick()
         composeRule.onNodeWithTag("auth_screen").assertIsDisplayed()
-        composeRule.onNodeWithTag("auth_google_button").assertIsDisplayed()
-        composeRule.onNodeWithTag("auth_email_card").assertIsDisplayed()
-        composeRule.onNodeWithTag("auth_continue_offline").assertIsDisplayed()
+        composeRule.onNodeWithTag("auth_google_button").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("auth_email_card").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("auth_mode_signup").performScrollTo().performClick()
+        composeRule.onNodeWithTag("auth_name_input").performScrollTo().assertIsDisplayed()
 
-        composeRule.onNodeWithTag("auth_mode_signup").performClick()
-        composeRule.onNodeWithTag("auth_name_input").assertIsDisplayed()
-
-        composeRule.onNodeWithTag("auth_continue_offline").performClick()
+        composeRule.onNodeWithTag("auth_continue_offline").performScrollTo().performClick()
         composeRule.onNodeWithTag("settings_screen").assertIsDisplayed()
     }
 
