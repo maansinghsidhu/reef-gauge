@@ -353,7 +353,11 @@ private fun PlanActionCard(
                         onClick = onManagePlaySubscription,
                         modifier = Modifier.weight(1f).testTag("sub_manage_play_button"),
                     ) {
-                        Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Icon(
+                            Icons.AutoMirrored.Filled.OpenInNew,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp),
+                        )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text("Play Store", maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
