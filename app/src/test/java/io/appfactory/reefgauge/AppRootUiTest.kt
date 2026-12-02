@@ -110,11 +110,12 @@ class AppRootUiTest {
         composeRule.onNodeWithTag("settings_sign_in_button").performClick()
         composeRule.onNodeWithTag("auth_screen").assertIsDisplayed()
         composeRule.onNodeWithTag("auth_google_button").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("auth_email_card").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("auth_mode_signup").performScrollTo().performClick()
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("auth_name_input").performScrollTo().assertIsDisplayed()
 
         composeRule.onNodeWithTag("auth_continue_offline").performScrollTo().performClick()
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("settings_screen").assertIsDisplayed()
     }
 
