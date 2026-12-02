@@ -39,10 +39,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -478,23 +477,22 @@ private fun EmailAuthCard(
 
 @Composable
 private fun AuthModeSegmentedRow(isCreateAccount: Boolean, onModeChange: (Boolean) -> Unit) {
-    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-        SegmentedButton(
+    TabRow(
+        selectedTabIndex = if (isCreateAccount) 1 else 0,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+    ) {
+        Tab(
             selected = !isCreateAccount,
             onClick = { onModeChange(false) },
-            shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
             modifier = Modifier.testTag("auth_mode_signin"),
-        ) {
-            Text("Sign In", maxLines = 1, overflow = TextOverflow.Ellipsis)
-        }
-        SegmentedButton(
+            text = { Text("Sign In", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        )
+        Tab(
             selected = isCreateAccount,
             onClick = { onModeChange(true) },
-            shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
             modifier = Modifier.testTag("auth_mode_signup"),
-        ) {
-            Text("Create Account", maxLines = 1, overflow = TextOverflow.Ellipsis)
-        }
+            text = { Text("Create Account", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        )
     }
 }
 
