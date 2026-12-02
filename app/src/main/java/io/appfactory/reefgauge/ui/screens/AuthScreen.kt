@@ -91,22 +91,6 @@ fun AuthScreen(
     var showResetDialog by rememberSaveable { mutableStateOf(false) }
     var localValidationError by rememberSaveable { mutableStateOf<String?>(null) }
 
-    val submitEmailAuth = {
-        val cleanEmail = email.trim()
-        val validation = validateAuthInputs(cleanEmail, password, isCreateAccount)
-        if (validation != null) {
-            localValidationError = validation
-        } else {
-            localValidationError = null
-            onClearMessages()
-            if (isCreateAccount) {
-                onCreateAccount(displayName.trim(), cleanEmail, password)
-            } else {
-                onEmailSignIn(cleanEmail, password)
-            }
-        }
-    }
-
     Scaffold(
         modifier = modifier.fillMaxSize().testTag("auth_screen"),
         containerColor = MaterialTheme.colorScheme.background,
@@ -147,7 +131,18 @@ fun AuthScreen(
                 localValidationError = null
                 showResetDialog = true
             },
-            onSubmitEmail = submitEmailAuth,
+            onSubmitEmail = {
+                submitAuthCredentials(
+                    email = email,
+                    password = password,
+                    displayName = displayName,
+                    isCreateAccount = isCreateAccount,
+                    onValidationError = { localValidationError = it },
+                    onClearMessages = onClearMessages,
+                    onCreateAccount = onCreateAccount,
+                    onEmailSignIn = onEmailSignIn,
+                )
+            },
             onContinueOffline = onContinueOffline,
             modifier = Modifier.padding(innerPadding),
         )
@@ -162,6 +157,32 @@ fun AuthScreen(
                 showResetDialog = false
             },
         )
+    }
+}
+
+@Suppress("LongParameterList")
+private fun submitAuthCredentials(
+    email: String,
+    password: String,
+    displayName: String,
+    isCreateAccount: Boolean,
+    onValidationError: (String?) -> Unit,
+    onClearMessages: () -> Unit,
+    onCreateAccount: (String, String, String) -> Unit,
+    onEmailSignIn: (String, String) -> Unit,
+) {
+    val cleanEmail = email.trim()
+    val validation = validateAuthInputs(cleanEmail, password, isCreateAccount)
+    if (validation != null) {
+        onValidationError(validation)
+    } else {
+        onValidationError(null)
+        onClearMessages()
+        if (isCreateAccount) {
+            onCreateAccount(displayName.trim(), cleanEmail, password)
+        } else {
+            onEmailSignIn(cleanEmail, password)
+        }
     }
 }
 
@@ -341,7 +362,12 @@ private fun AbyssalHeroEmblemBanner() {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.End,
         ) {
-            Icon(Icons.Filled.CloudDone, contentDescription = null, tint = ReefCyanBright, modifier = Modifier.size(28.dp))
+            Icon(
+                imageVector = Icons.Filled.CloudDone,
+                contentDescription = null,
+                tint = ReefCyanBright,
+                modifier = Modifier.size(28.dp),
+            )
             Spacer(modifier = Modifier.width(10.dp))
             Column {
                 Text(

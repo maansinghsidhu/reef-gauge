@@ -181,7 +181,11 @@ private fun CurrentPlanHeroCard(currentTier: AppTier) {
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         color =
-                        if (isPro) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+                        if (isPro) {
+                            MaterialTheme.colorScheme.onPrimaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.onSurface
+                        },
                     )
                 }
                 Surface(
@@ -243,7 +247,11 @@ private fun PlanOptionCard(option: BillingPlanOption, isSelected: Boolean, onSel
         colors =
         CardDefaults.cardColors(
             containerColor =
-            if (isSelected) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainer,
+            if (isSelected) {
+                MaterialTheme.colorScheme.surfaceContainerHigh
+            } else {
+                MaterialTheme.colorScheme.surfaceContainer
+            },
         ),
     ) {
         Row(
