@@ -85,4 +85,6 @@ object PlatformFactories {
     )
 
     fun createAiAdvisor(context: Context): AiAdvisorRepository = PlatformAiAdvisorRepository(context.applicationContext)
+
+    fun createInAppReviewHelper(): InAppReviewHelper = PlatformInAppReviewHelper()
 }

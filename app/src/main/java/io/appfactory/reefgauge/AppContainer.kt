@@ -8,6 +8,7 @@ import io.appfactory.reefgauge.platform.AccountAuthRepository
 import io.appfactory.reefgauge.platform.AiAdvisorRepository
 import io.appfactory.reefgauge.platform.CloudSyncRepository
 import io.appfactory.reefgauge.platform.EntitlementRepository
+import io.appfactory.reefgauge.platform.InAppReviewHelper
 import io.appfactory.reefgauge.platform.LocalPreviewEntitlementRepository
 import io.appfactory.reefgauge.platform.PlatformFactories
 import io.appfactory.reefgauge.platform.ReportExportManager
@@ -23,5 +24,6 @@ class AppContainer(context: Context) {
     val cloudSyncRepository: CloudSyncRepository =
         PlatformFactories.createCloudSync(appContext, aquariumRepository, preferencesRepository)
     val aiAdvisorRepository: AiAdvisorRepository = PlatformFactories.createAiAdvisor(appContext)
+    val inAppReviewHelper: InAppReviewHelper = PlatformFactories.createInAppReviewHelper()
     val reportExportManager: ReportExportManager = ReportExportManager(appContext)
 }

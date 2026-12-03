@@ -243,13 +243,15 @@ private fun SettingsContentList(
                 onOpenLicenses = onOpenLicenses,
             )
         }
-        item(key = "developer_preview") {
-            DeveloperPreviewSection(
-                expanded = developerExpanded,
-                tier = state.tier,
-                onToggleExpanded = onToggleDeveloper,
-                onSetTier = onSetTier,
-            )
+        if (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss") {
+            item(key = "developer_preview") {
+                DeveloperPreviewSection(
+                    expanded = developerExpanded,
+                    tier = state.tier,
+                    onToggleExpanded = onToggleDeveloper,
+                    onSetTier = onSetTier,
+                )
+            }
         }
     }
 }

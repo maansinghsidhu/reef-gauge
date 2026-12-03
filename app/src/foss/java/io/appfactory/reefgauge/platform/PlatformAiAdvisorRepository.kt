@@ -48,4 +48,6 @@ object PlatformFactories {
         context.applicationContext
         return PlatformAiAdvisorRepository()
     }
+
+    fun createInAppReviewHelper(): InAppReviewHelper = PlatformInAppReviewHelper()
 }
