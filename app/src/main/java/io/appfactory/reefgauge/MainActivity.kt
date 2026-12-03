@@ -1,5 +1,6 @@
 package io.appfactory.reefgauge
 
+import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
@@ -14,6 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.appfactory.reefgauge.domain.model.ThemeMode
+import io.appfactory.reefgauge.platform.AppLocaleManager
 import io.appfactory.reefgauge.ui.AppRoot
 import io.appfactory.reefgauge.ui.state.ReefGaugeViewModel
 import io.appfactory.reefgauge.ui.theme.AppFactoryTheme
@@ -24,6 +26,10 @@ class MainActivity : ComponentActivity() {
     private val viewModel: ReefGaugeViewModel by viewModels {
         val app = application as ReefGaugeApplication
         ReefGaugeViewModel.Factory(applicationContext, app.container)
+    }
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocaleManager.wrapContext(newBase))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

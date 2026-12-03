@@ -1,0 +1,6 @@
+Première version de ReefGauge v1.0.0 !
+- Journal hors ligne des paramètres d'eau (pH, KH, Ca, Mg, Salinité, Ammoniaque, Nitrite, Nitrate).
+- Calculateur de dosage engrais pour bacs plantés et récifaux.
+- Graphiques et suivi du cycle de l'azote.
+- Widgets d'accueil Glance et actions rapides.
+- Stockage local 100% Room sans traceurs ni abonnements.

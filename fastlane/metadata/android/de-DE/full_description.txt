@@ -1,0 +1,21 @@
+ReefGauge ist das Offline-Wasserwerte-Logbuch, der Stickstoffzyklus-Monitor und Dosierrechner für Meerwasser-Riffbecken, Pflanzen-Aquascapes und Süßwasseraquarien. Starte sofort offline — ohne Konto-Zwang, Abos oder Telemetrie.
+
+### 🌊 Kernfunktionen (Free-Tarif - 100% Offline & Werbefrei)
+• **Sofortiger Offline-Start**: Kein Registrierungszwang und keine Telemetrie. Alle Daten bleiben lokal in deiner Room-Datenbank.
+• **Farbskalen-Anzeigen**: Erfasse Ammoniak (NH3), Nitrit (NO2), Nitrat (NO3), pH, KH, GH, Temperatur, Salinität (SG), Kalzium (Ca), Alkalinität (Alk) und Magnesium (Mg).
+• **Stickstoffzyklus-Tracker**: Schrittweise Überwachung der Einlaufphase mit Erinnerungen für Wasserwechsel und Filterpflege.
+• **Volumen- & Wasserwechselrechner**: Präzise Berechnung in Litern/Gallonen abzüglich Bodengrund und Gestein.
+• **Arten-Datenbank**: Über 84 Süß- und Meerwasser-Steckbriefe mit Temperatur-, pH- und Schwierigkeitsangaben.
+• **Lokales Backup & Wiederherstellung**: Sicheres JSON-Backup direkt auf dem Gerät.
+
+### ⚡ Pro-Funktionen (Free ↔ Pro-Vorschau in Einstellungen)
+• **Multi-Becken-Dashboard**: Verwalte beliebig viele Riff-, Pflanzen-, Buntbarsch- und Garnelenbecken mit eigenen Zielwerten.
+• **Erweiterte Dosierrechner**: EI/PPS-Pro-Düngepläne für Pflanzenbecken und Two-Part (Ca, Alk, Mg) für Riffaquarien.
+• **Erweiterte Chemie**: Berechnung von toxischem freiem NH3 sowie CO2-Dauertest-Rechner.
+• **Besatz-Kompatibilitätsmatrix**: Vermeide Aggressions- und Wasserwerte-Konflikte beim Besatz.
+• **KI-Aquascape- & Chemieberater**: Firebase AI Logic (Gemini) in Google Play oder Offline-Heuristik in FOSS.
+• **Druckbare Berichte**: Erzeuge saubere PDF- und CSV-Exporte deiner Messhistorie.
+
+### 🔒 Ehrlicher Datenschutz & Dual-Flavor
+• **Kein Cloud-Tracking**: Lokale Room-Speicherung mit optionalem Cloud-Backup in der Play-Version.
+• **FOSS & Play Builds**: Die FOSS-Variante ist 100% Open Source ohne Tracker oder Firebase; die Play-Variante bietet optionalen Google-Login samt Kontolöschung.

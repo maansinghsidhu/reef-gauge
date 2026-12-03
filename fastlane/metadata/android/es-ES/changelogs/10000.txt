@@ -1,0 +1,6 @@
+¡Lanzamiento inicial de ReefGauge v1.0.0!
+- Registro sin conexión de parámetros de agua (pH, KH, Ca, Mg, Salinidad, Amoniaco, Nitrito, Nitrato).
+- Calculadora de dosificación de abonos para plantados y arrecife.
+- Gráficos y líneas de tiempo del ciclo del nitrógeno.
+- Widgets de pantalla de inicio Glance y acciones rápidas.
+- Almacenamiento local 100% en Room sin rastreadores ni suscripciones.

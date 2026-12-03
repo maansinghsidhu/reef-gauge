@@ -1,5 +1,7 @@
 # ReefGauge — Aquarium Water Parameter Tracker & Dosing Calculator
 
+> **Languages:** English | [Español](docs/i18n/README.es.md) | [Português (Brasil)](docs/i18n/README.pt-BR.md) | [Français](docs/i18n/README.fr.md) | [Deutsch](docs/i18n/README.de.md) | [Italiano](docs/i18n/README.it.md) | [日本語](docs/i18n/README.ja.md) | [한국어](docs/i18n/README.ko.md) | [简体中文](docs/i18n/README.zh-CN.md) | [हिन्दी](docs/i18n/README.hi.md) | [Bahasa Indonesia](docs/i18n/README.id.md) | [Türkçe](docs/i18n/README.tr.md) | [العربية](docs/i18n/README.ar.md)
+
 **ReefGauge** (`io.appfactory.reefgauge`) is a high-craft, offline-first Android app designed for marine reef and freshwater planted tank keepers to track water parameters, monitor the aquarium nitrogen cycle, and calculate fertilizer dosing with absolute privacy and zero subscription paywalls.
 
 ## ✨ Features & Architecture
@@ -17,6 +19,8 @@
 | **Cloud Storage** | None in FOSS; Optional user-controlled cloud sync in Play |
 | **Trackers / Analytics** | None |
 | **Mandatory Account** | None (Instant Offline Cold Start) |
+
+See [PRIVACY_POLICY.md](PRIVACY_POLICY.md) for full details.
 
 ### Dual-Flavor Build Structure
 - `foss`: 100% open-source, zero analytics, zero GMS/Firebase. Ideal for F-Droid and GitHub Releases.

@@ -1,6 +1,8 @@
 package io.appfactory.reefgauge.platform
 
 import android.content.Context
+import androidx.annotation.StringRes
+import io.appfactory.reefgauge.R
 import kotlinx.coroutines.flow.StateFlow
 
 enum class AuthProvider(val displayLabel: String) {
@@ -8,6 +10,17 @@ enum class AuthProvider(val displayLabel: String) {
     EMAIL_FIREBASE("Email & Password"),
     LOCAL_PREVIEW("Cloud Preview"),
     NONE("Offline"),
+    ;
+
+    @get:StringRes
+    val displayLabelRes: Int
+        get() =
+            when (this) {
+                GOOGLE_FIREBASE -> R.string.auth_provider_google
+                EMAIL_FIREBASE -> R.string.auth_provider_email
+                LOCAL_PREVIEW -> R.string.auth_provider_preview
+                NONE -> R.string.auth_provider_none
+            }
 }
 
 data class AuthCapabilities(

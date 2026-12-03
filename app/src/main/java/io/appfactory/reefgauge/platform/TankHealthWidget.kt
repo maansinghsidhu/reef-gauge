@@ -27,6 +27,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import io.appfactory.reefgauge.MainActivity
+import io.appfactory.reefgauge.R
 import io.appfactory.reefgauge.data.local.ReefGaugeDatabase
 import io.appfactory.reefgauge.data.local.toDomain
 import io.appfactory.reefgauge.data.prefs.UserPreferencesRepository
@@ -79,25 +80,25 @@ private fun TankHealthWidgetContent(
             .padding(14.dp),
     ) {
         Text(
-            text = "REEFGAUGE · TANK HEALTH",
+            text = context.getString(R.string.widget_header),
             style = TextStyle(color = GlanceTheme.colors.primary, fontSize = 10.sp, fontWeight = FontWeight.Bold),
         )
         Spacer(modifier = GlanceModifier.height(4.dp))
         if (tank == null) {
             Text(
-                text = "Tap to set up your aquarium",
+                text = context.getString(R.string.widget_empty_tank),
                 style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 14.sp),
             )
             return@Column
         }
-        WidgetTankHeaderRow(tank = tank, health = health)
+        WidgetTankHeaderRow(context = context, tank = tank, health = health)
         Spacer(modifier = GlanceModifier.height(6.dp))
-        WidgetReadoutAndNextWc(tank = tank, latestLog = latestLog)
+        WidgetReadoutAndNextWc(context = context, tank = tank, latestLog = latestLog)
     }
 }
 
 @Composable
-private fun WidgetTankHeaderRow(tank: TankProfile, health: TankHealthSummary?) {
+private fun WidgetTankHeaderRow(context: Context, tank: TankProfile, health: TankHealthSummary?) {
     Row(
         modifier = GlanceModifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -115,20 +116,25 @@ private fun WidgetTankHeaderRow(tank: TankProfile, health: TankHealthSummary?) {
                 else -> GlanceTheme.colors.primary
             }
         Text(
-            text = "${health?.score ?: 0}/100",
+            text = context.getString(R.string.widget_score_format, health?.score ?: 0),
             style = TextStyle(color = scoreColor, fontSize = 15.sp, fontWeight = FontWeight.Bold),
         )
     }
 }
 
 @Composable
-private fun WidgetReadoutAndNextWc(tank: TankProfile, latestLog: WaterTestLog?) {
+private fun WidgetReadoutAndNextWc(context: Context, tank: TankProfile, latestLog: WaterTestLog?) {
     val readout =
         if (latestLog != null) {
-            "NH3 ${latestLog.ammoniaPpm} · NO2 ${latestLog.nitritePpm} · " +
-                "NO3 ${latestLog.nitratePpm} · pH ${latestLog.ph}"
+            context.getString(
+                R.string.widget_readout_format,
+                latestLog.ammoniaPpm.toString(),
+                latestLog.nitritePpm.toString(),
+                latestLog.nitratePpm.toString(),
+                latestLog.ph.toString(),
+            )
         } else {
-            "No water tests logged yet"
+            context.getString(R.string.widget_no_logs)
         }
     Text(
         text = readout,
@@ -145,9 +151,9 @@ private fun WidgetReadoutAndNextWc(tank: TankProfile, latestLog: WaterTestLog?) 
     val daysUntilWc = max(0, tank.waterChangeIntervalDays - daysSinceWc)
     val wcText =
         if (daysUntilWc == 0) {
-            "Next Water Change: Due today (${tank.waterChangePercent}%)"
+            context.getString(R.string.widget_wc_today_format, tank.waterChangePercent)
         } else {
-            "Next Water Change: In ${daysUntilWc}d (${tank.waterChangePercent}%)"
+            context.getString(R.string.widget_wc_days_format, daysUntilWc, tank.waterChangePercent)
         }
     Text(
         text = wcText,

@@ -27,8 +27,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.reefgauge.R
 import io.appfactory.reefgauge.domain.model.AdvisorReport
 import io.appfactory.reefgauge.ui.components.ProFeatureGateCard
 import io.appfactory.reefgauge.ui.components.StatusPill
@@ -56,10 +58,8 @@ fun AdvisorScreen(
         if (!state.isPro) {
             item(key = "advisor_gate") {
                 ProFeatureGateCard(
-                    title = "Unlock AI Water-Chemistry Advisor & PDF Reports",
-                    description =
-                    "Toggle Pro Preview to test trend interpretation, dosing recommendations, " +
-                        "and printable Tank Care PDF/CSV reports with zero billing.",
+                    title = stringResource(R.string.advisor_gate_title),
+                    description = stringResource(R.string.advisor_gate_desc),
                     onEnableProPreview = onEnableProPreview,
                 )
             }
@@ -104,21 +104,19 @@ private fun AdvisorHeroCard(providerLabel: String) {
                     tint = MaterialTheme.colorScheme.primary,
                 )
                 Text(
-                    text = "AI Aquascape & Chemistry Advisor",
+                    text = stringResource(R.string.advisor_hero_title),
                     style = MaterialTheme.typography.titleLarge,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
             Text(
-                text = "Engine: $providerLabel",
+                text = stringResource(R.string.advisor_engine_format, providerLabel),
                 style = MonoMetricSmall,
                 color = MaterialTheme.colorScheme.primary,
             )
             Text(
-                text =
-                "Interprets your NH3, NO2, NO3, pH, and KH trends to recommend safe water-change " +
-                    "volumes and dosing actions tailored to your tank type.",
+                text = stringResource(R.string.advisor_hero_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -136,12 +134,16 @@ private fun AdvisorRunButton(tankName: String?, isLoading: Boolean, onClick: () 
         if (isLoading) {
             CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
             Spacer(modifier = Modifier.width(8.dp))
-            Text("Analyzing Water Chemistry…")
+            Text(stringResource(R.string.advisor_analyzing))
         } else {
             Icon(Icons.Filled.AutoAwesome, contentDescription = null)
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = "Analyze ${tankName ?: "Tank"} Chemistry",
+                text =
+                stringResource(
+                    R.string.advisor_analyze_tank_format,
+                    tankName ?: stringResource(R.string.advisor_default_tank_noun),
+                ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -169,21 +171,24 @@ private fun AdvisorReportCard(report: AdvisorReport) {
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
-                StatusPill(label = report.severity.name, status = report.severity)
+                StatusPill(label = stringResource(report.severity.labelRes), status = report.severity)
             }
             Text(text = report.summary, style = MaterialTheme.typography.bodyMedium)
-            Text(text = "Recommended Actions", style = MaterialTheme.typography.titleSmall)
+            Text(
+                text = stringResource(R.string.advisor_recommended_actions),
+                style = MaterialTheme.typography.titleSmall,
+            )
             report.actionSteps.forEach { step ->
                 Text(text = "• $step", style = MaterialTheme.typography.bodySmall)
             }
-            Text(text = "Chemistry & Dosing Notes", style = MaterialTheme.typography.titleSmall)
+            Text(text = stringResource(R.string.advisor_dosing_notes), style = MaterialTheme.typography.titleSmall)
             Text(
                 text = report.dosingGuidance,
                 style = MonoMetricSmall,
                 color = MaterialTheme.colorScheme.primary,
             )
             Text(
-                text = "Source: ${report.sourceLabel}",
+                text = stringResource(R.string.advisor_source_format, report.sourceLabel),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -199,9 +204,9 @@ private fun ReportsExportCard(onExportPdf: () -> Unit, onExportCsv: () -> Unit) 
         shape = MaterialTheme.shapes.large,
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Printable Tank Care & Water-History Exports", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.advisor_exports_title), style = MaterialTheme.typography.titleMedium)
             Text(
-                text = "Generate a clean PDF summary sheet or raw CSV logbook stored 100% locally.",
+                text = stringResource(R.string.advisor_exports_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -212,7 +217,7 @@ private fun ReportsExportCard(onExportPdf: () -> Unit, onExportCsv: () -> Unit) 
                 ) {
                     Icon(Icons.Filled.Description, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("PDF Report", maxLines = 1)
+                    Text(stringResource(R.string.advisor_btn_pdf), maxLines = 1)
                 }
                 OutlinedButton(
                     onClick = onExportCsv,
@@ -220,7 +225,7 @@ private fun ReportsExportCard(onExportPdf: () -> Unit, onExportCsv: () -> Unit) 
                 ) {
                     Icon(Icons.Filled.TableChart, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("CSV Log", maxLines = 1)
+                    Text(stringResource(R.string.advisor_btn_csv), maxLines = 1)
                 }
             }
         }

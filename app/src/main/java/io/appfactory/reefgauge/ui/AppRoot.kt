@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -39,10 +40,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.reefgauge.R
 import io.appfactory.reefgauge.domain.model.ParameterKind
 import io.appfactory.reefgauge.domain.model.TankProfile
 import io.appfactory.reefgauge.domain.model.ThemeMode
@@ -65,12 +68,12 @@ import io.appfactory.reefgauge.ui.sheets.RestoreBackupDialog
 import io.appfactory.reefgauge.ui.state.ReefGaugeUiState
 import io.appfactory.reefgauge.ui.state.ReefGaugeViewModel
 
-private enum class ReefTab(val label: String, val icon: ImageVector, val tag: String) {
-    DASHBOARD("Tank", Icons.Filled.WaterDrop, "nav_dashboard"),
-    CALCULATORS("Cycle", Icons.Filled.Calculate, "nav_calculators"),
-    SPECIES("Species", Icons.Filled.Pets, "nav_species"),
-    ADVISOR("Advisor", Icons.Filled.AutoAwesome, "nav_advisor"),
-    SETTINGS("Settings", Icons.Filled.Settings, "nav_settings"),
+private enum class ReefTab(@StringRes val labelRes: Int, val icon: ImageVector, val tag: String) {
+    DASHBOARD(R.string.nav_tank, Icons.Filled.WaterDrop, "nav_dashboard"),
+    CALCULATORS(R.string.nav_cycle, Icons.Filled.Calculate, "nav_calculators"),
+    SPECIES(R.string.nav_species, Icons.Filled.Pets, "nav_species"),
+    ADVISOR(R.string.nav_advisor, Icons.Filled.AutoAwesome, "nav_advisor"),
+    SETTINGS(R.string.nav_settings, Icons.Filled.Settings, "nav_settings"),
 }
 
 @Suppress("LongParameterList")
@@ -331,13 +334,13 @@ private fun LegalSheetHost(legalSheetType: String?, onDismiss: () -> Unit) {
     when (legalSheetType) {
         "PRIVACY" ->
             LegalDocumentSheet(
-                title = "Privacy Policy",
+                title = stringResource(R.string.legal_privacy_title),
                 paragraphs = privacyPolicySections(),
                 onDismiss = onDismiss,
             )
         "TERMS" ->
             LegalDocumentSheet(
-                title = "Terms of Service",
+                title = stringResource(R.string.legal_terms_title),
                 paragraphs = termsOfServiceSections(),
                 onDismiss = onDismiss,
             )
@@ -351,7 +354,7 @@ private fun ReefGaugeLogFab(visible: Boolean, onClick: () -> Unit) {
         onClick = onClick,
         modifier = Modifier.testTag("log_test_fab"),
         icon = { Icon(Icons.Filled.Add, contentDescription = null) },
-        text = { Text("Log Test", maxLines = 1) },
+        text = { Text(stringResource(R.string.action_log_test), maxLines = 1) },
     )
 }
 
@@ -371,7 +374,7 @@ private fun ReefGaugeTopBar(isPro: Boolean) {
     TopAppBar(
         title = {
             Text(
-                text = if (isPro) "ReefGauge PRO" else "ReefGauge",
+                text = stringResource(if (isPro) R.string.app_name_pro else R.string.app_name),
                 style = MaterialTheme.typography.titleLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -385,11 +388,12 @@ private fun ReefGaugeTopBar(isPro: Boolean) {
 private fun ReefGaugeBottomBar(selectedTabIndex: Int, onSelectTab: (Int) -> Unit) {
     NavigationBar {
         ReefTab.entries.forEachIndexed { idx, tab ->
+            val label = stringResource(tab.labelRes)
             NavigationBarItem(
                 selected = selectedTabIndex == idx,
                 onClick = { onSelectTab(idx) },
-                icon = { Icon(tab.icon, contentDescription = tab.label) },
-                label = { Text(tab.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                icon = { Icon(tab.icon, contentDescription = label) },
+                label = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 modifier = Modifier.testTag(tab.tag),
             )
         }

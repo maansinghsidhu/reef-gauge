@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import io.appfactory.reefgauge.AppContainer
+import io.appfactory.reefgauge.R
 import io.appfactory.reefgauge.data.prefs.UserPreferences
 import io.appfactory.reefgauge.data.prefs.UserPreferencesRepository
 import io.appfactory.reefgauge.data.repository.AquariumRepository
@@ -22,6 +23,7 @@ import io.appfactory.reefgauge.domain.model.WaterTestLog
 import io.appfactory.reefgauge.platform.AccountAuthRepository
 import io.appfactory.reefgauge.platform.AccountState
 import io.appfactory.reefgauge.platform.AiAdvisorRepository
+import io.appfactory.reefgauge.platform.AppLocaleManager
 import io.appfactory.reefgauge.platform.AppTier
 import io.appfactory.reefgauge.platform.CloudSyncRepository
 import io.appfactory.reefgauge.platform.CloudSyncState
@@ -184,11 +186,13 @@ class ReefGaugeViewModel(
         }
     }
 
+    private fun localizedContext(): Context = AppLocaleManager.wrapContext(appContext)
+
     fun saveTank(tank: TankProfile) {
         viewModelScope.launch(Dispatchers.IO) {
             repository.saveTank(tank)
             preferencesRepository.setActiveTankId(tank.id)
-            snackbarMessage.value = "Saved tank: ${tank.name}"
+            snackbarMessage.value = localizedContext().getString(R.string.snack_saved_tank_format, tank.name)
             TankHealthWidgetUpdater.refreshAsync(appContext)
         }
     }
@@ -196,7 +200,7 @@ class ReefGaugeViewModel(
     fun deleteTank(tankId: String) {
         viewModelScope.launch(Dispatchers.IO) {
             repository.deleteTank(tankId)
-            snackbarMessage.value = "Tank removed"
+            snackbarMessage.value = localizedContext().getString(R.string.snack_tank_removed)
             TankHealthWidgetUpdater.refreshAsync(appContext)
         }
     }
@@ -204,7 +208,7 @@ class ReefGaugeViewModel(
     fun logWaterTest(log: WaterTestLog) {
         viewModelScope.launch(Dispatchers.IO) {
             repository.logWaterTest(log)
-            snackbarMessage.value = "Water test logged"
+            snackbarMessage.value = localizedContext().getString(R.string.snack_water_test_logged)
             TankHealthWidgetUpdater.refreshAsync(appContext)
         }
     }
@@ -212,7 +216,7 @@ class ReefGaugeViewModel(
     fun deleteWaterTest(logId: String) {
         viewModelScope.launch(Dispatchers.IO) {
             repository.deleteWaterTest(logId)
-            snackbarMessage.value = "Water test deleted"
+            snackbarMessage.value = localizedContext().getString(R.string.snack_water_test_deleted)
             TankHealthWidgetUpdater.refreshAsync(appContext)
         }
     }
@@ -220,7 +224,7 @@ class ReefGaugeViewModel(
     fun markTaskDone(taskId: String) {
         viewModelScope.launch(Dispatchers.IO) {
             repository.markTaskDone(taskId)
-            snackbarMessage.value = "Maintenance marked done"
+            snackbarMessage.value = localizedContext().getString(R.string.snack_task_marked_done)
             TankHealthWidgetUpdater.refreshAsync(appContext)
         }
     }
@@ -228,7 +232,7 @@ class ReefGaugeViewModel(
     fun snoozeTask(taskId: String) {
         viewModelScope.launch(Dispatchers.IO) {
             repository.snoozeTask(taskId, days = 1)
-            snackbarMessage.value = "Snoozed for 1 day"
+            snackbarMessage.value = localizedContext().getString(R.string.snack_task_snoozed)
         }
     }
 
@@ -239,10 +243,10 @@ class ReefGaugeViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             if (existing != null) {
                 repository.removeStockItem(existing.id)
-                snackbarMessage.value = "Removed from tank stocking"
+                snackbarMessage.value = localizedContext().getString(R.string.snack_removed_stock)
             } else {
                 repository.addStockItem(tank.id, speciesId, quantity = 1)
-                snackbarMessage.value = "Added to tank stocking"
+                snackbarMessage.value = localizedContext().getString(R.string.snack_added_stock)
             }
         }
     }
@@ -251,7 +255,7 @@ class ReefGaugeViewModel(
         val state = uiState.value
         val tank = state.activeTank ?: return
         if (!state.isPro) {
-            snackbarMessage.value = "Upgrade to ReefGauge Pro or enable Pro Preview in Settings to unlock AI Advisor"
+            snackbarMessage.value = localizedContext().getString(R.string.snack_unlock_advisor_pro)
             return
         }
         viewModelScope.launch(Dispatchers.IO) {
@@ -276,7 +280,9 @@ class ReefGaugeViewModel(
                 advisorReport.value = null
             }
             snackbarMessage.value =
-                if (tier == AppTier.PRO) "ReefGauge Pro Preview unlocked" else "Switched to Free plan"
+                localizedContext().getString(
+                    if (tier == AppTier.PRO) R.string.snack_pro_unlocked else R.string.snack_switched_free,
+                )
             TankHealthWidgetUpdater.refreshAsync(appContext)
         }
     }
@@ -286,11 +292,13 @@ class ReefGaugeViewModel(
             entitlementRepository.refreshEntitlements()
             val active = entitlementRepository.tier.value
             snackbarMessage.value =
-                if (active == AppTier.PRO) {
-                    "ReefGauge Pro entitlement is active on this device."
-                } else {
-                    "No active Play Store purchase found. Use Pro Preview in Settings to test Pro tools."
-                }
+                localizedContext().getString(
+                    if (active == AppTier.PRO) {
+                        R.string.snack_entitlement_active
+                    } else {
+                        R.string.snack_no_purchase_found
+                    },
+                )
         }
     }
 
@@ -320,21 +328,23 @@ class ReefGaugeViewModel(
 
     fun exportBackupJson() {
         viewModelScope.launch(Dispatchers.IO) {
+            val ctx = localizedContext()
             val raw = repository.exportBackupJson()
             exportedBackupJson.value = raw
             val file = reportExportManager.writeBackupJsonFile(raw)
-            reportExportManager.shareFile(file, "application/json", "Share ReefGauge JSON Backup")
-            snackbarMessage.value = "Backup saved to ${file.name}"
+            reportExportManager.shareFile(file, "application/json", ctx.getString(R.string.share_backup_chooser))
+            snackbarMessage.value = ctx.getString(R.string.snack_backup_saved_format, file.name)
         }
     }
 
     fun restoreBackupJson(rawJson: String) {
         viewModelScope.launch(Dispatchers.IO) {
+            val ctx = localizedContext()
             val result = repository.restoreBackupJson(rawJson)
             snackbarMessage.value =
                 result.fold(
-                    onSuccess = { count -> "Restored $count tank(s) from JSON backup" },
-                    onFailure = { err -> "Invalid backup JSON: ${err.message}" },
+                    onSuccess = { count -> ctx.getString(R.string.snack_restored_format, count) },
+                    onFailure = { err -> ctx.getString(R.string.snack_invalid_backup_format, err.message.orEmpty()) },
                 )
             TankHealthWidgetUpdater.refreshAsync(appContext)
         }
@@ -342,12 +352,13 @@ class ReefGaugeViewModel(
 
     fun clearExportCache() {
         viewModelScope.launch(Dispatchers.IO) {
+            val ctx = localizedContext()
             val removed = reportExportManager.clearExportCache()
             snackbarMessage.value =
                 if (removed > 0) {
-                    "Cleared $removed cached export file(s)"
+                    ctx.getString(R.string.snack_cache_cleared_format, removed)
                 } else {
-                    "Export cache is already clean"
+                    ctx.getString(R.string.snack_cache_already_clean)
                 }
         }
     }
@@ -356,9 +367,10 @@ class ReefGaugeViewModel(
         val state = uiState.value
         val tank = state.activeTank ?: return
         viewModelScope.launch(Dispatchers.IO) {
+            val ctx = localizedContext()
             val file = reportExportManager.writeWaterHistoryCsv(tank, state.activeTankLogs)
-            reportExportManager.shareFile(file, "text/csv", "Share Water Chemistry CSV")
-            snackbarMessage.value = "Exported ${file.name}"
+            reportExportManager.shareFile(file, "text/csv", ctx.getString(R.string.share_csv_chooser))
+            snackbarMessage.value = ctx.getString(R.string.snack_exported_format, file.name)
         }
     }
 
@@ -366,44 +378,48 @@ class ReefGaugeViewModel(
         val state = uiState.value
         val tank = state.activeTank ?: return
         viewModelScope.launch(Dispatchers.IO) {
+            val ctx = localizedContext()
             val file = reportExportManager.writeTankCarePdf(tank, state.activeTankLogs)
-            reportExportManager.shareFile(file, "application/pdf", "Share Tank Care PDF Report")
-            snackbarMessage.value = "Exported ${file.name}"
+            reportExportManager.shareFile(file, "application/pdf", ctx.getString(R.string.share_pdf_chooser))
+            snackbarMessage.value = ctx.getString(R.string.snack_exported_format, file.name)
         }
     }
 
     fun sendTestMaintenanceNotification() {
+        val ctx = localizedContext()
         val state = uiState.value
         val tank = state.activeTank
         val task = state.activeTankTasks.firstOrNull()
         if (tank == null || task == null) {
-            snackbarMessage.value = "Create a tank with a maintenance task to preview reminders"
+            snackbarMessage.value = ctx.getString(R.string.snack_need_task_for_reminder)
             return
         }
-        val posted = MaintenanceNotificationHelper.showWaterChangeReminder(appContext, tank.name, task)
+        val posted = MaintenanceNotificationHelper.showWaterChangeReminder(ctx, tank.name, task)
         snackbarMessage.value =
-            if (posted) {
-                "Sent water-change reminder notification"
-            } else {
-                "Enable Notifications permission to preview maintenance actions"
-            }
+            ctx.getString(
+                if (posted) R.string.snack_sent_reminder else R.string.snack_enable_notifications,
+            )
     }
 
     fun signInWithGoogle(activityContext: Context, onSuccess: () -> Unit = {}) {
         viewModelScope.launch {
+            val ctx = localizedContext()
             authUiState.value = authUiState.value.copy(isBusy = true, errorMessage = null, infoMessage = null)
             val result = withContext(Dispatchers.IO) { accountAuthRepository.signInWithGoogle(activityContext) }
             authUiState.value = authUiState.value.copy(isBusy = false)
             result.fold(
                 onSuccess = { signedIn ->
-                    snackbarMessage.value = "Signed in as ${signedIn.displayName}"
+                    snackbarMessage.value = ctx.getString(R.string.snack_signed_in_as_format, signedIn.displayName)
                     if (accountAuthRepository.capabilities.isCloudSyncSupported) {
                         viewModelScope.launch(Dispatchers.IO) { cloudSyncRepository.syncNow(signedIn.uid) }
                     }
                     onSuccess()
                 },
                 onFailure = { err ->
-                    authUiState.value = authUiState.value.copy(errorMessage = err.message ?: "Google Sign-In failed.")
+                    authUiState.value =
+                        authUiState.value.copy(
+                            errorMessage = err.message ?: ctx.getString(R.string.auth_error_google_failed),
+                        )
                 },
             )
         }
@@ -411,19 +427,23 @@ class ReefGaugeViewModel(
 
     fun signInWithEmail(email: String, password: String, onSuccess: () -> Unit = {}) {
         viewModelScope.launch {
+            val ctx = localizedContext()
             authUiState.value = authUiState.value.copy(isBusy = true, errorMessage = null, infoMessage = null)
             val result = withContext(Dispatchers.IO) { accountAuthRepository.signInWithEmail(email, password) }
             authUiState.value = authUiState.value.copy(isBusy = false)
             result.fold(
                 onSuccess = { signedIn ->
-                    snackbarMessage.value = "Welcome back, ${signedIn.displayName}"
+                    snackbarMessage.value = ctx.getString(R.string.snack_welcome_back_format, signedIn.displayName)
                     if (accountAuthRepository.capabilities.isCloudSyncSupported) {
                         viewModelScope.launch(Dispatchers.IO) { cloudSyncRepository.syncNow(signedIn.uid) }
                     }
                     onSuccess()
                 },
                 onFailure = { err ->
-                    authUiState.value = authUiState.value.copy(errorMessage = err.message ?: "Unable to sign in.")
+                    authUiState.value =
+                        authUiState.value.copy(
+                            errorMessage = err.message ?: ctx.getString(R.string.auth_error_unable_sign_in),
+                        )
                 },
             )
         }
@@ -431,6 +451,7 @@ class ReefGaugeViewModel(
 
     fun createAccountWithEmail(displayName: String, email: String, password: String, onSuccess: () -> Unit = {}) {
         viewModelScope.launch {
+            val ctx = localizedContext()
             authUiState.value = authUiState.value.copy(isBusy = true, errorMessage = null, infoMessage = null)
             val result =
                 withContext(Dispatchers.IO) {
@@ -439,7 +460,7 @@ class ReefGaugeViewModel(
             authUiState.value = authUiState.value.copy(isBusy = false)
             result.fold(
                 onSuccess = { signedIn ->
-                    snackbarMessage.value = "Account created for ${signedIn.displayName}"
+                    snackbarMessage.value = ctx.getString(R.string.snack_account_created_format, signedIn.displayName)
                     if (accountAuthRepository.capabilities.isCloudSyncSupported) {
                         viewModelScope.launch(Dispatchers.IO) { cloudSyncRepository.syncNow(signedIn.uid) }
                     }
@@ -447,7 +468,9 @@ class ReefGaugeViewModel(
                 },
                 onFailure = { err ->
                     authUiState.value =
-                        authUiState.value.copy(errorMessage = err.message ?: "Unable to create account.")
+                        authUiState.value.copy(
+                            errorMessage = err.message ?: ctx.getString(R.string.auth_error_unable_create),
+                        )
                 },
             )
         }
@@ -455,6 +478,7 @@ class ReefGaugeViewModel(
 
     fun sendPasswordReset(email: String) {
         viewModelScope.launch {
+            val ctx = localizedContext()
             authUiState.value = authUiState.value.copy(isBusy = true, errorMessage = null, infoMessage = null)
             val result = withContext(Dispatchers.IO) { accountAuthRepository.sendPasswordReset(email) }
             authUiState.value = authUiState.value.copy(isBusy = false)
@@ -462,12 +486,14 @@ class ReefGaugeViewModel(
                 onSuccess = {
                     authUiState.value =
                         authUiState.value.copy(
-                            infoMessage = "If an account exists for $email, a password reset link has been sent.",
+                            infoMessage = ctx.getString(R.string.auth_info_reset_sent_format, email),
                         )
                 },
                 onFailure = { err ->
                     authUiState.value =
-                        authUiState.value.copy(errorMessage = err.message ?: "Could not send reset email.")
+                        authUiState.value.copy(
+                            errorMessage = err.message ?: ctx.getString(R.string.auth_error_reset_failed),
+                        )
                 },
             )
         }
@@ -478,17 +504,18 @@ class ReefGaugeViewModel(
     }
 
     fun syncNow() {
+        val ctx = localizedContext()
         val current = accountAuthRepository.accountState.value as? AccountState.SignedIn
         if (current == null) {
-            snackbarMessage.value = "Sign in to sync your aquarium logbook to the cloud."
+            snackbarMessage.value = ctx.getString(R.string.snack_sign_in_to_sync)
             return
         }
         viewModelScope.launch(Dispatchers.IO) {
             val res = cloudSyncRepository.syncNow(current.uid)
             snackbarMessage.value =
                 res.fold(
-                    onSuccess = { it.message ?: "Cloud sync complete" },
-                    onFailure = { it.message ?: "Cloud sync unavailable right now" },
+                    onSuccess = { it.message ?: ctx.getString(R.string.snack_cloud_sync_complete) },
+                    onFailure = { it.message ?: ctx.getString(R.string.snack_cloud_sync_unavailable) },
                 )
         }
     }
@@ -497,12 +524,13 @@ class ReefGaugeViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             accountAuthRepository.signOut()
             cloudSyncRepository.resetLocalSyncMetadata()
-            snackbarMessage.value = "Signed out. Your local tanks and water logs remain safe on this device."
+            snackbarMessage.value = localizedContext().getString(R.string.snack_signed_out)
         }
     }
 
     fun confirmDeleteAccount() {
         viewModelScope.launch {
+            val ctx = localizedContext()
             authUiState.value = authUiState.value.copy(isDeleting = true)
             val result =
                 withContext(Dispatchers.IO) {
@@ -515,8 +543,7 @@ class ReefGaugeViewModel(
                     withContext(Dispatchers.IO) { cloudSyncRepository.resetLocalSyncMetadata() }
                     authUiState.value =
                         authUiState.value.copy(isDeleting = false, reauthPrompt = null, reauthError = null)
-                    snackbarMessage.value =
-                        "Cloud account and synced backups permanently deleted. Local tank data remains on-device."
+                    snackbarMessage.value = ctx.getString(R.string.snack_account_deleted)
                 }
                 is DeleteAccountResult.RequiresRecentLogin -> {
                     authUiState.value =
@@ -533,6 +560,7 @@ class ReefGaugeViewModel(
 
     fun reauthenticateAndDeleteWithGoogle(activityContext: Context) {
         viewModelScope.launch {
+            val ctx = localizedContext()
             authUiState.value = authUiState.value.copy(isDeleting = true, reauthError = null)
             val reauth = withContext(Dispatchers.IO) { accountAuthRepository.reauthenticateWithGoogle(activityContext) }
             reauth.fold(
@@ -541,7 +569,7 @@ class ReefGaugeViewModel(
                     authUiState.value =
                         authUiState.value.copy(
                             isDeleting = false,
-                            reauthError = err.message ?: "Google verification failed.",
+                            reauthError = err.message ?: ctx.getString(R.string.auth_error_google_verify_failed),
                         )
                 },
             )
@@ -550,6 +578,7 @@ class ReefGaugeViewModel(
 
     fun reauthenticateAndDeleteWithEmail(password: String) {
         viewModelScope.launch {
+            val ctx = localizedContext()
             authUiState.value = authUiState.value.copy(isDeleting = true, reauthError = null)
             val reauth = withContext(Dispatchers.IO) { accountAuthRepository.reauthenticateWithEmail(password) }
             reauth.fold(
@@ -558,7 +587,7 @@ class ReefGaugeViewModel(
                     authUiState.value =
                         authUiState.value.copy(
                             isDeleting = false,
-                            reauthError = err.message ?: "Password verification failed.",
+                            reauthError = err.message ?: ctx.getString(R.string.auth_error_password_verify_failed),
                         )
                 },
             )

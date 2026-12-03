@@ -1,0 +1,6 @@
+Lançamento inicial do ReefGauge v1.0.0!
+- Diário offline de parâmetros da água (pH, KH, Ca, Mg, Salinidade, Amônia, Nitrito, Nitrato).
+- Calculadora de dosagem de fertilizantes para plantados e recife.
+- Gráficos e linhas do tempo do ciclo do nitrogênio.
+- Widgets Glance na tela inicial e ações rápidas.
+- Armazenamento 100% local com Room sem rastreadores ou assinaturas.

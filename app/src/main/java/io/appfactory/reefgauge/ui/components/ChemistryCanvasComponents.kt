@@ -1,5 +1,6 @@
 package io.appfactory.reefgauge.ui.components
 
+import androidx.annotation.StringRes
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -40,8 +41,10 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.reefgauge.R
 import io.appfactory.reefgauge.domain.engine.AquariumChemistryEngine
 import io.appfactory.reefgauge.domain.model.NitrogenCycleStage
 import io.appfactory.reefgauge.domain.model.ParameterKind
@@ -225,7 +228,7 @@ private fun SafeZoneArcBox(
 
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
-                text = assessment.kind.fullName,
+                text = stringResource(assessment.kind.fullNameRes),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -239,9 +242,19 @@ private fun SafeZoneArcBox(
                 overflow = TextOverflow.Ellipsis,
             )
             Spacer(modifier = Modifier.height(4.dp))
-            StatusPill(label = assessment.label, status = assessment.status)
+            StatusPill(label = stringResource(assessmentLabelRes(assessment.label)), status = assessment.status)
         }
     }
+}
+
+@StringRes
+private fun assessmentLabelRes(rawLabel: String): Int = when (rawLabel) {
+    "Safe" -> R.string.assessment_safe
+    "Elevated" -> R.string.assessment_elevated
+    "Spike!" -> R.string.assessment_spike
+    "In Range" -> R.string.assessment_in_range
+    "Low" -> R.string.assessment_low
+    else -> R.string.assessment_high
 }
 
 @Composable
@@ -258,18 +271,25 @@ private fun ColorimetricStripBar(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
-                text = "Reagent Colorimetric Strip",
+                text = stringResource(R.string.gauge_colorimetric_strip),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
             )
             val safeRangeText =
                 if (assessment.kind == ParameterKind.TEMP && useFahrenheit) {
-                    "Safe ${AquariumChemistryEngine.celsiusToFahrenheit(assessment.safeMin)}" +
-                        "–${AquariumChemistryEngine.celsiusToFahrenheit(assessment.safeMax)}°F"
+                    stringResource(
+                        R.string.gauge_safe_range_f_format,
+                        AquariumChemistryEngine.celsiusToFahrenheit(assessment.safeMin).toString(),
+                        AquariumChemistryEngine.celsiusToFahrenheit(assessment.safeMax).toString(),
+                    )
                 } else {
-                    "Safe ${AquariumChemistryEngine.round2(assessment.safeMin)}" +
-                        "–${AquariumChemistryEngine.round2(assessment.safeMax)} ${assessment.kind.unit}"
+                    stringResource(
+                        R.string.gauge_safe_range_format,
+                        AquariumChemistryEngine.round2(assessment.safeMin).toString(),
+                        AquariumChemistryEngine.round2(assessment.safeMax).toString(),
+                        assessment.kind.unit,
+                    )
                 }
             Text(
                 text = safeRangeText,
@@ -337,7 +357,7 @@ fun WaterTrendChart(
 
     if (values.size < 2) {
         Text(
-            text = "Log at least 2 water tests to plot ${kind.shortLabel} trends.",
+            text = stringResource(R.string.trend_min_logs_format, stringResource(kind.shortLabelRes)),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = modifier.padding(vertical = 12.dp),
@@ -411,17 +431,22 @@ private fun TrendChartFooter(minVal: Double, latestVal: Double, maxVal: Double, 
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(
-            text = "Min: ${AquariumChemistryEngine.round2(minVal)} $unit",
+            text = stringResource(R.string.trend_min_format, AquariumChemistryEngine.round2(minVal).toString(), unit),
             style = MonoMetricSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(
-            text = "Latest: ${AquariumChemistryEngine.round2(latestVal)} $unit",
+            text =
+            stringResource(
+                R.string.trend_latest_format,
+                AquariumChemistryEngine.round2(latestVal).toString(),
+                unit,
+            ),
             style = MonoMetricSmall,
             color = MaterialTheme.colorScheme.primary,
         )
         Text(
-            text = "Max: ${AquariumChemistryEngine.round2(maxVal)} $unit",
+            text = stringResource(R.string.trend_max_format, AquariumChemistryEngine.round2(maxVal).toString(), unit),
             style = MonoMetricSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -563,7 +588,7 @@ fun ProFeatureGateCard(
             ) {
                 Icon(
                     imageVector = Icons.Filled.Lock,
-                    contentDescription = "Pro feature locked",
+                    contentDescription = stringResource(R.string.cd_pro_feature_locked),
                     tint = MaterialTheme.colorScheme.primary,
                 )
                 Text(
@@ -582,7 +607,7 @@ fun ProFeatureGateCard(
                 onClick = onEnableProPreview,
                 modifier = Modifier.testTag("enable_pro_preview_inline_button"),
             ) {
-                Text("Explore Pro Plan", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.action_explore_pro_plan), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }

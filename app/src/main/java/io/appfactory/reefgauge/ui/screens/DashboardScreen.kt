@@ -44,8 +44,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.reefgauge.R
 import io.appfactory.reefgauge.domain.engine.AquariumChemistryEngine
 import io.appfactory.reefgauge.domain.model.MaintenanceTask
 import io.appfactory.reefgauge.domain.model.ParameterKind
@@ -185,7 +187,10 @@ private fun DashboardContentList(
         }
         if (state.activeTankTasks.isNotEmpty()) {
             item(key = "maintenance_header") {
-                Text("Water Change & Maintenance", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = stringResource(R.string.dashboard_maintenance_header),
+                    style = MaterialTheme.typography.titleMedium,
+                )
             }
             items(state.activeTankTasks, key = { it.id }) { task ->
                 MaintenanceTaskCard(task, { onMarkTaskDone(task.id) }, { onSnoozeTask(task.id) })
@@ -214,34 +219,38 @@ private fun DashboardConfirmDialogs(
     pendingDeleteLogId?.let { logId ->
         AlertDialog(
             onDismissRequest = onDismissDeleteLog,
-            title = { Text("Delete Water Test?") },
-            text = { Text("This removes the selected water parameter reading from your tank logbook.") },
+            title = { Text(stringResource(R.string.dialog_delete_test_title)) },
+            text = { Text(stringResource(R.string.dialog_delete_test_body)) },
             confirmButton = {
                 Button(
                     onClick = { onConfirmDeleteLog(logId) },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                 ) {
-                    Text("Delete")
+                    Text(stringResource(R.string.action_delete))
                 }
             },
-            dismissButton = { TextButton(onClick = onDismissDeleteLog) { Text("Cancel") } },
+            dismissButton = {
+                TextButton(onClick = onDismissDeleteLog) { Text(stringResource(R.string.action_cancel)) }
+            },
         )
     }
 
     pendingDeleteTankId?.let { tankId ->
         AlertDialog(
             onDismissRequest = onDismissDeleteTank,
-            title = { Text("Remove Tank Profile?") },
-            text = { Text("Removes this tank and its local test history from ReefGauge.") },
+            title = { Text(stringResource(R.string.dialog_remove_tank_title)) },
+            text = { Text(stringResource(R.string.dialog_remove_tank_body)) },
             confirmButton = {
                 Button(
                     onClick = { onConfirmDeleteTank(tankId) },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                 ) {
-                    Text("Remove")
+                    Text(stringResource(R.string.action_remove))
                 }
             },
-            dismissButton = { TextButton(onClick = onDismissDeleteTank) { Text("Cancel") } },
+            dismissButton = {
+                TextButton(onClick = onDismissDeleteTank) { Text(stringResource(R.string.action_cancel)) }
+            },
         )
     }
 }
@@ -253,9 +262,12 @@ private fun RecentLogsHeader(count: Int) {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text = "Recent Water Tests", style = MaterialTheme.typography.titleMedium)
         Text(
-            text = "$count logged",
+            text = stringResource(R.string.dashboard_recent_tests_header),
+            style = MaterialTheme.typography.titleMedium,
+        )
+        Text(
+            text = stringResource(R.string.dashboard_tests_logged_format, count),
             style = MonoMetricSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -266,9 +278,9 @@ private fun RecentLogsHeader(count: Int) {
 private fun EmptyLogsCard() {
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("No water tests logged yet.", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.dashboard_empty_logs_title), style = MaterialTheme.typography.titleSmall)
             Text(
-                "Tap 'Log Test' to record NH3, NO2, NO3, pH, KH, GH, and Temperature.",
+                stringResource(R.string.dashboard_empty_logs_body),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -290,7 +302,7 @@ private fun OnboardingWelcomeCard(onDismiss: () -> Unit, onLogFirstTest: () -> U
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Welcome to ReefGauge",
+                    text = stringResource(R.string.onboarding_welcome_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                     modifier = Modifier.weight(1f),
@@ -303,20 +315,18 @@ private fun OnboardingWelcomeCard(onDismiss: () -> Unit, onLogFirstTest: () -> U
                 ) {
                     Icon(
                         Icons.Filled.Close,
-                        contentDescription = "Dismiss welcome card",
+                        contentDescription = stringResource(R.string.cd_dismiss_welcome),
                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
                 }
             }
             Text(
-                text =
-                "100% offline aquarium logbook with colorimetric safe-zone gauges, " +
-                    "nitrogen-cycle tracking, 84 species care cards, and zero subscriptions.",
+                text = stringResource(R.string.onboarding_welcome_body),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
             )
             Button(onClick = onLogFirstTest) {
-                Text("Log Water Test")
+                Text(stringResource(R.string.action_log_water_test))
             }
         }
     }
@@ -341,9 +351,15 @@ private fun TankSwitcherBar(
         visibleTanks.forEach { tank ->
             val volLabel =
                 if (useGallons) {
-                    "${AquariumChemistryEngine.litersToUsGallons(tank.volumeLiters)} gal"
+                    stringResource(
+                        R.string.unit_gallons_format,
+                        AquariumChemistryEngine.litersToUsGallons(tank.volumeLiters).toString(),
+                    )
                 } else {
-                    "${AquariumChemistryEngine.round1(tank.volumeLiters)} L"
+                    stringResource(
+                        R.string.unit_liters_format,
+                        AquariumChemistryEngine.round1(tank.volumeLiters).toString(),
+                    )
                 }
             FilterChip(
                 selected = tank.id == activeTank?.id,
@@ -363,7 +379,10 @@ private fun TankSwitcherBar(
             leadingIcon = { Icon(Icons.Filled.Add, contentDescription = null) },
             label = {
                 Text(
-                    text = if (isPro || tanks.isEmpty()) "Add Tank" else "Multi-Tank (Pro)",
+                    text =
+                    stringResource(
+                        if (isPro || tanks.isEmpty()) R.string.action_add_tank else R.string.dashboard_multi_tank_pro,
+                    ),
                     maxLines = 1,
                 )
             },
@@ -378,14 +397,14 @@ private fun EmptyTankCard(onAddTank: () -> Unit) {
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Create Your First Aquarium", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.dashboard_empty_tank_title), style = MaterialTheme.typography.titleLarge)
             Text(
-                "Track freshwater, planted, shrimp, or reef water parameters offline.",
+                stringResource(R.string.dashboard_empty_tank_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Button(onClick = onAddTank) {
-                Text("Add Aquarium")
+                Text(stringResource(R.string.action_add_aquarium))
             }
         }
     }
@@ -401,9 +420,13 @@ private fun SpikeAlertBanner(alerts: List<String>) {
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Filled.Warning, contentDescription = "Toxic spike alert", tint = alertAccent)
+                Icon(
+                    Icons.Filled.Warning,
+                    contentDescription = stringResource(R.string.cd_toxic_spike_alert),
+                    tint = alertAccent,
+                )
                 Text(
-                    text = "Immediate Chemistry Alert",
+                    text = stringResource(R.string.dashboard_spike_alert_title),
                     style = MaterialTheme.typography.titleSmall,
                     color = alertAccent,
                 )
@@ -464,17 +487,17 @@ private fun SafeZoneGaugeCard(
                                 onSelectKind(item.kind)
                             },
                             modifier = Modifier.testTag("param_chip_${item.kind.name}"),
-                            label = { Text(item.kind.shortLabel, maxLines = 1) },
+                            label = { Text(stringResource(item.kind.shortLabelRes), maxLines = 1) },
                         )
                     }
                 }
             } else {
                 Text(
-                    text = "Log a water test to activate the colorimetric safe-zone gauge.",
+                    text = stringResource(R.string.dashboard_log_to_activate_gauge),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Button(onClick = onOpenLogTest) { Text("Log First Test") }
+                Button(onClick = onOpenLogTest) { Text(stringResource(R.string.action_log_first_test)) }
             }
         }
     }
@@ -500,7 +523,12 @@ private fun SafeZoneGaugeHeader(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = "${tank.tankType.displayName} · Health ${health?.score ?: 0}/100",
+                text =
+                stringResource(
+                    R.string.dashboard_tank_health_format,
+                    stringResource(tank.tankType.displayNameRes),
+                    health?.score ?: 0,
+                ),
                 style = MonoMetricSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -512,14 +540,14 @@ private fun SafeZoneGaugeHeader(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             StatusPill(
-                label = health?.status?.name ?: "NEW",
+                label = stringResource(health?.status?.labelRes ?: R.string.status_new),
                 status = health?.status ?: ParameterStatus.CAUTION,
             )
             if (canDeleteTank) {
                 IconButton(onClick = onRequestDeleteTank) {
                     Icon(
                         imageVector = Icons.Filled.Delete,
-                        contentDescription = "Remove tank",
+                        contentDescription = stringResource(R.string.cd_remove_tank),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -537,7 +565,7 @@ private fun TrendSparklineCard(logs: List<WaterTestLog>, selectedKind: Parameter
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "${selectedKind.fullName} Trend",
+                text = stringResource(R.string.dashboard_param_trend_format, stringResource(selectedKind.fullNameRes)),
                 style = MaterialTheme.typography.titleMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -561,9 +589,9 @@ private fun MaintenanceTaskCard(task: MaintenanceTask, onMarkDone: () -> Unit, o
         }
     val dueText =
         when {
-            daysLeft < 0 -> "Overdue by ${-daysLeft}d"
-            daysLeft == 0 -> "Due today"
-            else -> "Due in ${daysLeft}d"
+            daysLeft < 0 -> stringResource(R.string.maintenance_overdue_format, -daysLeft)
+            daysLeft == 0 -> stringResource(R.string.maintenance_due_today)
+            else -> stringResource(R.string.maintenance_due_in_format, daysLeft)
         }
 
     Card(
@@ -585,7 +613,7 @@ private fun MaintenanceTaskCard(task: MaintenanceTask, onMarkDone: () -> Unit, o
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = "Every ${task.intervalDays} days · $dueText",
+                        text = stringResource(R.string.maintenance_interval_format, task.intervalDays, dueText),
                         style = MonoMetricSmall,
                         color = statusColor(status),
                         maxLines = 1,
@@ -600,7 +628,7 @@ private fun MaintenanceTaskCard(task: MaintenanceTask, onMarkDone: () -> Unit, o
                 ) {
                     Icon(Icons.Filled.Check, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Mark Done", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.action_mark_done), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 OutlinedButton(
                     onClick = onSnooze,
@@ -608,7 +636,7 @@ private fun MaintenanceTaskCard(task: MaintenanceTask, onMarkDone: () -> Unit, o
                 ) {
                     Icon(Icons.Filled.Snooze, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Snooze 1d", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.action_snooze_1d), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -644,7 +672,7 @@ private fun WaterTestLogRow(log: WaterTestLog, useFahrenheit: Boolean, onDelete:
                 IconButton(onClick = onDelete) {
                     Icon(
                         Icons.Filled.Delete,
-                        contentDescription = "Delete water test",
+                        contentDescription = stringResource(R.string.cd_delete_water_test),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -654,34 +682,39 @@ private fun WaterTestLogRow(log: WaterTestLog, useFahrenheit: Boolean, onDelete:
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 MetricChipBox(
-                    label = "NH3",
+                    label = stringResource(R.string.param_ammonia_short),
                     value = "${log.ammoniaPpm}",
                     accent = if (log.ammoniaPpm >= 0.25) CoralSalmon else MaterialTheme.colorScheme.primary,
                     modifier = Modifier.weight(1f),
                 )
                 MetricChipBox(
-                    label = "NO2",
+                    label = stringResource(R.string.param_nitrite_short),
                     value = "${log.nitritePpm}",
                     accent = if (log.nitritePpm >= 0.25) CoralSalmon else MaterialTheme.colorScheme.primary,
                     modifier = Modifier.weight(1f),
                 )
                 MetricChipBox(
-                    label = "NO3",
+                    label = stringResource(R.string.param_nitrate_short),
                     value = "${log.nitratePpm}",
                     accent = MaterialTheme.colorScheme.secondary,
                     modifier = Modifier.weight(1f),
                 )
                 MetricChipBox(
-                    label = "pH",
+                    label = stringResource(R.string.param_ph_short),
                     value = "${log.ph}",
                     accent = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f),
                 )
             }
+            val summaryBase =
+                stringResource(
+                    R.string.dashboard_log_summary_format,
+                    log.khDkh.toString(),
+                    log.ghDgh.toString(),
+                    tempLabel,
+                )
             Text(
-                text =
-                "KH ${log.khDkh} dKH · GH ${log.ghDgh} dGH · $tempLabel" +
-                    if (log.notes.isNotBlank()) " · ${log.notes}" else "",
+                text = if (log.notes.isNotBlank()) "$summaryBase · ${log.notes}" else summaryBase,
                 style = MonoMetricSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 2,

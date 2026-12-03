@@ -35,8 +35,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.reefgauge.R
 import io.appfactory.reefgauge.domain.engine.SpeciesCatalog
 import io.appfactory.reefgauge.domain.model.CompatibilityReport
 import io.appfactory.reefgauge.domain.model.ParameterStatus
@@ -77,10 +79,8 @@ fun SpeciesScreen(
                 )
             } else {
                 ProFeatureGateCard(
-                    title = "Livestock Compatibility Matrix (Pro)",
-                    description =
-                    "Check temperature, pH, tank-size, reef-safe, and temperament conflicts " +
-                        "across all species stocked in your tank.",
+                    title = stringResource(R.string.species_compat_gate_title),
+                    description = stringResource(R.string.species_compat_gate_desc),
                     onEnableProPreview = onEnableProPreview,
                 )
             }
@@ -91,8 +91,12 @@ fun SpeciesScreen(
                 value = query,
                 onValueChange = { query = it },
                 modifier = Modifier.fillMaxWidth().testTag("species_search_input"),
-                leadingIcon = { Icon(Icons.Filled.Search, contentDescription = "Search species") },
-                label = { Text("Search ${SpeciesCatalog.allSpecies.size} freshwater & marine species") },
+                leadingIcon = {
+                    Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.cd_search_species))
+                },
+                label = {
+                    Text(stringResource(R.string.species_search_label_format, SpeciesCatalog.allSpecies.size))
+                },
                 singleLine = true,
             )
         }
@@ -106,14 +110,19 @@ fun SpeciesScreen(
                     selected = filterName == "ALL",
                     onClick = { filterName = "ALL" },
                     modifier = Modifier.testTag("species_filter_ALL"),
-                    label = { Text("All (${SpeciesCatalog.allSpecies.size})", maxLines = 1) },
+                    label = {
+                        Text(
+                            stringResource(R.string.species_filter_all_format, SpeciesCatalog.allSpecies.size),
+                            maxLines = 1,
+                        )
+                    },
                 )
                 WaterType.entries.forEach { wt ->
                     FilterChip(
                         selected = filterName == wt.name,
                         onClick = { filterName = wt.name },
                         modifier = Modifier.testTag("species_filter_${wt.name}"),
-                        label = { Text(wt.displayName, maxLines = 1) },
+                        label = { Text(stringResource(wt.displayNameRes), maxLines = 1) },
                     )
                 }
             }
@@ -144,17 +153,25 @@ private fun CompatibilityMatrixCard(report: CompatibilityReport?, stockedSpecies
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Compatibility Matrix (${stockedSpecies.size})",
+                    text = stringResource(R.string.species_compat_title_format, stockedSpecies.size),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                StatusPill(label = "${report.score}/100", status = report.overallStatus)
+                StatusPill(
+                    label = stringResource(R.string.species_score_format, report.score),
+                    status = report.overallStatus,
+                )
             }
             Text(text = report.summary, style = MaterialTheme.typography.bodySmall)
             Text(
-                text = "Shared Temp: ${report.sharedTempRangeC} · Shared pH: ${report.sharedPhRange}",
+                text =
+                stringResource(
+                    R.string.species_shared_ranges_format,
+                    report.sharedTempRangeC,
+                    report.sharedPhRange,
+                ),
                 style = MonoMetricSmall,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -177,63 +194,75 @@ private fun SpeciesCareCard(species: SpeciesProfile, isStocked: Boolean, onToggl
         shape = MaterialTheme.shapes.medium,
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = species.commonName,
-                        style = MaterialTheme.typography.titleMedium,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        text = "${species.scientificName} · ${species.waterType.displayName}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                OutlinedButton(onClick = onToggleStock) {
-                    Icon(
-                        imageVector = if (isStocked) Icons.Filled.Check else Icons.Filled.Add,
-                        contentDescription = if (isStocked) "Remove from tank" else "Add to tank",
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(
-                        text = if (isStocked) "Stocked" else "Stock",
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
+            SpeciesCardHeader(species = species, isStocked = isStocked, onToggleStock = onToggleStock)
+            val temperamentLabel = stringResource(species.temperament.displayNameRes)
             Text(
-                text =
-                "Temp ${species.tempMinC}–${species.tempMaxC}°C · " +
-                    "pH ${species.phMin}–${species.phMax} · " +
-                    "Min ${species.minTankLiters} L · ${species.temperament.displayName}",
+                text = stringResource(
+                    R.string.species_stats_format,
+                    species.tempMinC.toString(),
+                    species.tempMaxC.toString(),
+                    species.phMin.toString(),
+                    species.phMax.toString(),
+                    species.minTankLiters,
+                    temperamentLabel,
+                ),
                 style = MonoMetricSmall,
                 color = MaterialTheme.colorScheme.primary,
             )
-            val reefTag =
-                if (species.waterType == WaterType.MARINE) {
-                    if (species.reefSafe) "Reef-Safe · " else "Caution w/ Corals · "
-                } else {
-                    ""
-                }
+            val reefTag = speciesReefTag(species)
+            val careLabel = stringResource(species.careLevel.displayNameRes)
             Text(
-                text = "$reefTag${species.careLevel.displayName} · ${species.diet} — ${species.notes}",
+                text = "$reefTag$careLabel · ${species.diet} — ${species.notes}",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
             )
             if (!species.reefSafe && species.waterType == WaterType.MARINE) {
-                StatusPill(label = "Not Reef-Safe", status = ParameterStatus.CAUTION)
+                StatusPill(label = stringResource(R.string.species_not_reef_safe), status = ParameterStatus.CAUTION)
             }
         }
     }
+}
+
+@Composable
+private fun SpeciesCardHeader(species: SpeciesProfile, isStocked: Boolean, onToggleStock: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = species.commonName,
+                style = MaterialTheme.typography.titleMedium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = "${species.scientificName} · ${stringResource(species.waterType.displayNameRes)}",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        val cdRes = if (isStocked) R.string.cd_remove_from_tank else R.string.cd_add_to_tank
+        val stockRes = if (isStocked) R.string.species_stocked else R.string.species_stock
+        OutlinedButton(onClick = onToggleStock) {
+            Icon(
+                imageVector = if (isStocked) Icons.Filled.Check else Icons.Filled.Add,
+                contentDescription = stringResource(cdRes),
+            )
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(text = stringResource(stockRes), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+@Composable
+private fun speciesReefTag(species: SpeciesProfile): String {
+    if (species.waterType != WaterType.MARINE) return ""
+    val resId = if (species.reefSafe) R.string.species_reef_safe_prefix else R.string.species_caution_corals_prefix
+    return stringResource(resId)
 }

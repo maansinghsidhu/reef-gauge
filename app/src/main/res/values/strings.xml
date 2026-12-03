@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ReefGauge</string>
+    <string name="app_name_pro">ReefGauge PRO</string>
     <string name="widget_description">Tank Health Status &amp; Next Water Change</string>
     <string name="notification_channel_name">Aquarium Maintenance</string>
     <string name="notification_channel_description">Water change and filter maintenance reminders with quick actions</string>
@@ -8,4 +9,472 @@
     <string name="shortcut_log_test_long">Log Aquarium Water Parameters</string>
     <string name="shortcut_dosing_short">Dosing Calc</string>
     <string name="shortcut_dosing_long">Open Fertilizer &amp; Reef Dosing Calculator</string>
+
+    <!-- Navigation -->
+    <string name="nav_tank">Tank</string>
+    <string name="nav_cycle">Cycle</string>
+    <string name="nav_species">Species</string>
+    <string name="nav_advisor">Advisor</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common Actions & Units -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_back">Back</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_restore">Restore</string>
+    <string name="action_log_test">Log Test</string>
+    <string name="action_explore_pro_plan">Explore Pro Plan</string>
+    <string name="unit_liters_format">%1$s L</string>
+    <string name="unit_gallons_format">%1$s gal</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">System Default</string>
+    <string name="settings_language_title">Language</string>
+    <string name="settings_language_change">Change</string>
+    <string name="settings_language_dialog_title">Choose App Language</string>
+
+    <!-- Tank Types -->
+    <string name="tank_type_freshwater_community">Freshwater Community</string>
+    <string name="tank_type_planted_high_tech">Planted Aquascape</string>
+    <string name="tank_type_shrimp_caridina">Caridina Shrimp</string>
+    <string name="tank_type_shrimp_neocaridina">Neocaridina Shrimp</string>
+    <string name="tank_type_reef_mixed">Mixed Reef</string>
+    <string name="tank_type_reef_sps">SPS Reef</string>
+    <string name="tank_type_marine_fowlr">Marine FOWLR</string>
+    <string name="tank_type_cichlid_african">African Cichlid</string>
+
+    <!-- Tank Shapes -->
+    <string name="tank_shape_rectangular">Rectangular</string>
+    <string name="tank_shape_bowfront">Bowfront</string>
+    <string name="tank_shape_cylinder">Cylinder</string>
+
+    <!-- Parameters -->
+    <string name="param_ammonia_short">NH3</string>
+    <string name="param_ammonia_full">Ammonia (TAN)</string>
+    <string name="param_nitrite_short">NO2</string>
+    <string name="param_nitrite_full">Nitrite</string>
+    <string name="param_nitrate_short">NO3</string>
+    <string name="param_nitrate_full">Nitrate</string>
+    <string name="param_ph_short">pH</string>
+    <string name="param_ph_full">Acidity (pH)</string>
+    <string name="param_kh_short">KH</string>
+    <string name="param_kh_full">Carbonate Hardness</string>
+    <string name="param_gh_short">GH</string>
+    <string name="param_gh_full">General Hardness</string>
+    <string name="param_temp_short">Temp</string>
+    <string name="param_temp_full">Temperature</string>
+    <string name="param_salinity_short">SG</string>
+    <string name="param_salinity_full">Salinity (SG)</string>
+    <string name="param_calcium_short">Ca</string>
+    <string name="param_calcium_full">Calcium</string>
+    <string name="param_alkalinity_short">Alk</string>
+    <string name="param_alkalinity_full">Alkalinity</string>
+    <string name="param_magnesium_short">Mg</string>
+    <string name="param_magnesium_full">Magnesium</string>
+
+    <!-- Statuses & Assessment Labels -->
+    <string name="status_optimal">OPTIMAL</string>
+    <string name="status_caution">CAUTION</string>
+    <string name="status_danger">DANGER</string>
+    <string name="status_new">NEW</string>
+    <string name="assessment_safe">Safe</string>
+    <string name="assessment_elevated">Elevated</string>
+    <string name="assessment_spike">Spike!</string>
+    <string name="assessment_in_range">In Range</string>
+    <string name="assessment_low">Low</string>
+    <string name="assessment_high">High</string>
+
+    <!-- Nitrogen Cycle Stages -->
+    <string name="cycle_not_started">Not Started</string>
+    <string name="cycle_ammonia_spike">Ammonia Spike</string>
+    <string name="cycle_nitrite_spike">Nitrite Spike</string>
+    <string name="cycle_nitrate_building">Nitrate Rising</string>
+    <string name="cycle_cycled">Fully Cycled</string>
+
+    <!-- Maintenance Task Types -->
+    <string name="task_type_water_change">Water Change</string>
+    <string name="task_type_filter_rinse">Filter Maintenance</string>
+    <string name="task_type_glass_clean">Glass &amp; Algae</string>
+    <string name="task_type_dosing_refill">Dosing Refill</string>
+    <string name="task_type_substrate_vac">Substrate Vac</string>
+
+    <!-- Water Types, Temperament, Care Level, Dosing, Theme, Auth Provider -->
+    <string name="water_type_freshwater">Freshwater</string>
+    <string name="water_type_marine">Marine / Reef</string>
+    <string name="water_type_brackish">Brackish</string>
+    <string name="temperament_peaceful">Peaceful</string>
+    <string name="temperament_semi_aggressive">Semi-Aggressive</string>
+    <string name="temperament_aggressive">Aggressive</string>
+    <string name="care_level_beginner">Beginner</string>
+    <string name="care_level_intermediate">Intermediate</string>
+    <string name="care_level_advanced">Advanced</string>
+    <string name="dosing_method_ei">Planted EI (Weekly)</string>
+    <string name="dosing_method_pps_pro">Planted PPS-Pro (Daily)</string>
+    <string name="dosing_method_reef_two_part">Reef Two-Part (Ca/Alk/Mg)</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">Email &amp; Password</string>
+    <string name="auth_provider_preview">Cloud Preview</string>
+    <string name="auth_provider_none">Offline</string>
+
+    <!-- Canvas Components -->
+    <string name="gauge_colorimetric_strip">Reagent Colorimetric Strip</string>
+    <string name="gauge_safe_range_f_format">Safe %1$s–%2$s°F</string>
+    <string name="gauge_safe_range_format">Safe %1$s–%2$s %3$s</string>
+    <string name="trend_min_logs_format">Log at least 2 water tests to plot %1$s trends.</string>
+    <string name="trend_min_format">Min: %1$s %2$s</string>
+    <string name="trend_latest_format">Latest: %1$s %2$s</string>
+    <string name="trend_max_format">Max: %1$s %2$s</string>
+    <string name="cd_pro_feature_locked">Pro feature locked</string>
+
+    <!-- Dashboard Screen -->
+    <string name="dashboard_maintenance_header">Water Change &amp; Maintenance</string>
+    <string name="dialog_delete_test_title">Delete Water Test?</string>
+    <string name="dialog_delete_test_body">This removes the selected water parameter reading from your tank logbook.</string>
+    <string name="dialog_remove_tank_title">Remove Tank Profile?</string>
+    <string name="dialog_remove_tank_body">Removes this tank and its local test history from ReefGauge.</string>
+    <string name="dashboard_recent_tests_header">Recent Water Tests</string>
+    <string name="dashboard_tests_logged_format">%1$d logged</string>
+    <string name="dashboard_empty_logs_title">No water tests logged yet.</string>
+    <string name="dashboard_empty_logs_body">Tap \'Log Test\' to record NH3, NO2, NO3, pH, KH, GH, and Temperature.</string>
+    <string name="onboarding_welcome_title">Welcome to ReefGauge</string>
+    <string name="cd_dismiss_welcome">Dismiss welcome card</string>
+    <string name="onboarding_welcome_body" formatted="false">100% offline aquarium logbook with colorimetric safe-zone gauges, nitrogen-cycle tracking, 84 species care cards, and zero subscriptions.</string>
+    <string name="action_log_water_test">Log Water Test</string>
+    <string name="action_add_tank">Add Tank</string>
+    <string name="dashboard_multi_tank_pro">Multi-Tank (Pro)</string>
+    <string name="dashboard_empty_tank_title">Create Your First Aquarium</string>
+    <string name="dashboard_empty_tank_body">Track freshwater, planted, shrimp, or reef water parameters offline.</string>
+    <string name="action_add_aquarium">Add Aquarium</string>
+    <string name="cd_toxic_spike_alert">Toxic spike alert</string>
+    <string name="dashboard_spike_alert_title">Immediate Chemistry Alert</string>
+    <string name="dashboard_log_to_activate_gauge">Log a water test to activate the colorimetric safe-zone gauge.</string>
+    <string name="action_log_first_test">Log First Test</string>
+    <string name="dashboard_tank_health_format">%1$s · Health %2$d/100</string>
+    <string name="cd_remove_tank">Remove tank</string>
+    <string name="dashboard_param_trend_format">%1$s Trend</string>
+    <string name="maintenance_overdue_format">Overdue by %1$dd</string>
+    <string name="maintenance_due_today">Due today</string>
+    <string name="maintenance_due_in_format">Due in %1$dd</string>
+    <string name="maintenance_interval_format">Every %1$d days · %2$s</string>
+    <string name="action_mark_done">Mark Done</string>
+    <string name="action_snooze_1d">Snooze 1d</string>
+    <string name="cd_delete_water_test">Delete water test</string>
+    <string name="dashboard_log_summary_format">KH %1$s dKH · GH %2$s dGH · %3$s</string>
+
+    <!-- Calculators Screen -->
+    <string name="calc_tab_cycle">Cycle</string>
+    <string name="calc_tab_volume">Volume</string>
+    <string name="calc_tab_dosing">Dosing</string>
+    <string name="calc_dosing_gate_title">Pro Dosing &amp; Advanced Chemistry</string>
+    <string name="calc_dosing_gate_desc">Unlock Planted EI / PPS-Pro fertilizer schedules, Reef Two-Part Ca/Alk/Mg dosing, Toxic Free-Ammonia (NH3), and CO2 Drop-Checker calculators.</string>
+    <string name="calc_cycle_title">Nitrogen Cycle Tracker</string>
+    <string name="calc_ppm_format">%1$s ppm</string>
+    <string name="calc_cycle_complete">Cycle complete — ready for steady stocking.</string>
+    <string name="calc_cycle_days_remaining_format">Estimated ~%1$d days remaining.</string>
+    <string name="calc_volume_title">Tank Volume &amp; Water-Change Calculator</string>
+    <string name="calc_net_water_l">Net Water (L)</string>
+    <string name="calc_us_gallons">US Gallons</string>
+    <string name="calc_volume_summary_format">Gross: %1$s L · Substrate displaced: %2$s L · Water change (%3$s%%): %4$s L (%5$s gal)</string>
+    <string name="calc_diameter_cm">Diameter (cm)</string>
+    <string name="calc_length_cm">Length (cm)</string>
+    <string name="calc_width_cm">Width (cm)</string>
+    <string name="calc_height_cm">Height (cm)</string>
+    <string name="calc_bow_cm">Bow (cm)</string>
+    <string name="calc_substrate_cm">Substrate (cm)</string>
+    <string name="calc_hardscape_pct" formatted="false">Hardscape %</string>
+    <string name="calc_water_change_pct" formatted="false">Water Change %</string>
+    <string name="calc_dosing_title">Fertilizer &amp; Reef Dosing Calculator</string>
+    <string name="calc_net_water_volume_l">Net Water Volume (L)</string>
+    <string name="calc_cur_ca_ppm">Cur Ca (ppm)</string>
+    <string name="calc_tgt_ca_ppm">Tgt Ca (ppm)</string>
+    <string name="calc_cur_alk_dkh">Cur Alk (dKH)</string>
+    <string name="calc_tgt_alk_dkh">Tgt Alk (dKH)</string>
+    <string name="calc_cur_mg_ppm">Cur Mg (ppm)</string>
+    <string name="calc_tgt_mg_ppm">Tgt Mg (ppm)</string>
+    <string name="calc_nh3_co2_title">Toxic Free-Ammonia (NH3) &amp; CO2 Drop-Checker</string>
+    <string name="calc_tan_ppm">TAN (ppm)</string>
+    <string name="calc_ph">pH</string>
+    <string name="calc_temp_c">Temp (°C)</string>
+    <string name="calc_kh_dkh">KH (dKH)</string>
+    <string name="calc_free_nh3_format">Free NH3 (%1$s%%)</string>
+    <string name="calc_co2_format">CO2 (%1$s)</string>
+
+    <!-- Species Screen -->
+    <string name="species_compat_gate_title">Livestock Compatibility Matrix (Pro)</string>
+    <string name="species_compat_gate_desc">Check temperature, pH, tank-size, reef-safe, and temperament conflicts across all species stocked in your tank.</string>
+    <string name="cd_search_species">Search species</string>
+    <string name="species_search_label_format">Search %1$d freshwater &amp; marine species</string>
+    <string name="species_filter_all_format">All (%1$d)</string>
+    <string name="species_compat_title_format">Compatibility Matrix (%1$d)</string>
+    <string name="species_score_format">%1$d/100</string>
+    <string name="species_shared_ranges_format">Shared Temp: %1$s · Shared pH: %2$s</string>
+    <string name="cd_remove_from_tank">Remove from tank</string>
+    <string name="cd_add_to_tank">Add to tank</string>
+    <string name="species_stocked">Stocked</string>
+    <string name="species_stock">Stock</string>
+    <string name="species_stats_format">Temp %1$s–%2$s°C · pH %3$s–%4$s · Min %5$d L · %6$s</string>
+    <string name="species_reef_safe_prefix">Reef-Safe · </string>
+    <string name="species_caution_corals_prefix">Caution w/ Corals · </string>
+    <string name="species_not_reef_safe">Not Reef-Safe</string>
+
+    <!-- Advisor Screen -->
+    <string name="advisor_gate_title">Unlock AI Water-Chemistry Advisor &amp; PDF Reports</string>
+    <string name="advisor_gate_desc">Toggle Pro Preview to test trend interpretation, dosing recommendations, and printable Tank Care PDF/CSV reports with zero billing.</string>
+    <string name="advisor_hero_title">AI Aquascape &amp; Chemistry Advisor</string>
+    <string name="advisor_engine_format">Engine: %1$s</string>
+    <string name="advisor_hero_desc">Interprets your NH3, NO2, NO3, pH, and KH trends to recommend safe water-change volumes and dosing actions tailored to your tank type.</string>
+    <string name="advisor_analyzing">Analyzing Water Chemistry…</string>
+    <string name="advisor_analyze_tank_format">Analyze %1$s Chemistry</string>
+    <string name="advisor_default_tank_noun">Tank</string>
+    <string name="advisor_recommended_actions">Recommended Actions</string>
+    <string name="advisor_dosing_notes">Chemistry &amp; Dosing Notes</string>
+    <string name="advisor_source_format">Source: %1$s</string>
+    <string name="advisor_exports_title">Printable Tank Care &amp; Water-History Exports</string>
+    <string name="advisor_exports_desc" formatted="false">Generate a clean PDF summary sheet or raw CSV logbook stored 100% locally.</string>
+    <string name="advisor_btn_pdf">PDF Report</string>
+    <string name="advisor_btn_csv">CSV Log</string>
+
+    <!-- Sheets -->
+    <string name="sheet_log_test_title_format">Log Water Test · %1$s</string>
+    <string name="sheet_notes_optional">Notes (optional)</string>
+    <string name="sheet_save_reading">Save Reading</string>
+    <string name="field_nh3_ppm">NH3 (ppm)</string>
+    <string name="field_no2_ppm">NO2 (ppm)</string>
+    <string name="field_no3_ppm">NO3 (ppm)</string>
+    <string name="field_gh_dgh">GH (dGH)</string>
+    <string name="field_sg">SG</string>
+    <string name="field_ca_ppm">Ca (ppm)</string>
+    <string name="field_alk_dkh">Alk (dKH)</string>
+    <string name="field_mg_ppm">Mg (ppm)</string>
+    <string name="sheet_add_tank_title">Add Aquarium</string>
+    <string name="sheet_tank_name_hint">Tank Name (e.g., Nano Reef 90L)</string>
+    <string name="field_volume_l">Volume (L)</string>
+    <string name="field_wc_pct" formatted="false">WC %</string>
+    <string name="field_interval_d">Interval (d)</string>
+    <string name="sheet_create_tank">Create Tank</string>
+    <string name="sheet_default_tank_name_format">%1$s Tank</string>
+    <string name="dialog_restore_title">Restore Local JSON Backup</string>
+    <string name="dialog_restore_label">Paste ReefGauge backup JSON</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_not_now">Not Now — Continue Offline</string>
+    <string name="auth_connecting">Connecting…</string>
+    <string name="auth_continue_google">Continue with Google</string>
+    <string name="cd_back_to_settings">Back to Settings</string>
+    <string name="auth_continue_offline">Continue Offline</string>
+    <string name="auth_hero_title">Back up your tanks &amp; water logs</string>
+    <string name="auth_hero_subtitle">Signing in is completely optional. Keep your aquarium history synced across devices or continue offline anytime.</string>
+    <string name="auth_banner_title">ReefGauge Cloud</string>
+    <string name="auth_banner_subtitle">Optional Tank Sync</string>
+    <string name="auth_or_email">or use email</string>
+    <string name="auth_display_name_optional">Display Name (optional)</string>
+    <string name="auth_email_address">Email Address</string>
+    <string name="auth_forgot_password">Forgot Password?</string>
+    <string name="auth_create_cloud_account">Create Cloud Account</string>
+    <string name="auth_sign_in_email">Sign In with Email</string>
+    <string name="auth_tab_sign_in">Sign In</string>
+    <string name="auth_tab_create_account">Create Account</string>
+    <string name="auth_password">Password</string>
+    <string name="cd_hide_password">Hide password</string>
+    <string name="cd_show_password">Show password</string>
+    <string name="auth_reset_title">Reset Password</string>
+    <string name="auth_reset_desc">Enter your account email and we will send a password reset link.</string>
+    <string name="auth_error_invalid_email">Please enter a valid email address.</string>
+    <string name="auth_error_empty_password">Please enter your password.</string>
+    <string name="auth_error_short_password">Password must be at least 6 characters.</string>
+    <string name="auth_send_reset_link">Send Reset Link</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_screen_title">ReefGauge Plans</string>
+    <string name="sub_plan_monthly_title">Monthly</string>
+    <string name="sub_plan_monthly_price">$2.99 / mo</string>
+    <string name="sub_plan_monthly_subtitle">Flexible month-to-month access</string>
+    <string name="sub_plan_yearly_title">Yearly</string>
+    <string name="sub_plan_yearly_price">$19.99 / yr</string>
+    <string name="sub_plan_yearly_subtitle">Best value for multi-tank keepers</string>
+    <string name="sub_plan_yearly_badge" formatted="false">Save 44%</string>
+    <string name="sub_plan_lifetime_title">Lifetime</string>
+    <string name="sub_plan_lifetime_price">$39.99 once</string>
+    <string name="sub_plan_lifetime_subtitle">One-time purchase, zero recurring fees</string>
+    <string name="sub_plan_lifetime_badge">Forever</string>
+    <string name="sub_hero_pro">ReefGauge Pro Active</string>
+    <string name="sub_hero_free">ReefGauge Free</string>
+    <string name="sub_hero_pro_desc">All multi-tank management, dosing schedules, NH3/CO2 calculators, compatibility matrix, and AI Chemistry Advisor features are unlocked.</string>
+    <string name="sub_hero_free_desc">Your core water logbook, colorimetric safe-zone gauge, nitrogen-cycle tracker, and 84+ species care cards are free forever with zero ads.</string>
+    <string name="sub_options_title">Pro Plan Options</string>
+    <string name="sub_try_pro_format">Try ReefGauge Pro Free (%1$s)</string>
+    <string name="sub_preview_note">Pro Preview unlocks every Pro tool immediately on this device with no charge until Google Play Billing launches.</string>
+    <string name="sub_switch_free">Switch to Free Plan</string>
+    <string name="sub_play_store">Play Store</string>
+    <string name="sub_compare_header">Free vs. Pro</string>
+    <string name="sub_col_free">Free</string>
+    <string name="sub_col_pro">Pro</string>
+    <string name="sub_val_included">Included</string>
+    <string name="sub_val_unlimited">Unlimited</string>
+    <string name="sub_val_one_tank">1 Tank</string>
+    <string name="sub_feat_logbook">11-Parameter Water Logbook</string>
+    <string name="sub_feat_gauge">Safe-Zone Gauge &amp; Trend Charts</string>
+    <string name="sub_feat_cycle_vol">Nitrogen Cycle &amp; Volume Calc</string>
+    <string name="sub_feat_species">84+ Freshwater &amp; Marine Species</string>
+    <string name="sub_feat_multitank">Multi-Tank Profiles</string>
+    <string name="sub_feat_dosing">EI / PPS-Pro &amp; Reef 2-Part Dosing</string>
+    <string name="sub_feat_nh3_co2">Free-NH3 &amp; CO2 Drop-Checker</string>
+    <string name="sub_feat_compat">Livestock Compatibility Matrix</string>
+    <string name="sub_feat_advisor_export">AI Advisor &amp; PDF/CSV Export</string>
+    <string name="sub_feat_cloud">Optional Cloud Backup Sync</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_foss_title" formatted="false">100% Offline Local Mode</string>
+    <string name="settings_foss_subtitle">FOSS release · Zero trackers or cloud accounts</string>
+    <string name="settings_foss_desc">Your aquariums, water logs, and dosing schedules stay on-device. Use Local JSON Backup below to export or restore snapshots anytime.</string>
+    <string name="settings_cloud_title">Account &amp; Cloud Backup</string>
+    <string name="settings_cloud_subtitle">Optional encrypted cloud backup across devices</string>
+    <string name="settings_cloud_desc">ReefGauge works completely offline with no sign-in required. Sign in optionally to back up tanks, water tests, and preferences.</string>
+    <string name="settings_btn_sign_in">Sign In / Create Account</string>
+    <string name="settings_btn_delete_account">Delete Account</string>
+    <string name="settings_syncing">Syncing aquarium logbook…</string>
+    <string name="settings_just_now">Just now</string>
+    <string name="settings_last_synced_format">Last synced: %1$s (%2$d items)</string>
+    <string name="settings_sync_paused">Sync paused — tap Sync Now to retry</string>
+    <string name="settings_sync_idle">Ready to sync your local tanks &amp; water logs</string>
+    <string name="settings_btn_sync_now">Sync Now</string>
+    <string name="settings_btn_log_out">Log Out</string>
+    <string name="settings_sub_title">Subscription &amp; Plan</string>
+    <string name="settings_tier_pro">PRO</string>
+    <string name="settings_tier_free">FREE</string>
+    <string name="settings_sub_pro_desc">ReefGauge Pro features are unlocked: multi-tank profiles, dosing calculators, compatibility matrix, and AI Advisor.</string>
+    <string name="settings_sub_free_desc">Free plan active. Compare Pro features or manage your plan options anytime.</string>
+    <string name="settings_btn_manage_plan">Manage Plan &amp; Pro Features</string>
+    <string name="settings_prefs_title">App Preferences</string>
+    <string name="settings_pref_fahrenheit">Temperature in Fahrenheit (°F)</string>
+    <string name="settings_pref_gallons">Volume in US Gallons (gal)</string>
+    <string name="settings_pref_haptics">Tactile Gauge Haptics</string>
+    <string name="settings_pref_dynamic_color">Material You Dynamic Color</string>
+    <string name="settings_theme_mode">Theme Mode</string>
+    <string name="settings_data_title">Data, Reminders &amp; Privacy</string>
+    <string name="settings_data_desc" formatted="false">Your tanks, water logs, maintenance tasks, and stocking lists stay 100% on-device.</string>
+    <string name="settings_btn_export_json">Export JSON</string>
+    <string name="settings_btn_restore_json">Restore JSON</string>
+    <string name="settings_btn_preview_reminder">Preview Water-Change Reminder</string>
+    <string name="settings_btn_clear_cache">Clear Export Cache</string>
+    <string name="settings_about_title">About &amp; Community</string>
+    <string name="settings_version_format">ReefGauge v%1$s · %2$s</string>
+    <string name="settings_btn_rate">Rate</string>
+    <string name="settings_btn_share">Share</string>
+    <string name="settings_btn_feedback">Feedback</string>
+    <string name="settings_btn_licenses">Open-Source Licenses &amp; Credits</string>
+    <string name="settings_dev_title">Developer / Preview Options</string>
+    <string name="settings_dev_subtitle">Switch between Free and Pro Preview modes</string>
+    <string name="settings_dev_hide">Hide</string>
+    <string name="settings_dev_show">Show</string>
+    <string name="settings_dev_free_tier">Free Tier</string>
+    <string name="settings_dev_pro_preview">Pro Preview</string>
+    <string name="settings_share_text">Check out ReefGauge — an offline-first aquarium water parameter logbook, nitrogen cycle tracker, and dosing calculator: https://github.com/maansinghsidhu/reef-gauge</string>
+    <string name="settings_share_chooser">Share ReefGauge</string>
+    <string name="settings_feedback_subject_format">ReefGauge Feedback (v%1$s)</string>
+
+    <!-- Legal & Account Dialogs -->
+    <string name="legal_privacy_title">Privacy Policy</string>
+    <string name="legal_terms_title">Terms of Service</string>
+    <string name="legal_licenses_title">Open-Source Licenses</string>
+    <string name="dialog_logout_title">Log Out of Cloud Account?</string>
+    <string name="dialog_logout_body">Your local aquariums, water parameter logs, maintenance reminders, and stocking lists stay safe on this device. Cloud sync will pause until you sign back in.</string>
+    <string name="dialog_delete_account_title">Delete Cloud Account?</string>
+    <string name="dialog_delete_account_final_title">Final Confirmation</string>
+    <string name="dialog_delete_account_step1_format">This will permanently delete your ReefGauge cloud account (%1$s) and all synced cloud backups stored for this app.</string>
+    <string name="dialog_delete_account_step1_note">Your local on-device aquarium logs are preserved unless you uninstall the app.</string>
+    <string name="dialog_delete_account_step2_body">Are you certain you want to permanently erase your cloud account and synced backups? This action cannot be undone.</string>
+    <string name="dialog_deleting">Deleting…</string>
+    <string name="dialog_permanently_delete">Permanently Delete</string>
+    <string name="dialog_reauth_title">Verify Sign-In to Delete Account</string>
+    <string name="dialog_reauth_google_format">Tap Verify with Google to confirm ownership of %1$s before deletion.</string>
+    <string name="dialog_reauth_password_label">Current Password</string>
+    <string name="dialog_reauth_verify_delete">Verify &amp; Delete</string>
+    <string name="dialog_clear_cache_title">Clear Export Cache?</string>
+    <string name="dialog_clear_cache_body">Deletes temporary exported PDF, CSV, and JSON share files in app cache. Your aquarium database and water logs will not be affected.</string>
+    <string name="dialog_clear_cache_confirm">Clear Cache</string>
+
+    <!-- Legal Document Content -->
+    <string name="legal_privacy_h1">1. Local-First by Design</string>
+    <string name="legal_privacy_b1">ReefGauge stores your tank profiles, water parameter tests, maintenance schedules, and stocking lists locally on your device using an on-device Room database.</string>
+    <string name="legal_privacy_h2">2. Zero Ads &amp; Zero Trackers</string>
+    <string name="legal_privacy_b2_format">ReefGauge contains zero third-party ad SDKs and zero behavioral analytics trackers. The %1$s build respects your privacy on every launch.</string>
+    <string name="legal_privacy_h3">3. Optional Cloud Sync (Google Play Build)</string>
+    <string name="legal_privacy_b3">If you choose to sign in on the Google Play build, your account authentication and aquarium JSON backups are stored strictly inside ReefGauge\'s isolated Firebase tenant and named Firestore database. Signing in is completely optional.</string>
+    <string name="legal_privacy_h4">4. Account &amp; Data Deletion</string>
+    <string name="legal_privacy_b4">You can delete your cloud account and all synced cloud backups anytime from Settings -&gt; Account -&gt; Delete Account. Local on-device exports can also be exported or cleared at any time.</string>
+
+    <string name="legal_terms_h1">1. Aquarium Care Advisory Disclaimer</string>
+    <string name="legal_terms_b1">ReefGauge\'s chemistry calculators, nitrogen-cycle classifications, species compatibility scores, and AI advisor guidance are informational tools only. Always double-check readings with calibrated reagent kits or refractometers before dosing sensitive reef or freshwater livestock.</string>
+    <string name="legal_terms_h2">2. Offline &amp; Optional Cloud Usage</string>
+    <string name="legal_terms_b2">All core features operate offline without an account. If you opt into Cloud Sync on Google Play, you are responsible for maintaining backups of your local JSON exports.</string>
+    <string name="legal_terms_h3">3. Open-Source License</string>
+    <string name="legal_terms_b3">ReefGauge is distributed as open-source software. See the repository LICENSE and Open-Source Licenses screen for details.</string>
+
+    <string name="legal_licenses_h1">ReefGauge Core Stack</string>
+    <string name="legal_licenses_b1">Built with Kotlin, Jetpack Compose, Material 3, AndroidX Room, DataStore, Navigation, and Glance.</string>
+    <string name="legal_licenses_h2">Typography</string>
+    <string name="legal_licenses_b2">Outfit (SIL Open Font License 1.1) and JetBrains Mono (SIL Open Font License 1.1).</string>
+    <string name="legal_licenses_h3">Play Flavor Optional Integrations</string>
+    <string name="legal_licenses_b3">Google Play builds additionally use AndroidX Credential Manager, Firebase Auth, Cloud Firestore, and Firebase AI Logic (Gemini). The FOSS flavor excludes all proprietary binaries.</string>
+
+    <!-- Widget & Notifications -->
+    <string name="widget_header">REEFGAUGE · TANK HEALTH</string>
+    <string name="widget_empty_tank">Tap to set up your aquarium</string>
+    <string name="widget_score_format">%1$d/100</string>
+    <string name="widget_readout_format">NH3 %1$s · NO2 %2$s · NO3 %3$s · pH %4$s</string>
+    <string name="widget_no_logs">No water tests logged yet</string>
+    <string name="widget_wc_today_format">Next Water Change: Due today (%1$d%%)</string>
+    <string name="widget_wc_days_format">Next Water Change: In %1$dd (%2$d%%)</string>
+    <string name="notif_maintenance_body">Scheduled aquarium maintenance is due. Mark done or snooze 1 day.</string>
+    <string name="notif_action_mark_done">Mark Water Change Done</string>
+    <string name="notif_action_snooze">Snooze 1d</string>
+
+    <!-- ViewModel Snackbars & Share Choosers -->
+    <string name="snack_saved_tank_format">Saved tank: %1$s</string>
+    <string name="snack_tank_removed">Tank removed</string>
+    <string name="snack_water_test_logged">Water test logged</string>
+    <string name="snack_water_test_deleted">Water test deleted</string>
+    <string name="snack_task_marked_done">Maintenance marked done</string>
+    <string name="snack_task_snoozed">Snoozed for 1 day</string>
+    <string name="snack_removed_stock">Removed from tank stocking</string>
+    <string name="snack_added_stock">Added to tank stocking</string>
+    <string name="snack_unlock_advisor_pro">Upgrade to ReefGauge Pro or enable Pro Preview in Settings to unlock AI Advisor</string>
+    <string name="snack_pro_unlocked">ReefGauge Pro Preview unlocked</string>
+    <string name="snack_switched_free">Switched to Free plan</string>
+    <string name="snack_entitlement_active">ReefGauge Pro entitlement is active on this device.</string>
+    <string name="snack_no_purchase_found">No active Play Store purchase found. Use Pro Preview in Settings to test Pro tools.</string>
+    <string name="share_backup_chooser">Share ReefGauge JSON Backup</string>
+    <string name="snack_backup_saved_format">Backup saved to %1$s</string>
+    <string name="snack_restored_format">Restored %1$d tank(s) from JSON backup</string>
+    <string name="snack_invalid_backup_format">Invalid backup JSON: %1$s</string>
+    <string name="snack_cache_cleared_format">Cleared %1$d cached export file(s)</string>
+    <string name="snack_cache_already_clean">Export cache is already clean</string>
+    <string name="share_csv_chooser">Share Water Chemistry CSV</string>
+    <string name="share_pdf_chooser">Share Tank Care PDF Report</string>
+    <string name="snack_exported_format">Exported %1$s</string>
+    <string name="snack_need_task_for_reminder">Create a tank with a maintenance task to preview reminders</string>
+    <string name="snack_sent_reminder">Sent water-change reminder notification</string>
+    <string name="snack_enable_notifications">Enable Notifications permission to preview maintenance actions</string>
+    <string name="snack_signed_in_as_format">Signed in as %1$s</string>
+    <string name="auth_error_google_failed">Google Sign-In failed.</string>
+    <string name="snack_welcome_back_format">Welcome back, %1$s</string>
+    <string name="auth_error_unable_sign_in">Unable to sign in.</string>
+    <string name="snack_account_created_format">Account created for %1$s</string>
+    <string name="auth_error_unable_create">Unable to create account.</string>
+    <string name="auth_info_reset_sent_format">If an account exists for %1$s, a password reset link has been sent.</string>
+    <string name="auth_error_reset_failed">Could not send reset email.</string>
+    <string name="snack_sign_in_to_sync">Sign in to sync your aquarium logbook to the cloud.</string>
+    <string name="snack_cloud_sync_complete">Cloud sync complete</string>
+    <string name="snack_cloud_sync_unavailable">Cloud sync unavailable right now</string>
+    <string name="snack_signed_out">Signed out. Your local tanks and water logs remain safe on this device.</string>
+    <string name="snack_account_deleted">Cloud account and synced backups permanently deleted. Local tank data remains on-device.</string>
+    <string name="auth_error_google_verify_failed">Google verification failed.</string>
+    <string name="auth_error_password_verify_failed">Password verification failed.</string>
 </resources>

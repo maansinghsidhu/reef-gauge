@@ -1,0 +1,6 @@
+Erstveröffentlichung von ReefGauge v1.0.0!
+- Offline-Wasserwerte-Logbuch (pH, KH, Ca, Mg, Salinität, NH3, NO2, NO3).
+- Dünger-Dosierrechner für Pflanzen- und Riffbecken.
+- Stickstoffzyklus-Diagramme & Zeitleisten.
+- Glance-Homescreen-Widgets & Schnellaktionen.
+- 100% lokale Room-Speicherung ohne Tracker oder Abos.

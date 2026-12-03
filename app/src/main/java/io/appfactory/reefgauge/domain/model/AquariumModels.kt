@@ -1,5 +1,7 @@
 package io.appfactory.reefgauge.domain.model
 
+import androidx.annotation.StringRes
+import io.appfactory.reefgauge.R
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -121,6 +123,21 @@ enum class TankType(
         defaultGhMax = 20.0,
         maxSafeNitratePpm = 40.0,
     ),
+    ;
+
+    @get:StringRes
+    val displayNameRes: Int
+        get() =
+            when (this) {
+                FRESHWATER_COMMUNITY -> R.string.tank_type_freshwater_community
+                PLANTED_HIGH_TECH -> R.string.tank_type_planted_high_tech
+                SHRIMP_CARIDINA -> R.string.tank_type_shrimp_caridina
+                SHRIMP_NEOCARIDINA -> R.string.tank_type_shrimp_neocaridina
+                REEF_MIXED -> R.string.tank_type_reef_mixed
+                REEF_SPS -> R.string.tank_type_reef_sps
+                MARINE_FOWLR -> R.string.tank_type_marine_fowlr
+                CICHLID_AFRICAN -> R.string.tank_type_cichlid_african
+            }
 }
 
 @Serializable
@@ -128,6 +145,16 @@ enum class TankShape(val displayName: String) {
     RECTANGULAR("Rectangular"),
     BOWFRONT("Bowfront"),
     CYLINDER("Cylinder"),
+    ;
+
+    @get:StringRes
+    val displayNameRes: Int
+        get() =
+            when (this) {
+                RECTANGULAR -> R.string.tank_shape_rectangular
+                BOWFRONT -> R.string.tank_shape_bowfront
+                CYLINDER -> R.string.tank_shape_cylinder
+            }
 }
 
 @Serializable
@@ -148,6 +175,41 @@ enum class ParameterKind(
     CALCIUM("Ca", "Calcium", "ppm", marineOnly = true),
     ALKALINITY("Alk", "Alkalinity", "dKH", marineOnly = true),
     MAGNESIUM("Mg", "Magnesium", "ppm", marineOnly = true),
+    ;
+
+    @get:StringRes
+    val shortLabelRes: Int
+        get() =
+            when (this) {
+                AMMONIA -> R.string.param_ammonia_short
+                NITRITE -> R.string.param_nitrite_short
+                NITRATE -> R.string.param_nitrate_short
+                PH -> R.string.param_ph_short
+                KH -> R.string.param_kh_short
+                GH -> R.string.param_gh_short
+                TEMP -> R.string.param_temp_short
+                SALINITY -> R.string.param_salinity_short
+                CALCIUM -> R.string.param_calcium_short
+                ALKALINITY -> R.string.param_alkalinity_short
+                MAGNESIUM -> R.string.param_magnesium_short
+            }
+
+    @get:StringRes
+    val fullNameRes: Int
+        get() =
+            when (this) {
+                AMMONIA -> R.string.param_ammonia_full
+                NITRITE -> R.string.param_nitrite_full
+                NITRATE -> R.string.param_nitrate_full
+                PH -> R.string.param_ph_full
+                KH -> R.string.param_kh_full
+                GH -> R.string.param_gh_full
+                TEMP -> R.string.param_temp_full
+                SALINITY -> R.string.param_salinity_full
+                CALCIUM -> R.string.param_calcium_full
+                ALKALINITY -> R.string.param_alkalinity_full
+                MAGNESIUM -> R.string.param_magnesium_full
+            }
 }
 
 @Serializable
@@ -155,6 +217,16 @@ enum class ParameterStatus {
     OPTIMAL,
     CAUTION,
     DANGER,
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                OPTIMAL -> R.string.status_optimal
+                CAUTION -> R.string.status_caution
+                DANGER -> R.string.status_danger
+            }
 }
 
 @Serializable
@@ -164,6 +236,18 @@ enum class NitrogenCycleStage(val displayName: String, val progressPercent: Int)
     NITRITE_SPIKE("Nitrite Spike", 55),
     NITRATE_BUILDING("Nitrate Rising", 80),
     CYCLED("Fully Cycled", 100),
+    ;
+
+    @get:StringRes
+    val displayNameRes: Int
+        get() =
+            when (this) {
+                NOT_STARTED -> R.string.cycle_not_started
+                AMMONIA_SPIKE -> R.string.cycle_ammonia_spike
+                NITRITE_SPIKE -> R.string.cycle_nitrite_spike
+                NITRATE_BUILDING -> R.string.cycle_nitrate_building
+                CYCLED -> R.string.cycle_cycled
+            }
 }
 
 @Serializable
@@ -173,6 +257,18 @@ enum class MaintenanceTaskType(val displayName: String) {
     GLASS_CLEAN("Glass & Algae"),
     DOSING_REFILL("Dosing Refill"),
     SUBSTRATE_VAC("Substrate Vac"),
+    ;
+
+    @get:StringRes
+    val displayNameRes: Int
+        get() =
+            when (this) {
+                WATER_CHANGE -> R.string.task_type_water_change
+                FILTER_RINSE -> R.string.task_type_filter_rinse
+                GLASS_CLEAN -> R.string.task_type_glass_clean
+                DOSING_REFILL -> R.string.task_type_dosing_refill
+                SUBSTRATE_VAC -> R.string.task_type_substrate_vac
+            }
 }
 
 @Serializable
@@ -180,6 +276,16 @@ enum class WaterType(val displayName: String) {
     FRESHWATER("Freshwater"),
     MARINE("Marine / Reef"),
     BRACKISH("Brackish"),
+    ;
+
+    @get:StringRes
+    val displayNameRes: Int
+        get() =
+            when (this) {
+                FRESHWATER -> R.string.water_type_freshwater
+                MARINE -> R.string.water_type_marine
+                BRACKISH -> R.string.water_type_brackish
+            }
 }
 
 @Serializable
@@ -187,6 +293,16 @@ enum class Temperament(val displayName: String) {
     PEACEFUL("Peaceful"),
     SEMI_AGGRESSIVE("Semi-Aggressive"),
     AGGRESSIVE("Aggressive"),
+    ;
+
+    @get:StringRes
+    val displayNameRes: Int
+        get() =
+            when (this) {
+                PEACEFUL -> R.string.temperament_peaceful
+                SEMI_AGGRESSIVE -> R.string.temperament_semi_aggressive
+                AGGRESSIVE -> R.string.temperament_aggressive
+            }
 }
 
 @Serializable
@@ -194,6 +310,16 @@ enum class CareLevel(val displayName: String) {
     BEGINNER("Beginner"),
     INTERMEDIATE("Intermediate"),
     ADVANCED("Advanced"),
+    ;
+
+    @get:StringRes
+    val displayNameRes: Int
+        get() =
+            when (this) {
+                BEGINNER -> R.string.care_level_beginner
+                INTERMEDIATE -> R.string.care_level_intermediate
+                ADVANCED -> R.string.care_level_advanced
+            }
 }
 
 @Serializable
@@ -201,6 +327,16 @@ enum class DosingMethod(val displayName: String) {
     ESTIMATIVE_INDEX("Planted EI (Weekly)"),
     PPS_PRO("Planted PPS-Pro (Daily)"),
     REEF_TWO_PART("Reef Two-Part (Ca/Alk/Mg)"),
+    ;
+
+    @get:StringRes
+    val displayNameRes: Int
+        get() =
+            when (this) {
+                ESTIMATIVE_INDEX -> R.string.dosing_method_ei
+                PPS_PRO -> R.string.dosing_method_pps_pro
+                REEF_TWO_PART -> R.string.dosing_method_reef_two_part
+            }
 }
 
 @Serializable
@@ -208,6 +344,16 @@ enum class ThemeMode {
     SYSTEM,
     LIGHT,
     DARK,
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                SYSTEM -> R.string.theme_system
+                LIGHT -> R.string.theme_light
+                DARK -> R.string.theme_dark
+            }
 }
 
 @Serializable

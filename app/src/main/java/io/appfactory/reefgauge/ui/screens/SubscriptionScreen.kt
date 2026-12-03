@@ -1,5 +1,6 @@
 package io.appfactory.reefgauge.ui.screens
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -46,26 +47,51 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.reefgauge.R
 import io.appfactory.reefgauge.platform.AppTier
 import io.appfactory.reefgauge.platform.DistributionInfo
 import io.appfactory.reefgauge.ui.theme.MonoMetricSmall
 
 private enum class BillingPlanOption(
-    val title: String,
-    val price: String,
-    val subtitle: String,
-    val badge: String?,
+    @StringRes val titleRes: Int,
+    @StringRes val priceRes: Int,
+    @StringRes val subtitleRes: Int,
+    @StringRes val badgeRes: Int?,
     val tag: String,
 ) {
-    MONTHLY("Monthly", "$2.99 / mo", "Flexible month-to-month access", null, "plan_card_monthly"),
-    YEARLY("Yearly", "$19.99 / yr", "Best value for multi-tank keepers", "Save 44%", "plan_card_yearly"),
-    LIFETIME("Lifetime", "$39.99 once", "One-time purchase, zero recurring fees", "Forever", "plan_card_lifetime"),
+    MONTHLY(
+        R.string.sub_plan_monthly_title,
+        R.string.sub_plan_monthly_price,
+        R.string.sub_plan_monthly_subtitle,
+        null,
+        "plan_card_monthly",
+    ),
+    YEARLY(
+        R.string.sub_plan_yearly_title,
+        R.string.sub_plan_yearly_price,
+        R.string.sub_plan_yearly_subtitle,
+        R.string.sub_plan_yearly_badge,
+        "plan_card_yearly",
+    ),
+    LIFETIME(
+        R.string.sub_plan_lifetime_title,
+        R.string.sub_plan_lifetime_price,
+        R.string.sub_plan_lifetime_subtitle,
+        R.string.sub_plan_lifetime_badge,
+        "plan_card_lifetime",
+    ),
 }
 
-private data class FeatureComparisonRow(val feature: String, val freeLabel: String, val proLabel: String)
+private data class FeatureComparisonRow(
+    val feature: String,
+    val freeLabel: String,
+    val proLabel: String,
+    val isProIncluded: Boolean = false,
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -97,10 +123,19 @@ fun SubscriptionScreen(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
-                title = { Text("ReefGauge Plans", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                title = {
+                    Text(
+                        text = stringResource(R.string.sub_screen_title),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.testTag("subscription_back_button")) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.action_back),
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
@@ -133,9 +168,13 @@ fun SubscriptionScreen(
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    TextButton(onClick = onOpenTermsOfService) { Text("Terms of Service", maxLines = 1) }
+                    TextButton(onClick = onOpenTermsOfService) {
+                        Text(stringResource(R.string.legal_terms_title), maxLines = 1)
+                    }
                     Text("·", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    TextButton(onClick = onOpenPrivacyPolicy) { Text("Privacy Policy", maxLines = 1) }
+                    TextButton(onClick = onOpenPrivacyPolicy) {
+                        Text(stringResource(R.string.legal_privacy_title), maxLines = 1)
+                    }
                 }
             }
         }
@@ -172,7 +211,7 @@ private fun CurrentPlanHeroCard(currentTier: AppTier) {
                         if (isPro) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary,
                     )
                     Text(
-                        text = if (isPro) "ReefGauge Pro Active" else "ReefGauge Free",
+                        text = stringResource(if (isPro) R.string.sub_hero_pro else R.string.sub_hero_free),
                         style = MaterialTheme.typography.titleLarge,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -189,7 +228,7 @@ private fun CurrentPlanHeroCard(currentTier: AppTier) {
                     color = MaterialTheme.colorScheme.surface.copy(alpha = 0.8f),
                 ) {
                     Text(
-                        text = if (isPro) "PRO" else "FREE",
+                        text = stringResource(if (isPro) R.string.settings_tier_pro else R.string.settings_tier_free),
                         style = MonoMetricSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary,
@@ -198,14 +237,7 @@ private fun CurrentPlanHeroCard(currentTier: AppTier) {
                 }
             }
             Text(
-                text =
-                if (isPro) {
-                    "All multi-tank management, dosing schedules, NH3/CO2 calculators, compatibility matrix, " +
-                        "and AI Chemistry Advisor features are unlocked."
-                } else {
-                    "Your core water logbook, colorimetric safe-zone gauge, nitrogen-cycle tracker, and 84+ " +
-                        "species care cards are free forever with zero ads."
-                },
+                text = stringResource(if (isPro) R.string.sub_hero_pro_desc else R.string.sub_hero_free_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color =
                 if (isPro) {
@@ -221,7 +253,7 @@ private fun CurrentPlanHeroCard(currentTier: AppTier) {
 @Composable
 private fun PlanSelectorSection(selectedPlan: BillingPlanOption, onSelectPlan: (BillingPlanOption) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Pro Plan Options", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.sub_options_title), style = MaterialTheme.typography.titleMedium)
         BillingPlanOption.entries.forEach { option ->
             PlanOptionCard(option = option, isSelected = option == selectedPlan, onSelect = { onSelectPlan(option) })
         }
@@ -263,14 +295,14 @@ private fun PlanOptionCard(option: BillingPlanOption, isSelected: Boolean, onSel
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Text(option.title, style = MaterialTheme.typography.titleMedium, maxLines = 1)
-                    option.badge?.let { badge ->
+                    Text(stringResource(option.titleRes), style = MaterialTheme.typography.titleMedium, maxLines = 1)
+                    option.badgeRes?.let { badgeRes ->
                         Surface(
                             shape = MaterialTheme.shapes.small,
                             color = MaterialTheme.colorScheme.secondaryContainer,
                         ) {
                             Text(
-                                text = badge,
+                                text = stringResource(badgeRes),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
@@ -280,7 +312,7 @@ private fun PlanOptionCard(option: BillingPlanOption, isSelected: Boolean, onSel
                     }
                 }
                 Text(
-                    text = option.subtitle,
+                    text = stringResource(option.subtitleRes),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,
@@ -288,7 +320,7 @@ private fun PlanOptionCard(option: BillingPlanOption, isSelected: Boolean, onSel
                 )
             }
             Text(
-                text = option.price,
+                text = stringResource(option.priceRes),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.primary,
                 maxLines = 1,
@@ -318,15 +350,13 @@ private fun PlanActionCard(
                     modifier = Modifier.fillMaxWidth().testTag("sub_unlock_pro_button"),
                 ) {
                     Text(
-                        text = "Try ReefGauge Pro Free (${selectedPlan.title})",
+                        text = stringResource(R.string.sub_try_pro_format, stringResource(selectedPlan.titleRes)),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
                 Text(
-                    text =
-                    "Pro Preview unlocks every Pro tool immediately on this device with no charge until " +
-                        "Google Play Billing launches.",
+                    text = stringResource(R.string.sub_preview_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -335,7 +365,7 @@ private fun PlanActionCard(
                     onClick = onSwitchFree,
                     modifier = Modifier.fillMaxWidth().testTag("sub_switch_free_button"),
                 ) {
-                    Text("Switch to Free Plan", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.sub_switch_free), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
 
@@ -346,7 +376,7 @@ private fun PlanActionCard(
                 ) {
                     Icon(Icons.Filled.Restore, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Restore", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.action_restore), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 if (!DistributionInfo.IS_FOSS) {
                     OutlinedButton(
@@ -359,7 +389,7 @@ private fun PlanActionCard(
                             modifier = Modifier.size(18.dp),
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Play Store", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(stringResource(R.string.sub_play_store), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }
@@ -377,16 +407,20 @@ private fun FeatureComparisonCard(isCloudSupported: Boolean) {
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("Free vs. Pro", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(0.52f))
                 Text(
-                    text = "Free",
+                    stringResource(R.string.sub_compare_header),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(0.52f),
+                )
+                Text(
+                    text = stringResource(R.string.sub_col_free),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(0.22f),
                     maxLines = 1,
                 )
                 Text(
-                    text = "Pro",
+                    text = stringResource(R.string.sub_col_pro),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.weight(0.26f),
@@ -423,7 +457,7 @@ private fun ComparisonRowItem(item: FeatureComparisonRow) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            if (item.proLabel == "Included" || item.proLabel == "Unlimited") {
+            if (item.isProIncluded) {
                 Icon(
                     Icons.Filled.Check,
                     contentDescription = null,
@@ -442,17 +476,36 @@ private fun ComparisonRowItem(item: FeatureComparisonRow) {
     }
 }
 
-private fun rememberComparisonRows(isCloudSupported: Boolean): List<FeatureComparisonRow> = buildList {
-    add(FeatureComparisonRow("11-Parameter Water Logbook", "Unlimited", "Unlimited"))
-    add(FeatureComparisonRow("Safe-Zone Gauge & Trend Charts", "Included", "Included"))
-    add(FeatureComparisonRow("Nitrogen Cycle & Volume Calc", "Included", "Included"))
-    add(FeatureComparisonRow("84+ Freshwater & Marine Species", "Included", "Included"))
-    add(FeatureComparisonRow("Multi-Tank Profiles", "1 Tank", "Unlimited"))
-    add(FeatureComparisonRow("EI / PPS-Pro & Reef 2-Part Dosing", "—", "Included"))
-    add(FeatureComparisonRow("Free-NH3 & CO2 Drop-Checker", "—", "Included"))
-    add(FeatureComparisonRow("Livestock Compatibility Matrix", "—", "Included"))
-    add(FeatureComparisonRow("AI Advisor & PDF/CSV Export", "—", "Included"))
-    if (isCloudSupported) {
-        add(FeatureComparisonRow("Optional Cloud Backup Sync", "Included", "Included"))
+@Composable
+private fun rememberComparisonRows(isCloudSupported: Boolean): List<FeatureComparisonRow> {
+    val included = stringResource(R.string.sub_val_included)
+    val unlimited = stringResource(R.string.sub_val_unlimited)
+    return buildList {
+        add(FeatureComparisonRow(stringResource(R.string.sub_feat_logbook), unlimited, unlimited, isProIncluded = true))
+        add(FeatureComparisonRow(stringResource(R.string.sub_feat_gauge), included, included, isProIncluded = true))
+        add(FeatureComparisonRow(stringResource(R.string.sub_feat_cycle_vol), included, included, isProIncluded = true))
+        add(FeatureComparisonRow(stringResource(R.string.sub_feat_species), included, included, isProIncluded = true))
+        add(
+            FeatureComparisonRow(
+                stringResource(R.string.sub_feat_multitank),
+                stringResource(R.string.sub_val_one_tank),
+                unlimited,
+                isProIncluded = true,
+            ),
+        )
+        add(FeatureComparisonRow(stringResource(R.string.sub_feat_dosing), "—", included, isProIncluded = true))
+        add(FeatureComparisonRow(stringResource(R.string.sub_feat_nh3_co2), "—", included, isProIncluded = true))
+        add(FeatureComparisonRow(stringResource(R.string.sub_feat_compat), "—", included, isProIncluded = true))
+        add(
+            FeatureComparisonRow(
+                stringResource(R.string.sub_feat_advisor_export),
+                "—",
+                included,
+                isProIncluded = true,
+            ),
+        )
+        if (isCloudSupported) {
+            add(FeatureComparisonRow(stringResource(R.string.sub_feat_cloud), included, included, isProIncluded = true))
+        }
     }
 }

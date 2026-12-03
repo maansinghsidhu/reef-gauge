@@ -58,13 +58,17 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import io.appfactory.reefgauge.R
 import io.appfactory.reefgauge.ui.theme.KelpEmerald
 import io.appfactory.reefgauge.ui.theme.ReefCyanBright
 
@@ -132,6 +136,7 @@ fun AuthScreen(
             },
             onSubmitEmail = {
                 submitAuthCredentials(
+                    context = context,
                     email = email,
                     password = password,
                     displayName = displayName,
@@ -161,6 +166,7 @@ fun AuthScreen(
 
 @Suppress("LongParameterList")
 private fun submitAuthCredentials(
+    context: Context,
     email: String,
     password: String,
     displayName: String,
@@ -171,7 +177,7 @@ private fun submitAuthCredentials(
     onEmailSignIn: (String, String) -> Unit,
 ) {
     val cleanEmail = email.trim()
-    val validation = validateAuthInputs(cleanEmail, password, isCreateAccount)
+    val validation = validateAuthInputs(context, cleanEmail, password, isCreateAccount)
     if (validation != null) {
         onValidationError(validation)
     } else {
@@ -241,7 +247,7 @@ private fun AuthScreenBody(
             enabled = !isBusy,
             modifier = Modifier.fillMaxWidth().testTag("auth_not_now_button"),
         ) {
-            Text("Not Now — Continue Offline", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.auth_not_now), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -260,11 +266,11 @@ private fun GoogleSignInButton(isBusy: Boolean, onClick: () -> Unit) {
                 color = MaterialTheme.colorScheme.onPrimary,
             )
             Spacer(modifier = Modifier.width(10.dp))
-            Text("Connecting…", maxLines = 1)
+            Text(stringResource(R.string.auth_connecting), maxLines = 1)
         } else {
             Icon(Icons.Filled.AccountCircle, contentDescription = null)
             Spacer(modifier = Modifier.width(10.dp))
-            Text("Continue with Google", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.auth_continue_google), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -277,13 +283,13 @@ private fun AuthTopActionRow(onContinueOffline: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(onClick = onContinueOffline) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back to Settings")
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back_to_settings))
         }
         TextButton(
             onClick = onContinueOffline,
             modifier = Modifier.testTag("auth_continue_offline"),
         ) {
-            Text("Continue Offline", maxLines = 1)
+            Text(stringResource(R.string.auth_continue_offline), maxLines = 1)
         }
     }
 }
@@ -301,13 +307,11 @@ private fun ReefGaugeAuthHero() {
         ) {
             AbyssalHeroEmblemBanner()
             Text(
-                text = "Back up your tanks & water logs",
+                text = stringResource(R.string.auth_hero_title),
                 style = MaterialTheme.typography.headlineSmall,
             )
             Text(
-                text =
-                "Signing in is completely optional. Keep your aquarium history synced across devices " +
-                    "or continue offline anytime.",
+                text = stringResource(R.string.auth_hero_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -317,6 +321,7 @@ private fun ReefGaugeAuthHero() {
 
 @Composable
 private fun AbyssalHeroEmblemBanner() {
+    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     Box(
         modifier =
         Modifier
@@ -332,26 +337,27 @@ private fun AbyssalHeroEmblemBanner() {
         contentAlignment = Alignment.Center,
     ) {
         Canvas(modifier = Modifier.matchParentSize()) {
-            val center = Offset(size.width * 0.22f, size.height * 0.52f)
+            fun xPos(fraction: Float): Float = if (isRtl) size.width * (1f - fraction) else size.width * fraction
+            val center = Offset(xPos(0.22f), size.height * 0.52f)
             drawCircle(color = ReefCyanBright.copy(alpha = 0.22f), radius = 34.dp.toPx(), center = center)
             drawCircle(color = ReefCyanBright, radius = 22.dp.toPx(), center = center, style = Stroke(3.dp.toPx()))
             drawCircle(color = KelpEmerald, radius = 9.dp.toPx(), center = center)
             val wave = Path().apply {
-                moveTo(0f, size.height * 0.78f)
+                moveTo(xPos(0f), size.height * 0.78f)
                 cubicTo(
-                    size.width * 0.30f,
+                    xPos(0.30f),
                     size.height * 0.56f,
-                    size.width * 0.65f,
+                    xPos(0.65f),
                     size.height * 0.94f,
-                    size.width,
+                    xPos(1f),
                     size.height * 0.64f,
                 )
             }
             drawPath(wave, ReefCyanBright.copy(alpha = 0.72f), style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round))
             listOf(
-                Offset(size.width * 0.68f, size.height * 0.28f) to 5.dp.toPx(),
-                Offset(size.width * 0.78f, size.height * 0.45f) to 3.5.dp.toPx(),
-                Offset(size.width * 0.85f, size.height * 0.24f) to 4.dp.toPx(),
+                Offset(xPos(0.68f), size.height * 0.28f) to 5.dp.toPx(),
+                Offset(xPos(0.78f), size.height * 0.45f) to 3.5.dp.toPx(),
+                Offset(xPos(0.85f), size.height * 0.24f) to 4.dp.toPx(),
             ).forEach { (pos, radius) ->
                 drawCircle(color = Color.White.copy(alpha = 0.45f), radius = radius, center = pos)
             }
@@ -370,14 +376,14 @@ private fun AbyssalHeroEmblemBanner() {
             Spacer(modifier = Modifier.width(10.dp))
             Column {
                 Text(
-                    text = "ReefGauge Cloud",
+                    text = stringResource(R.string.auth_banner_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = Color.White,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "Optional Tank Sync",
+                    text = stringResource(R.string.auth_banner_subtitle),
                     style = MaterialTheme.typography.labelMedium,
                     color = Color(0xFFCFFAFE),
                     maxLines = 2,
@@ -397,7 +403,7 @@ private fun AuthDividerRow() {
     ) {
         HorizontalDivider(modifier = Modifier.weight(1f))
         Text(
-            text = "or use email",
+            text = stringResource(R.string.auth_or_email),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -432,7 +438,7 @@ private fun EmailAuthCard(
                 OutlinedTextField(
                     value = displayName,
                     onValueChange = onDisplayNameChange,
-                    label = { Text("Display Name (optional)") },
+                    label = { Text(stringResource(R.string.auth_display_name_optional)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
                     modifier = Modifier.fillMaxWidth().testTag("auth_name_input"),
@@ -441,7 +447,7 @@ private fun EmailAuthCard(
             OutlinedTextField(
                 value = email,
                 onValueChange = onEmailChange,
-                label = { Text("Email Address") },
+                label = { Text(stringResource(R.string.auth_email_address)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
                 modifier = Modifier.fillMaxWidth().testTag("auth_email_input"),
@@ -456,7 +462,7 @@ private fun EmailAuthCard(
             if (!isCreateAccount) {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                     TextButton(onClick = onForgotPassword, modifier = Modifier.testTag("auth_forgot_password")) {
-                        Text("Forgot Password?", maxLines = 1)
+                        Text(stringResource(R.string.auth_forgot_password), maxLines = 1)
                     }
                 }
             }
@@ -466,7 +472,10 @@ private fun EmailAuthCard(
                 modifier = Modifier.fillMaxWidth().testTag("auth_submit_button"),
             ) {
                 Text(
-                    text = if (isCreateAccount) "Create Cloud Account" else "Sign In with Email",
+                    text =
+                    stringResource(
+                        if (isCreateAccount) R.string.auth_create_cloud_account else R.string.auth_sign_in_email,
+                    ),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -485,13 +494,15 @@ private fun AuthModeSegmentedRow(isCreateAccount: Boolean, onModeChange: (Boolea
             selected = !isCreateAccount,
             onClick = { onModeChange(false) },
             modifier = Modifier.testTag("auth_mode_signin"),
-            text = { Text("Sign In", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            text = { Text(stringResource(R.string.auth_tab_sign_in), maxLines = 1, overflow = TextOverflow.Ellipsis) },
         )
         Tab(
             selected = isCreateAccount,
             onClick = { onModeChange(true) },
             modifier = Modifier.testTag("auth_mode_signup"),
-            text = { Text("Create Account", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            text = {
+                Text(stringResource(R.string.auth_tab_create_account), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            },
         )
     }
 }
@@ -507,14 +518,15 @@ private fun PasswordInputField(
     OutlinedTextField(
         value = password,
         onValueChange = onPasswordChange,
-        label = { Text("Password") },
+        label = { Text(stringResource(R.string.auth_password)) },
         singleLine = true,
         visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
         trailingIcon = {
             IconButton(onClick = onTogglePasswordVisible, modifier = Modifier.testTag("auth_toggle_password")) {
                 Icon(
                     imageVector = if (passwordVisible) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
-                    contentDescription = if (passwordVisible) "Hide password" else "Show password",
+                    contentDescription =
+                    stringResource(if (passwordVisible) R.string.cd_hide_password else R.string.cd_show_password),
                 )
             }
         },
@@ -552,16 +564,17 @@ private fun AuthFeedbackBanner(message: String, isError: Boolean, tag: String) {
 
 @Composable
 private fun ForgotPasswordDialog(initialEmail: String, onDismiss: () -> Unit, onSendReset: (String) -> Unit) {
+    val context = LocalContext.current
     var resetEmail by rememberSaveable { mutableStateOf(initialEmail) }
     var localError by rememberSaveable { mutableStateOf<String?>(null) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Reset Password") },
+        title = { Text(stringResource(R.string.auth_reset_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "Enter your account email and we will send a password reset link.",
+                    text = stringResource(R.string.auth_reset_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -571,7 +584,7 @@ private fun ForgotPasswordDialog(initialEmail: String, onDismiss: () -> Unit, on
                         resetEmail = it
                         localError = null
                     },
-                    label = { Text("Email Address") },
+                    label = { Text(stringResource(R.string.auth_email_address)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                     modifier = Modifier.fillMaxWidth().testTag("forgot_password_email_input"),
@@ -586,27 +599,28 @@ private fun ForgotPasswordDialog(initialEmail: String, onDismiss: () -> Unit, on
                 onClick = {
                     val clean = resetEmail.trim()
                     if (!AUTH_EMAIL_REGEX.matches(clean)) {
-                        localError = "Please enter a valid email address."
+                        localError = context.getString(R.string.auth_error_invalid_email)
                     } else {
                         onSendReset(clean)
                     }
                 },
                 modifier = Modifier.testTag("forgot_password_send_button"),
             ) {
-                Text("Send Reset Link")
+                Text(stringResource(R.string.auth_send_reset_link))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
 
-private fun validateAuthInputs(email: String, password: String, isCreateAccount: Boolean): String? = when {
-    !AUTH_EMAIL_REGEX.matches(email) -> "Please enter a valid email address."
-    password.isBlank() -> "Please enter your password."
-    isCreateAccount && password.length < 6 -> "Password must be at least 6 characters."
-    else -> null
-}
+private fun validateAuthInputs(context: Context, email: String, password: String, isCreateAccount: Boolean): String? =
+    when {
+        !AUTH_EMAIL_REGEX.matches(email) -> context.getString(R.string.auth_error_invalid_email)
+        password.isBlank() -> context.getString(R.string.auth_error_empty_password)
+        isCreateAccount && password.length < 6 -> context.getString(R.string.auth_error_short_password)
+        else -> null
+    }
 
 private val AUTH_EMAIL_REGEX = Regex("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")

@@ -1,0 +1,21 @@
+ReefGauge est le carnet hors ligne de paramètres d'eau, moniteur de cycle de l'azote et calculateur de dosage conçu pour les aquariophiles marins, récifaux, plantés et d'eau douce. Profitez d'un démarrage instantané sans inscription imposée ni télémétrie.
+
+### 🌊 Fonctions principales (Offre Free - 100% hors ligne et sans pub)
+• **Démarrage hors ligne instantané** : Zéro compte obligatoire et zéro télémétrie. Vos données restent privées dans une base Room locale.
+• **Jauges colorimétriques de zone sûre** : Suivez Ammoniaque (NH3), Nitrite (NO2), Nitrate (NO3), pH, KH, GH, Température, Salinité (SG), Calcium (Ca), Alcalinité (Alk) et Magnésium (Mg).
+• **Suivi du cycle de l'azote** : Progression visuelle étape par étape avec rappels de changement d'eau et d'entretien du filtre.
+• **Calculateur de volume et changement d'eau** : Volume net (litres/gallons) tenant compte du sol et des roches.
+• **Base d'espèces** : Plus de 84 fiches eau douce et marine avec plages de température, pH et difficulté.
+• **Sauvegarde et restauration locale** : Export et import JSON directement sur votre appareil.
+
+### ⚡ Fonctions Pro (Bascule Free ↔ Aperçu Pro dans Réglages)
+• **Tableau de bord multi-bacs** : Gérez un nombre illimité d'aquariums marins, plantés, cichlidés ou crevettes.
+• **Calculateurs de dosage avancés** : Programmes EI/PPS-Pro pour bacs plantés et Two-Part (Ca, Alk, Mg) pour récifal.
+• **Chimie avancée** : Ammoniaque libre toxique (NH3) et calculateur Drop-Checker CO2.
+• **Matrice de compatibilité** : Évitez les conflits de population ou de paramètres entre espèces.
+• **Conseiller IA aquariophile** : Firebase AI Logic (Gemini) sur Google Play ou moteur heuristique hors ligne en FOSS.
+• **Rapports imprimables** : Exportez des synthèses PDF et des journaux CSV localement.
+
+### 🔒 Confidentialité et double variante
+• **Zéro suivi cloud** : Stockage local Room avec synchronisation cloud optionnelle sur Google Play.
+• **Variantes FOSS & Play** : La version FOSS est 100% open source sans traceurs ni Firebase. La version Play propose la connexion Google optionnelle avec suppression de compte.

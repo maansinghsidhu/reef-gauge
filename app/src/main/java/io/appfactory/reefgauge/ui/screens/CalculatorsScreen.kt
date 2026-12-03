@@ -29,9 +29,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.reefgauge.R
 import io.appfactory.reefgauge.domain.engine.AquariumChemistryEngine
 import io.appfactory.reefgauge.domain.engine.DosingCalculatorEngine
 import io.appfactory.reefgauge.domain.model.DosingMethod
@@ -55,7 +57,12 @@ fun CalculatorsScreen(
     modifier: Modifier = Modifier,
 ) {
     var selectedTab by rememberSaveable(initialTab) { mutableIntStateOf(initialTab) }
-    val tabs = listOf("Cycle", "Volume", "Dosing")
+    val tabs =
+        listOf(
+            stringResource(R.string.calc_tab_cycle),
+            stringResource(R.string.calc_tab_volume),
+            stringResource(R.string.calc_tab_dosing),
+        )
 
     Column(modifier = modifier.fillMaxSize().testTag("calculators_screen")) {
         TabRow(selectedTabIndex = selectedTab) {
@@ -101,10 +108,8 @@ fun CalculatorsScreen(
                     } else {
                         item(key = "dosing_pro_gate") {
                             ProFeatureGateCard(
-                                title = "Pro Dosing & Advanced Chemistry",
-                                description =
-                                "Unlock Planted EI / PPS-Pro fertilizer schedules, Reef Two-Part " +
-                                    "Ca/Alk/Mg dosing, Toxic Free-Ammonia (NH3), and CO2 Drop-Checker calculators.",
+                                title = stringResource(R.string.calc_dosing_gate_title),
+                                description = stringResource(R.string.calc_dosing_gate_desc),
                                 onEnableProPreview = onEnableProPreview,
                             )
                         }
@@ -132,13 +137,13 @@ private fun NitrogenCyclePanel(assessment: NitrogenCycleAssessment?) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(
-                    text = "Nitrogen Cycle Tracker",
+                    text = stringResource(R.string.calc_cycle_title),
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.weight(1f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                StatusPill(label = assessment.stage.displayName, status = status)
+                StatusPill(label = stringResource(assessment.stage.displayNameRes), status = status)
             }
             NitrogenCycleGraph(stage = assessment.stage)
             LinearProgressIndicator(
@@ -153,20 +158,20 @@ private fun NitrogenCyclePanel(assessment: NitrogenCycleAssessment?) {
             )
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 MetricChipBox(
-                    label = "NH3",
-                    value = "${assessment.latestAmmonia} ppm",
+                    label = stringResource(R.string.param_ammonia_short),
+                    value = stringResource(R.string.calc_ppm_format, assessment.latestAmmonia.toString()),
                     accent = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.weight(1f),
                 )
                 MetricChipBox(
-                    label = "NO2",
-                    value = "${assessment.latestNitrite} ppm",
+                    label = stringResource(R.string.param_nitrite_short),
+                    value = stringResource(R.string.calc_ppm_format, assessment.latestNitrite.toString()),
                     accent = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.weight(1f),
                 )
                 MetricChipBox(
-                    label = "NO3",
-                    value = "${assessment.latestNitrate} ppm",
+                    label = stringResource(R.string.param_nitrate_short),
+                    value = stringResource(R.string.calc_ppm_format, assessment.latestNitrate.toString()),
                     accent = MaterialTheme.colorScheme.secondary,
                     modifier = Modifier.weight(1f),
                 )
@@ -174,9 +179,9 @@ private fun NitrogenCyclePanel(assessment: NitrogenCycleAssessment?) {
             Text(
                 text =
                 if (assessment.estimatedDaysRemaining == 0) {
-                    "Cycle complete — ready for steady stocking."
+                    stringResource(R.string.calc_cycle_complete)
                 } else {
-                    "Estimated ~${assessment.estimatedDaysRemaining} days remaining."
+                    stringResource(R.string.calc_cycle_days_remaining_format, assessment.estimatedDaysRemaining)
                 },
                 style = MonoMetricSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -215,7 +220,7 @@ private fun TankVolumeCalculatorPanel() {
         shape = MaterialTheme.shapes.large,
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("Tank Volume & Water-Change Calculator", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.calc_volume_title), style = MaterialTheme.typography.titleLarge)
             Row(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -224,7 +229,7 @@ private fun TankVolumeCalculatorPanel() {
                     FilterChip(
                         selected = option == shape,
                         onClick = { shapeName = option.name },
-                        label = { Text(option.displayName, maxLines = 1) },
+                        label = { Text(stringResource(option.displayNameRes), maxLines = 1) },
                     )
                 }
             }
@@ -255,23 +260,28 @@ private fun TankVolumeCalculatorPanel() {
 private fun VolumeResultSummary(result: io.appfactory.reefgauge.domain.model.TankVolumeResult, wcPct: String) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         MetricChipBox(
-            label = "Net Water (L)",
-            value = "${result.netWaterLiters} L",
+            label = stringResource(R.string.calc_net_water_l),
+            value = stringResource(R.string.unit_liters_format, result.netWaterLiters.toString()),
             accent = MaterialTheme.colorScheme.primary,
             modifier = Modifier.weight(1f).testTag("volume_result_liters"),
         )
         MetricChipBox(
-            label = "US Gallons",
-            value = "${result.netUsGallons} gal",
+            label = stringResource(R.string.calc_us_gallons),
+            value = stringResource(R.string.unit_gallons_format, result.netUsGallons.toString()),
             accent = MaterialTheme.colorScheme.secondary,
             modifier = Modifier.weight(1f),
         )
     }
     Text(
         text =
-        "Gross: ${result.grossLiters} L · Substrate displaced: ${result.substrateLiters} L · " +
-            "Water change (${wcPct.ifBlank { "0" }}%): ${result.waterChangeLiters} L " +
-            "(${result.waterChangeUsGallons} gal)",
+        stringResource(
+            R.string.calc_volume_summary_format,
+            result.grossLiters.toString(),
+            result.substrateLiters.toString(),
+            wcPct.ifBlank { "0" },
+            result.waterChangeLiters.toString(),
+            result.waterChangeUsGallons.toString(),
+        ),
         style = MonoMetricSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -297,14 +307,16 @@ private fun VolumeDimensionFields(
 ) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         NumericField(
-            label = if (shape == TankShape.CYLINDER) "Diameter (cm)" else "Length (cm)",
+            label = stringResource(
+                if (shape == TankShape.CYLINDER) R.string.calc_diameter_cm else R.string.calc_length_cm,
+            ),
             value = lengthCm,
             onValueChange = onLengthChange,
             modifier = Modifier.weight(1f).testTag("input_length_cm"),
         )
         if (shape != TankShape.CYLINDER) {
             NumericField(
-                label = "Width (cm)",
+                label = stringResource(R.string.calc_width_cm),
                 value = widthCm,
                 onValueChange = onWidthChange,
                 modifier = Modifier.weight(1f).testTag("input_width_cm"),
@@ -313,25 +325,25 @@ private fun VolumeDimensionFields(
     }
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         NumericField(
-            label = "Height (cm)",
+            label = stringResource(R.string.calc_height_cm),
             value = heightCm,
             onValueChange = onHeightChange,
             modifier = Modifier.weight(1f).testTag("input_height_cm"),
         )
         if (shape == TankShape.BOWFRONT) {
-            NumericField("Bow (cm)", bowDepthCm, onBowChange, Modifier.weight(1f))
+            NumericField(stringResource(R.string.calc_bow_cm), bowDepthCm, onBowChange, Modifier.weight(1f))
         }
     }
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         NumericField(
-            label = "Substrate (cm)",
+            label = stringResource(R.string.calc_substrate_cm),
             value = substrateCm,
             onValueChange = onSubstrateChange,
             modifier = Modifier.weight(1f).testTag("input_substrate_cm"),
         )
-        NumericField("Hardscape %", hardscapePct, onHardscapeChange, Modifier.weight(1f))
+        NumericField(stringResource(R.string.calc_hardscape_pct), hardscapePct, onHardscapeChange, Modifier.weight(1f))
     }
-    NumericField("Water Change %", wcPct, onWcChange, Modifier.fillMaxWidth())
+    NumericField(stringResource(R.string.calc_water_change_pct), wcPct, onWcChange, Modifier.fillMaxWidth())
 }
 
 @Composable
@@ -371,10 +383,10 @@ private fun DosingAndAdvancedChemistryPanel(defaultVolumeLiters: Double) {
             shape = MaterialTheme.shapes.large,
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Fertilizer & Reef Dosing Calculator", style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.calc_dosing_title), style = MaterialTheme.typography.titleLarge)
                 DosingMethodChipRow(selected = method, onSelect = { methodName = it.name })
                 NumericField(
-                    label = "Net Water Volume (L)",
+                    label = stringResource(R.string.calc_net_water_volume_l),
                     value = volumeText,
                     onValueChange = { volumeText = it },
                     modifier = Modifier.fillMaxWidth(),
@@ -420,7 +432,7 @@ private fun DosingMethodChipRow(selected: DosingMethod, onSelect: (DosingMethod)
                 selected = option == selected,
                 onClick = { onSelect(option) },
                 modifier = Modifier.testTag("dosing_method_${option.name}"),
-                label = { Text(option.displayName, maxLines = 1) },
+                label = { Text(stringResource(option.displayNameRes), maxLines = 1) },
             )
         }
     }
@@ -442,16 +454,16 @@ private fun ReefTwoPartFields(
     onTargetMgChange: (String) -> Unit,
 ) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        NumericField("Cur Ca (ppm)", currentCa, onCurrentCaChange, Modifier.weight(1f))
-        NumericField("Tgt Ca (ppm)", targetCa, onTargetCaChange, Modifier.weight(1f))
+        NumericField(stringResource(R.string.calc_cur_ca_ppm), currentCa, onCurrentCaChange, Modifier.weight(1f))
+        NumericField(stringResource(R.string.calc_tgt_ca_ppm), targetCa, onTargetCaChange, Modifier.weight(1f))
     }
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        NumericField("Cur Alk (dKH)", currentAlk, onCurrentAlkChange, Modifier.weight(1f))
-        NumericField("Tgt Alk (dKH)", targetAlk, onTargetAlkChange, Modifier.weight(1f))
+        NumericField(stringResource(R.string.calc_cur_alk_dkh), currentAlk, onCurrentAlkChange, Modifier.weight(1f))
+        NumericField(stringResource(R.string.calc_tgt_alk_dkh), targetAlk, onTargetAlkChange, Modifier.weight(1f))
     }
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        NumericField("Cur Mg (ppm)", currentMg, onCurrentMgChange, Modifier.weight(1f))
-        NumericField("Tgt Mg (ppm)", targetMg, onTargetMgChange, Modifier.weight(1f))
+        NumericField(stringResource(R.string.calc_cur_mg_ppm), currentMg, onCurrentMgChange, Modifier.weight(1f))
+        NumericField(stringResource(R.string.calc_tgt_mg_ppm), targetMg, onTargetMgChange, Modifier.weight(1f))
     }
 }
 
@@ -503,25 +515,25 @@ private fun ToxicAmmoniaAndCo2Card() {
         shape = MaterialTheme.shapes.large,
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Toxic Free-Ammonia (NH3) & CO2 Drop-Checker", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.calc_nh3_co2_title), style = MaterialTheme.typography.titleMedium)
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                NumericField("TAN (ppm)", tanPpm, { tanPpm = it }, Modifier.weight(1f))
-                NumericField("pH", phText, { phText = it }, Modifier.weight(1f))
+                NumericField(stringResource(R.string.calc_tan_ppm), tanPpm, { tanPpm = it }, Modifier.weight(1f))
+                NumericField(stringResource(R.string.calc_ph), phText, { phText = it }, Modifier.weight(1f))
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                NumericField("Temp (°C)", tempText, { tempText = it }, Modifier.weight(1f))
-                NumericField("KH (dKH)", khText, { khText = it }, Modifier.weight(1f))
+                NumericField(stringResource(R.string.calc_temp_c), tempText, { tempText = it }, Modifier.weight(1f))
+                NumericField(stringResource(R.string.calc_kh_dkh), khText, { khText = it }, Modifier.weight(1f))
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 MetricChipBox(
-                    label = "Free NH3 (${nh3.unIonizedFractionPercent}%)",
-                    value = "${nh3.unIonizedNh3Ppm} ppm",
+                    label = stringResource(R.string.calc_free_nh3_format, nh3.unIonizedFractionPercent.toString()),
+                    value = stringResource(R.string.calc_ppm_format, nh3.unIonizedNh3Ppm.toString()),
                     accent = statusColor(nh3.status),
                     modifier = Modifier.weight(1f),
                 )
                 MetricChipBox(
-                    label = "CO2 (${co2.indicatorColor})",
-                    value = "${co2.co2Ppm} ppm",
+                    label = stringResource(R.string.calc_co2_format, co2.indicatorColor),
+                    value = stringResource(R.string.calc_ppm_format, co2.co2Ppm.toString()),
                     accent = statusColor(co2.status),
                     modifier = Modifier.weight(1f).testTag("co2_drop_checker_card"),
                 )

@@ -1,0 +1,21 @@
+ReefGauge; deniz resif tutkunları, bitkili akvaryum hobicileri ve tatlı su akvaristleri için tasarlanmış çevrimdışı su parametresi günlüğü, azot döngüsü izleyicisi ve dozaj hesaplayıcısıdır. Zorunlu giriş, abonelik veya izleme olmadan anında kullanmaya başlayın.
+
+### 🌊 Temel Özellikler (Ücretsiz Plan - %100 Çevrimdışı ve Reklamsız)
+• **Anında Çevrimdışı Başlangıç**: Zorunlu hesap yok, giriş duvarı yok ve telemetri yok. Verileriniz yerel Room veritabanında tamamen gizli kalır.
+• **Renk Skalalı Güvenli Bölge Göstergeleri**: Amonyak (NH3), Nitrit (NO2), Nitrat (NO3), pH, KH, GH, Sıcaklık, Tuzluluk (SG), Kalsiyum (Ca), Alkalinite (Alk) ve Magnezyum (Mg) değerlerini kaydedin.
+• **Azot Döngüsü Takipçisi**: Yeni akvaryumlar için adım adım döngü izleme ve su değişimi / filtre bakım hatırlatıcıları.
+• **Hacim ve Su Değişimi Hesaplayıcı**: Kum ve kaya hacmini düşerek net su hacmini (litre/galon) hesaplar.
+• **Tür Bakım Veritabanı**: Sıcaklık, pH ve bakım zorluğu içeren 84+ tatlı su ve deniz türü kartı.
+• **Yerel Yedekleme ve Geri Yükleme**: Tamamen cihazınızda saklanan güvenli JSON yedeği.
+
+### ⚡ Pro Özellikler (Ayarlar'da Ücretsiz ↔ Pro Önizleme Anahtarı)
+• **Çoklu Tank Paneli**: Özel hedef aralıklarıyla sınırsız resif, bitkili, cichlid ve karides akvaryumu yönetin.
+• **Gelişmiş Dozaj Hesaplayıcılar**: Bitkili EI/PPS-Pro gübreleme ve Resif İki Parça (Ca, Alk, Mg) haftalık programları.
+• **İleri Kimya**: Toksik Serbest Amonyak (NH3) ve CO2 Drop-Checker hesaplayıcıları.
+• **Canlı Uyumluluk Matrisi**: Türler arası agresiflik ve su değeri çatışmalarını önleyin.
+• **AI Akvaryum ve Kimya Danışmanı**: Play sürümünde Firebase AI Logic (Gemini) veya FOSS sürümünde çevrimdışı akıllı kurallar.
+• **Yazdırılabilir Raporlar**: Su parametresi geçmişiniz için PDF ve CSV dışa aktarımları oluşturun.
+
+### 🔒 Dürüst Gizlilik ve Çift Sürüm Mimarisi
+• **Sıfır Bulut İzleme**: Saf yerel Room depolama; Play sürümünde isteğe bağlı bulut yedekleme.
+• **FOSS ve Play Sürümleri**: FOSS %100 açık kaynaklıdır, izleyici veya Firebase içermez. Play sürümü isteğe bağlı Google girişi ve tam hesap silme kontrolü sunar.

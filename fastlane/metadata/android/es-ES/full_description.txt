@@ -1,0 +1,21 @@
+ReefGauge es el registro sin conexión de parámetros de agua, monitor del ciclo del nitrógeno y calculadora de dosificación diseñado para aficionados al arrecife marino, acuarios plantados y agua dulce. Disfruta de inicio instantáneo sin registros forzosos, suscripciones ni telemetría.
+
+### 🌊 Funciones principales (Plan Free - 100% sin conexión y sin anuncios)
+• **Inicio instantáneo sin conexión**: Cero cuentas obligatorias, cero muros de inicio de sesión y cero telemetría. Tus datos permanecen privados en una base Room local.
+• **Medidores colorimétricos de zona segura**: Registra y sigue Amoniaco (NH3), Nitrito (NO2), Nitrato (NO3), pH, Dureza de carbonatos (KH), Dureza general (GH), Temperatura, Salinidad (SG), Calcio (Ca), Alcalinidad (Alk) y Magnesio (Mg).
+• **Seguimiento del ciclo del nitrógeno**: Control visual paso a paso del ciclado con indicadores de estado y recordatorios de cambio de agua y filtro.
+• **Calculadora de volumen y cambio de agua**: Cálculo preciso en litros/galones descontando sustrato y roca, con estimación de cambio de agua.
+• **Base de datos de especies**: Consulta 84+ fichas de cuidado de especies de agua dulce y marinas con rangos de temperatura, pH y dificultad.
+• **Copia y restauración local**: Exporta e importa copias JSON seguras directamente en tu dispositivo.
+
+### ⚡ Funciones Pro (Selector Free ↔ Pro Preview en Ajustes)
+• **Panel multiacuario**: Gestiona ilimitados acuarios marinos, plantados, de cíclidos y gambarios con objetivos personalizados.
+• **Calculadoras de dosificación avanzadas**: Pautas semanales/diarias de abonado EI/PPS-Pro para plantados y dosificación Dos Partes (Ca, Alk, Mg) para arrecife.
+• **Química avanzada**: Amoniaco libre tóxico (NH3) según pH y temperatura, y cálculo Drop-Checker de CO2.
+• **Matriz de compatibilidad de fauna**: Evita conflictos de agresividad y parámetros entre especies.
+• **Asesor IA de acuario y química**: Firebase AI Logic (Gemini) en Google Play o reglas heurísticas sin conexión en FOSS para interpretar tendencias y sugerir acciones seguras.
+• **Informes imprimibles**: Genera informes PDF y CSV con el historial de parámetros y mantenimiento.
+
+### 🔒 Privacidad honesta y compilación dual
+• **Cero rastreo en la nube**: Almacenamiento local Room con respaldo opcional controlado por el usuario en Google Play.
+• **Compilaciones duales**: La variante FOSS es 100% código abierto sin rastreadores, GMS ni Firebase. La variante Play ofrece acceso opcional con Google y borrado completo de cuenta.

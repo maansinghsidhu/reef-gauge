@@ -1,28 +1,37 @@
 package io.appfactory.reefgauge.ui.screens
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -30,26 +39,131 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import io.appfactory.reefgauge.R
+import io.appfactory.reefgauge.platform.AppLocaleManager
 import io.appfactory.reefgauge.platform.AuthProvider
 import io.appfactory.reefgauge.platform.DeleteAccountResult
 import io.appfactory.reefgauge.platform.DistributionInfo
 
 @Composable
+internal fun LanguageSectionCard(onOpenLanguagePicker: () -> Unit) {
+    val context = LocalContext.current
+    val currentLanguage =
+        AppLocaleManager.displayNameForTag(
+            AppLocaleManager.getSelectedLocaleTag(context),
+            stringResource(R.string.language_system_default),
+        )
+    Card(
+        onClick = onOpenLanguagePicker,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("settings_language_card"),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        shape = MaterialTheme.shapes.large,
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(
+                modifier = Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Icon(Icons.Filled.Language, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text = stringResource(R.string.settings_language_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.semantics { heading() },
+                    )
+                    Text(
+                        text = currentLanguage,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            Text(
+                text = stringResource(R.string.settings_language_change),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+    }
+}
+
+@Composable
+internal fun LanguagePickerDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val currentTag = AppLocaleManager.getSelectedLocaleTag(context)
+    val options =
+        listOf(AppLocaleManager.SYSTEM_DEFAULT_TAG to stringResource(R.string.language_system_default)) +
+            AppLocaleManager.supportedLocales.map { it.languageTag to it.nativeName }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_language_dialog_title)) },
+        text = {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                for ((tag, label) in options) {
+                    val selected = currentTag.equals(tag, ignoreCase = true)
+                    Row(
+                        modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .selectable(
+                                selected = selected,
+                                role = Role.RadioButton,
+                                onClick = {
+                                    onDismiss()
+                                    context.findActivity()?.let { activity ->
+                                        AppLocaleManager.setApplicationLocale(activity, tag)
+                                    }
+                                },
+                            ),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = selected, onClick = null)
+                        Spacer(Modifier.width(8.dp))
+                        Text(label, style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        },
+    )
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
+
+@Composable
 fun LogoutConfirmDialog(onDismiss: () -> Unit, onConfirmLogout: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Log Out of Cloud Account?") },
+        title = { Text(stringResource(R.string.dialog_logout_title)) },
         text = {
             Text(
-                text =
-                "Your local aquariums, water parameter logs, maintenance reminders, and stocking lists " +
-                    "stay safe on this device. Cloud sync will pause until you sign back in.",
+                text = stringResource(R.string.dialog_logout_body),
                 style = MaterialTheme.typography.bodyMedium,
             )
         },
@@ -61,11 +175,11 @@ fun LogoutConfirmDialog(onDismiss: () -> Unit, onConfirmLogout: () -> Unit) {
                 },
                 modifier = Modifier.testTag("confirm_logout_button"),
             ) {
-                Text("Log Out")
+                Text(stringResource(R.string.settings_btn_log_out))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -89,28 +203,27 @@ fun DeleteAccountConfirmDialog(
             )
         },
         title = {
-            Text(if (step == 1) "Delete Cloud Account?" else "Final Confirmation")
+            Text(
+                stringResource(
+                    if (step == 1) R.string.dialog_delete_account_title else R.string.dialog_delete_account_final_title,
+                ),
+            )
         },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (step == 1) {
                     Text(
-                        text =
-                        "This will permanently delete your ReefGauge cloud account ($accountEmail) and " +
-                            "all synced cloud backups stored for this app.",
+                        text = stringResource(R.string.dialog_delete_account_step1_format, accountEmail),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Text(
-                        text =
-                        "Your local on-device aquarium logs are preserved unless you uninstall the app.",
+                        text = stringResource(R.string.dialog_delete_account_step1_note),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 } else {
                     Text(
-                        text =
-                        "Are you certain you want to permanently erase your cloud account and synced " +
-                            "backups? This action cannot be undone.",
+                        text = stringResource(R.string.dialog_delete_account_step2_body),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.error,
                     )
@@ -124,7 +237,7 @@ fun DeleteAccountConfirmDialog(
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                     modifier = Modifier.testTag("delete_account_step1_next"),
                 ) {
-                    Text("Continue")
+                    Text(stringResource(R.string.action_continue))
                 }
             } else {
                 Button(
@@ -140,15 +253,15 @@ fun DeleteAccountConfirmDialog(
                             color = MaterialTheme.colorScheme.onError,
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Deleting…")
+                        Text(stringResource(R.string.dialog_deleting))
                     } else {
-                        Text("Permanently Delete")
+                        Text(stringResource(R.string.dialog_permanently_delete))
                     }
                 }
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, enabled = !isDeleting) { Text("Cancel") }
+            TextButton(onClick = onDismiss, enabled = !isDeleting) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -159,7 +272,7 @@ fun ReauthDeleteDialog(
     errorMessage: String?,
     isDeleting: Boolean,
     onDismiss: () -> Unit,
-    onReauthGoogle: (android.content.Context) -> Unit,
+    onReauthGoogle: (Context) -> Unit,
     onReauthEmail: (String) -> Unit,
 ) {
     val context = LocalContext.current
@@ -167,7 +280,7 @@ fun ReauthDeleteDialog(
 
     AlertDialog(
         onDismissRequest = { if (!isDeleting) onDismiss() },
-        title = { Text("Verify Sign-In to Delete Account") },
+        title = { Text(stringResource(R.string.dialog_reauth_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
@@ -176,7 +289,7 @@ fun ReauthDeleteDialog(
                 )
                 if (prompt.provider == AuthProvider.GOOGLE_FIREBASE) {
                     Text(
-                        text = "Tap Verify with Google to confirm ownership of ${prompt.email} before deletion.",
+                        text = stringResource(R.string.dialog_reauth_google_format, prompt.email),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -184,7 +297,7 @@ fun ReauthDeleteDialog(
                     OutlinedTextField(
                         value = password,
                         onValueChange = { password = it },
-                        label = { Text("Current Password") },
+                        label = { Text(stringResource(R.string.dialog_reauth_password_label)) },
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -211,7 +324,7 @@ fun ReauthDeleteDialog(
                 ) {
                     Icon(Icons.Filled.AccountCircle, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Verify & Delete")
+                    Text(stringResource(R.string.dialog_reauth_verify_delete))
                 }
             } else {
                 Button(
@@ -220,12 +333,12 @@ fun ReauthDeleteDialog(
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                     modifier = Modifier.testTag("reauth_email_confirm"),
                 ) {
-                    Text("Verify & Delete")
+                    Text(stringResource(R.string.dialog_reauth_verify_delete))
                 }
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, enabled = !isDeleting) { Text("Cancel") }
+            TextButton(onClick = onDismiss, enabled = !isDeleting) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -234,12 +347,10 @@ fun ReauthDeleteDialog(
 fun ClearCacheConfirmDialog(onDismiss: () -> Unit, onConfirmClear: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Clear Export Cache?") },
+        title = { Text(stringResource(R.string.dialog_clear_cache_title)) },
         text = {
             Text(
-                text =
-                "Deletes temporary exported PDF, CSV, and JSON share files in app cache. " +
-                    "Your aquarium database and water logs will not be affected.",
+                text = stringResource(R.string.dialog_clear_cache_body),
                 style = MaterialTheme.typography.bodyMedium,
             )
         },
@@ -251,11 +362,11 @@ fun ClearCacheConfirmDialog(onDismiss: () -> Unit, onConfirmClear: () -> Unit) {
                 },
                 modifier = Modifier.testTag("confirm_clear_cache_button"),
             ) {
-                Text("Clear Cache")
+                Text(stringResource(R.string.dialog_clear_cache_confirm))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -284,47 +395,31 @@ fun LegalDocumentSheet(title: String, paragraphs: List<Pair<String, String>>, on
                 }
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = onDismiss) { Text("Close") }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_close)) }
             }
         }
     }
 }
 
+@Composable
 fun privacyPolicySections(): List<Pair<String, String>> = listOf(
-    "1. Local-First by Design" to
-        "ReefGauge stores your tank profiles, water parameter tests, maintenance schedules, and stocking lists " +
-        "locally on your device using an on-device Room database.",
-    "2. Zero Ads & Zero Trackers" to
-        "ReefGauge contains zero third-party ad SDKs and zero behavioral analytics trackers. " +
-        "The ${DistributionInfo.CHANNEL} build respects your privacy on every launch.",
-    "3. Optional Cloud Sync (Google Play Build)" to
-        "If you choose to sign in on the Google Play build, your account authentication and aquarium JSON " +
-        "backups are stored strictly inside ReefGauge's isolated Firebase tenant and named Firestore database. " +
-        "Signing in is completely optional.",
-    "4. Account & Data Deletion" to
-        "You can delete your cloud account and all synced cloud backups anytime from Settings -> Account -> " +
-        "Delete Account. Local on-device exports can also be exported or cleared at any time.",
+    stringResource(R.string.legal_privacy_h1) to stringResource(R.string.legal_privacy_b1),
+    stringResource(R.string.legal_privacy_h2) to
+        stringResource(R.string.legal_privacy_b2_format, DistributionInfo.CHANNEL),
+    stringResource(R.string.legal_privacy_h3) to stringResource(R.string.legal_privacy_b3),
+    stringResource(R.string.legal_privacy_h4) to stringResource(R.string.legal_privacy_b4),
 )
 
+@Composable
 fun termsOfServiceSections(): List<Pair<String, String>> = listOf(
-    "1. Aquarium Care Advisory Disclaimer" to
-        "ReefGauge's chemistry calculators, nitrogen-cycle classifications, species compatibility scores, and " +
-        "AI advisor guidance are informational tools only. Always double-check readings with calibrated " +
-        "reagent kits or refractometers before dosing sensitive reef or freshwater livestock.",
-    "2. Offline & Optional Cloud Usage" to
-        "All core features operate offline without an account. If you opt into Cloud Sync on Google Play, " +
-        "you are responsible for maintaining backups of your local JSON exports.",
-    "3. Open-Source License" to
-        "ReefGauge is distributed as open-source software. See the repository LICENSE and Open-Source Licenses " +
-        "screen for details.",
+    stringResource(R.string.legal_terms_h1) to stringResource(R.string.legal_terms_b1),
+    stringResource(R.string.legal_terms_h2) to stringResource(R.string.legal_terms_b2),
+    stringResource(R.string.legal_terms_h3) to stringResource(R.string.legal_terms_b3),
 )
 
+@Composable
 fun openSourceLicenseSections(): List<Pair<String, String>> = listOf(
-    "ReefGauge Core Stack" to
-        "Built with Kotlin, Jetpack Compose, Material 3, AndroidX Room, DataStore, Navigation, and Glance.",
-    "Typography" to
-        "Outfit (SIL Open Font License 1.1) and JetBrains Mono (SIL Open Font License 1.1).",
-    "Play Flavor Optional Integrations" to
-        "Google Play builds additionally use AndroidX Credential Manager, Firebase Auth, Cloud Firestore, " +
-        "and Firebase AI Logic (Gemini). The FOSS flavor excludes all proprietary binaries.",
+    stringResource(R.string.legal_licenses_h1) to stringResource(R.string.legal_licenses_b1),
+    stringResource(R.string.legal_licenses_h2) to stringResource(R.string.legal_licenses_b2),
+    stringResource(R.string.legal_licenses_h3) to stringResource(R.string.legal_licenses_b3),
 )

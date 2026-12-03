@@ -77,12 +77,12 @@ object MaintenanceNotificationHelper {
                 .Builder(context, CHANNEL_ID)
                 .setSmallIcon(android.R.drawable.ic_popup_reminder)
                 .setContentTitle("$tankName · ${task.title}")
-                .setContentText("Scheduled aquarium maintenance is due. Mark done or snooze 1 day.")
+                .setContentText(context.getString(R.string.notif_maintenance_body))
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setAutoCancel(true)
                 .setContentIntent(openIntent)
-                .addAction(0, "Mark Water Change Done", doneIntent)
-                .addAction(0, "Snooze 1d", snoozeIntent)
+                .addAction(0, context.getString(R.string.notif_action_mark_done), doneIntent)
+                .addAction(0, context.getString(R.string.notif_action_snooze), snoozeIntent)
 
         return try {
             NotificationManagerCompat.from(context).notify(notificationId, builder.build())

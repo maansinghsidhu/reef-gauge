@@ -1,0 +1,21 @@
+ReefGauge é o diário offline definitivo de parâmetros da água, monitor do ciclo do nitrogênio e calculadora de dosagem para aquaristas de recife marinho, plantados e água doce. Tenha inicialização instantânea sem logins forçados, assinaturas ou telemetria.
+
+### 🌊 Recursos principais (Plano Free - 100% offline e sem anúncios)
+• **Início offline instantâneo**: Zero contas obrigatórias e zero telemetria. Seus dados ficam 100% privados em um banco Room local.
+• **Medidores colorimétricos de zona segura**: Registre e acompanhe Amônia (NH3), Nitrito (NO2), Nitrato (NO3), pH, KH, GH, Temperatura, Salinidade (SG), Cálcio (Ca), Alcalinidade (Alk) e Magnésio (Mg).
+• **Rastreador do ciclo do nitrogênio**: Monitoramento passo a passo da ciclagem com indicadores instantâneos e lembretes de troca de água e filtro.
+• **Calculadora de volume e troca de água**: Cálculo preciso em litros/galões considerando substrato e rochas, além da porcentagem de troca.
+• **Base de espécies**: Consulte 84+ fichas de espécies doces e marinhas com faixas de temperatura, pH e resistência.
+• **Backup e restauração local**: Backup JSON seguro armazenado inteiramente no seu aparelho.
+
+### ⚡ Recursos Pro (Alternância Free ↔ Pro Preview em Ajustes)
+• **Painel multiaquário**: Gerencie aquários ilimitados de recife, plantados, ciclídeos e camarões com metas por tanque.
+• **Calculadoras de dosagem avançadas**: Protocolos EI/PPS-Pro para plantados e escalas semanais Duas Partes (Ca, Alk, Mg) para recifes.
+• **Química avançada**: Cálculo de Amônia livre tóxica (NH3) e Drop-Checker de CO2.
+• **Matriz de compatibilidade**: Evite conflitos de agressividade e parâmetros entre espécies.
+• **Consultor IA de química**: Firebase AI Logic (Gemini) no Google Play ou regras heurísticas offline no FOSS para interpretar tendências.
+• **Relatórios imprimíveis**: Gere relatórios em PDF e CSV com todo o histórico do aquário.
+
+### 🔒 Privacidade honesta e arquitetura dual
+• **Zero rastreamento na nuvem**: Banco local Room com backup opcional em nuvem no Google Play.
+• **Builds duais**: A versão FOSS é 100% código aberto sem rastreadores ou Firebase. A versão Play oferece login opcional com exclusão total de conta.

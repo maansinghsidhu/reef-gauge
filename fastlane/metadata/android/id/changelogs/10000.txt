@@ -1,0 +1,6 @@
+Rilis perdana ReefGauge v1.0.0!
+- Pelacak parameter air akuarium offline (pH, KH, Ca, Mg, Salinitas, Amonia, Nitrit, Nitrat).
+- Kalkulator dosis pupuk tanaman & terumbu karang.
+- Grafik historis & linimasa siklus nitrogen.
+- Widget layar utama Glance & aksi cepat.
+- Penyimpanan Room 100% lokal tanpa pelacak atau langganan.

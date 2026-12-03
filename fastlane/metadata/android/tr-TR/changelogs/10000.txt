@@ -1,0 +1,6 @@
+ReefGauge v1.0.0 ilk sürümü!
+- Çevrimdışı akvaryum su parametresi takibi (pH, KH, Ca, Mg, Tuzluluk, Amonyak, Nitrit, Nitrat).
+- Bitkili akvaryum gübre ve resif dozaj hesaplayıcı.
+- Azot döngüsü geçmiş grafikleri ve zaman çizelgeleri.
+- Glance ana ekran widget'ları ve hızlı işlemler.
+- İzleyici veya abonelik olmadan %100 yerel Room depolama.

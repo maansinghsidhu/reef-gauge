@@ -1,0 +1,480 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ReefGauge</string>
+    <string name="app_name_pro">ReefGauge PRO</string>
+    <string name="widget_description">Estado de salud del acuario y próximo cambio de agua</string>
+    <string name="notification_channel_name">Mantenimiento del acuario</string>
+    <string name="notification_channel_description">Recordatorios de cambio de agua y limpieza de filtro con acciones rápidas</string>
+    <string name="shortcut_log_test_short">Registrar test</string>
+    <string name="shortcut_log_test_long">Registrar parámetros del agua del acuario</string>
+    <string name="shortcut_dosing_short">Calc. dosificación</string>
+    <string name="shortcut_dosing_long">Abrir calculadora de abono y dosificación marina</string>
+
+    <!-- Navigation -->
+    <string name="nav_tank">Acuario</string>
+    <string name="nav_cycle">Ciclo</string>
+    <string name="nav_species">Especies</string>
+    <string name="nav_advisor">Asesor</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <!-- Common Actions & Units -->
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_remove">Quitar</string>
+    <string name="action_back">Volver</string>
+    <string name="action_continue">Continuar</string>
+    <string name="action_restore">Restaurar</string>
+    <string name="action_log_test">Registrar test</string>
+    <string name="action_explore_pro_plan">Explorar plan Pro</string>
+    <string name="unit_liters_format">%1$s L</string>
+    <string name="unit_gallons_format">%1$s gal</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Predeterminado del sistema</string>
+    <string name="settings_language_title">Idioma</string>
+    <string name="settings_language_change">Cambiar</string>
+    <string name="settings_language_dialog_title">Elegir idioma de la app</string>
+
+    <!-- Tank Types -->
+    <string name="tank_type_freshwater_community">Comunitario de agua dulce</string>
+    <string name="tank_type_planted_high_tech">Acuario plantado</string>
+    <string name="tank_type_shrimp_caridina">Gambario Caridina</string>
+    <string name="tank_type_shrimp_neocaridina">Gambario Neocaridina</string>
+    <string name="tank_type_reef_mixed">Arrecife mixto</string>
+    <string name="tank_type_reef_sps">Arrecife SPS</string>
+    <string name="tank_type_marine_fowlr">Marino solo peces (FOWLR)</string>
+    <string name="tank_type_cichlid_african">Cíclidos africanos</string>
+
+    <!-- Tank Shapes -->
+    <string name="tank_shape_rectangular">Rectangular</string>
+    <string name="tank_shape_bowfront">Frontal curvo</string>
+    <string name="tank_shape_cylinder">Cilíndrico</string>
+
+    <!-- Parameters -->
+    <string name="param_ammonia_short">NH3</string>
+    <string name="param_ammonia_full">Amoniaco (TAN)</string>
+    <string name="param_nitrite_short">NO2</string>
+    <string name="param_nitrite_full">Nitrito</string>
+    <string name="param_nitrate_short">NO3</string>
+    <string name="param_nitrate_full">Nitrato</string>
+    <string name="param_ph_short">pH</string>
+    <string name="param_ph_full">Acidez (pH)</string>
+    <string name="param_kh_short">KH</string>
+    <string name="param_kh_full">Dureza de carbonatos</string>
+    <string name="param_gh_short">GH</string>
+    <string name="param_gh_full">Dureza general</string>
+    <string name="param_temp_short">Temp</string>
+    <string name="param_temp_full">Temperatura</string>
+    <string name="param_salinity_short">SG</string>
+    <string name="param_salinity_full">Salinidad (SG)</string>
+    <string name="param_calcium_short">Ca</string>
+    <string name="param_calcium_full">Calcio</string>
+    <string name="param_alkalinity_short">Alk</string>
+    <string name="param_alkalinity_full">Alcalinidad</string>
+    <string name="param_magnesium_short">Mg</string>
+    <string name="param_magnesium_full">Magnesio</string>
+
+    <!-- Statuses & Assessment Labels -->
+    <string name="status_optimal">ÓPTIMO</string>
+    <string name="status_caution">PRECAUCIÓN</string>
+    <string name="status_danger">PELIGRO</string>
+    <string name="status_new">NUEVO</string>
+    <string name="assessment_safe">Seguro</string>
+    <string name="assessment_elevated">Elevado</string>
+    <string name="assessment_spike">¡Pico!</string>
+    <string name="assessment_in_range">En rango</string>
+    <string name="assessment_low">Bajo</string>
+    <string name="assessment_high">Alto</string>
+
+    <!-- Nitrogen Cycle Stages -->
+    <string name="cycle_not_started">Sin iniciar</string>
+    <string name="cycle_ammonia_spike">Pico de amoniaco</string>
+    <string name="cycle_nitrite_spike">Pico de nitritos</string>
+    <string name="cycle_nitrate_building">Subiendo nitratos</string>
+    <string name="cycle_cycled">Ciclado completo</string>
+
+    <!-- Maintenance Task Types -->
+    <string name="task_type_water_change">Cambio de agua</string>
+    <string name="task_type_filter_rinse">Mantenimiento de filtro</string>
+    <string name="task_type_glass_clean">Cristal y algas</string>
+    <string name="task_type_dosing_refill">Recarga de dosificación</string>
+    <string name="task_type_substrate_vac">Sifonado de sustrato</string>
+
+    <!-- Water Types, Temperament, Care Level, Dosing, Theme, Auth Provider -->
+    <string name="water_type_freshwater">Agua dulce</string>
+    <string name="water_type_marine">Marino / Arrecife</string>
+    <string name="water_type_brackish">Salobre</string>
+    <string name="temperament_peaceful">Pacífico</string>
+    <string name="temperament_semi_aggressive">Semiagresivo</string>
+    <string name="temperament_aggressive">Agresivo</string>
+    <string name="care_level_beginner">Principiante</string>
+    <string name="care_level_intermediate">Intermedio</string>
+    <string name="care_level_advanced">Avanzado</string>
+    <string name="dosing_method_ei">Plantado EI (Semanal)</string>
+    <string name="dosing_method_pps_pro">Plantado PPS-Pro (Diario)</string>
+    <string name="dosing_method_reef_two_part">Arrecife Dos Partes (Ca/Alk/Mg)</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">Correo y contraseña</string>
+    <string name="auth_provider_preview">Vista previa nube</string>
+    <string name="auth_provider_none">Sin conexión</string>
+
+    <!-- Canvas Components -->
+    <string name="gauge_colorimetric_strip">Tira colorimétrica de reactivo</string>
+    <string name="gauge_safe_range_f_format">Seguro %1$s–%2$s°F</string>
+    <string name="gauge_safe_range_format">Seguro %1$s–%2$s %3$s</string>
+    <string name="trend_min_logs_format">Registra al menos 2 análisis para graficar tendencias de %1$s.</string>
+    <string name="trend_min_format">Mín.: %1$s %2$s</string>
+    <string name="trend_latest_format">Último: %1$s %2$s</string>
+    <string name="trend_max_format">Máx.: %1$s %2$s</string>
+    <string name="cd_pro_feature_locked">Función Pro bloqueada</string>
+
+    <!-- Dashboard Screen -->
+    <string name="dashboard_maintenance_header">Cambios de agua y mantenimiento</string>
+    <string name="dialog_delete_test_title">¿Eliminar análisis de agua?</string>
+    <string name="dialog_delete_test_body">Esto elimina la lectura seleccionada del historial de tu acuario.</string>
+    <string name="dialog_remove_tank_title">¿Eliminar perfil del acuario?</string>
+    <string name="dialog_remove_tank_body">Elimina este acuario y su historial local de análisis de ReefGauge.</string>
+    <string name="dashboard_recent_tests_header">Análisis recientes</string>
+    <string name="dashboard_tests_logged_format">%1$d registrados</string>
+    <string name="dashboard_empty_logs_title">Aún no hay análisis registrados.</string>
+    <string name="dashboard_empty_logs_body">Toca \'Registrar test\' para anotar NH3, NO2, NO3, pH, KH, GH y temperatura.</string>
+    <string name="onboarding_welcome_title">Bienvenido a ReefGauge</string>
+    <string name="cd_dismiss_welcome">Ocultar tarjeta de bienvenida</string>
+    <string name="onboarding_welcome_body" formatted="false">Registro de acuarios 100% sin conexión con medidores colorimétricos, seguimiento del ciclo del nitrógeno, 84 fichas de especies y cero suscripciones.</string>
+    <string name="action_log_water_test">Registrar análisis</string>
+    <string name="action_add_tank">Añadir acuario</string>
+    <string name="dashboard_multi_tank_pro">Multiacuario (Pro)</string>
+    <string name="dashboard_empty_tank_title">Crea tu primer acuario</string>
+    <string name="dashboard_empty_tank_body">Controla parámetros de agua dulce, plantados, gambarios o arrecife sin conexión.</string>
+    <string name="action_add_aquarium">Añadir acuario</string>
+    <string name="cd_toxic_spike_alert">Alerta de pico tóxico</string>
+    <string name="dashboard_spike_alert_title">Alerta química inmediata</string>
+    <string name="dashboard_log_to_activate_gauge">Registra un análisis de agua para activar el medidor colorimétrico.</string>
+    <string name="action_log_first_test">Registrar primer análisis</string>
+    <string name="dashboard_tank_health_format">%1$s · Salud %2$d/100</string>
+    <string name="cd_remove_tank">Eliminar acuario</string>
+    <string name="dashboard_param_trend_format">Tendencia de %1$s</string>
+    <string name="maintenance_overdue_format">Atrasado %1$dd</string>
+    <string name="maintenance_due_today">Toca hoy</string>
+    <string name="maintenance_due_in_format">En %1$dd</string>
+    <string name="maintenance_interval_format">Cada %1$d días · %2$s</string>
+    <string name="action_mark_done">Marcar hecho</string>
+    <string name="action_snooze_1d">Posponer 1d</string>
+    <string name="cd_delete_water_test">Eliminar análisis de agua</string>
+    <string name="dashboard_log_summary_format">KH %1$s dKH · GH %2$s dGH · %3$s</string>
+
+    <!-- Calculators Screen -->
+    <string name="calc_tab_cycle">Ciclo</string>
+    <string name="calc_tab_volume">Volumen</string>
+    <string name="calc_tab_dosing">Dosis</string>
+    <string name="calc_dosing_gate_title">Dosificación Pro y química avanzada</string>
+    <string name="calc_dosing_gate_desc">Desbloquea pautas de abonado EI / PPS-Pro, dosificación marina Ca/Alk/Mg y calculadoras de NH3 libre y CO2.</string>
+    <string name="calc_cycle_title">Seguimiento del ciclo del nitrógeno</string>
+    <string name="calc_ppm_format">%1$s ppm</string>
+    <string name="calc_cycle_complete">Ciclo completado — listo para introducir fauna gradualmente.</string>
+    <string name="calc_cycle_days_remaining_format">Estimado ~%1$d días restantes.</string>
+    <string name="calc_volume_title">Calculadora de volumen y cambio de agua</string>
+    <string name="calc_net_water_l">Agua neta (L)</string>
+    <string name="calc_us_gallons">Galones EE. UU.</string>
+    <string name="calc_volume_summary_format">Bruto: %1$s L · Sustrato desplazado: %2$s L · Cambio (%3$s%%): %4$s L (%5$s gal)</string>
+    <string name="calc_diameter_cm">Diámetro (cm)</string>
+    <string name="calc_length_cm">Largo (cm)</string>
+    <string name="calc_width_cm">Ancho (cm)</string>
+    <string name="calc_height_cm">Alto (cm)</string>
+    <string name="calc_bow_cm">Curvatura (cm)</string>
+    <string name="calc_substrate_cm">Sustrato (cm)</string>
+    <string name="calc_hardscape_pct" formatted="false">Hardscape %</string>
+    <string name="calc_water_change_pct" formatted="false">% cambio agua</string>
+    <string name="calc_dosing_title">Calculadora de abono y dosificación marina</string>
+    <string name="calc_net_water_volume_l">Volumen neto de agua (L)</string>
+    <string name="calc_cur_ca_ppm">Ca actual (ppm)</string>
+    <string name="calc_tgt_ca_ppm">Ca objetivo (ppm)</string>
+    <string name="calc_cur_alk_dkh">Alk actual (dKH)</string>
+    <string name="calc_tgt_alk_dkh">Alk objetivo (dKH)</string>
+    <string name="calc_cur_mg_ppm">Mg actual (ppm)</string>
+    <string name="calc_tgt_mg_ppm">Mg objetivo (ppm)</string>
+    <string name="calc_nh3_co2_title">Amoniaco libre tóxico (NH3) y Drop-Checker de CO2</string>
+    <string name="calc_tan_ppm">TAN (ppm)</string>
+    <string name="calc_ph">pH</string>
+    <string name="calc_temp_c">Temp (°C)</string>
+    <string name="calc_kh_dkh">KH (dKH)</string>
+    <string name="calc_free_nh3_format">NH3 libre (%1$s%%)</string>
+    <string name="calc_co2_format">CO2 (%1$s)</string>
+
+    <!-- Species Screen -->
+    <string name="species_compat_gate_title">Matriz de compatibilidad de fauna (Pro)</string>
+    <string name="species_compat_gate_desc">Comprueba conflictos de temperatura, pH, volumen mínimo, seguridad con corales y temperamento en tu acuario.</string>
+    <string name="cd_search_species">Buscar especies</string>
+    <string name="species_search_label_format">Buscar entre %1$d especies de agua dulce y marinas</string>
+    <string name="species_filter_all_format">Todas (%1$d)</string>
+    <string name="species_compat_title_format">Matriz de compatibilidad (%1$d)</string>
+    <string name="species_score_format">%1$d/100</string>
+    <string name="species_shared_ranges_format">Temp. común: %1$s · pH común: %2$s</string>
+    <string name="cd_remove_from_tank">Quitar del acuario</string>
+    <string name="cd_add_to_tank">Añadir al acuario</string>
+    <string name="species_stocked">En tanque</string>
+    <string name="species_stock">Añadir</string>
+    <string name="species_stats_format">Temp %1$s–%2$s°C · pH %3$s–%4$s · Mín. %5$d L · %6$s</string>
+    <string name="species_reef_safe_prefix">Apto arrecife · </string>
+    <string name="species_caution_corals_prefix">Precaución con corales · </string>
+    <string name="species_not_reef_safe">No apto arrecife</string>
+
+    <!-- Advisor Screen -->
+    <string name="advisor_gate_title">Desbloquea el Asesor IA de química e informes PDF</string>
+    <string name="advisor_gate_desc">Activa la vista previa Pro para probar interpretación de tendencias, recomendaciones de dosis e informes PDF/CSV sin coste.</string>
+    <string name="advisor_hero_title">Asesor IA de acuario y química</string>
+    <string name="advisor_engine_format">Motor: %1$s</string>
+    <string name="advisor_hero_desc">Analiza tus tendencias de NH3, NO2, NO3, pH y KH para recomendar cambios de agua y dosis seguras según tu tipo de acuario.</string>
+    <string name="advisor_analyzing">Analizando química del agua…</string>
+    <string name="advisor_analyze_tank_format">Analizar química de %1$s</string>
+    <string name="advisor_default_tank_noun">Acuario</string>
+    <string name="advisor_recommended_actions">Acciones recomendadas</string>
+    <string name="advisor_dosing_notes">Notas de química y dosificación</string>
+    <string name="advisor_source_format">Fuente: %1$s</string>
+    <string name="advisor_exports_title">Exportación de informes y registro de agua</string>
+    <string name="advisor_exports_desc" formatted="false">Genera un resumen en PDF o un historial en CSV guardado 100% en tu dispositivo.</string>
+    <string name="advisor_btn_pdf">Informe PDF</string>
+    <string name="advisor_btn_csv">Registro CSV</string>
+
+    <!-- Sheets -->
+    <string name="sheet_log_test_title_format">Registrar test · %1$s</string>
+    <string name="sheet_notes_optional">Notas (opcional)</string>
+    <string name="sheet_save_reading">Guardar lectura</string>
+    <string name="field_nh3_ppm">NH3 (ppm)</string>
+    <string name="field_no2_ppm">NO2 (ppm)</string>
+    <string name="field_no3_ppm">NO3 (ppm)</string>
+    <string name="field_gh_dgh">GH (dGH)</string>
+    <string name="field_sg">SG</string>
+    <string name="field_ca_ppm">Ca (ppm)</string>
+    <string name="field_alk_dkh">Alk (dKH)</string>
+    <string name="field_mg_ppm">Mg (ppm)</string>
+    <string name="sheet_add_tank_title">Añadir acuario</string>
+    <string name="sheet_tank_name_hint">Nombre del acuario (ej., Nano Reef 90L)</string>
+    <string name="field_volume_l">Volumen (L)</string>
+    <string name="field_wc_pct" formatted="false">Cambio %</string>
+    <string name="field_interval_d">Intervalo (d)</string>
+    <string name="sheet_create_tank">Crear acuario</string>
+    <string name="sheet_default_tank_name_format">Acuario %1$s</string>
+    <string name="dialog_restore_title">Restaurar copia JSON local</string>
+    <string name="dialog_restore_label">Pega el JSON de respaldo de ReefGauge</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_not_now">Ahora no — Seguir sin conexión</string>
+    <string name="auth_connecting">Conectando…</string>
+    <string name="auth_continue_google">Continuar con Google</string>
+    <string name="cd_back_to_settings">Volver a Ajustes</string>
+    <string name="auth_continue_offline">Seguir sin conexión</string>
+    <string name="auth_hero_title">Respalda tus acuarios y análisis</string>
+    <string name="auth_hero_subtitle">Iniciar sesión es totalmente opcional. Sincroniza tu historial entre dispositivos o sigue sin conexión cuando quieras.</string>
+    <string name="auth_banner_title">ReefGauge Cloud</string>
+    <string name="auth_banner_subtitle">Sincronización opcional</string>
+    <string name="auth_or_email">o usa tu correo</string>
+    <string name="auth_display_name_optional">Nombre visible (opcional)</string>
+    <string name="auth_email_address">Correo electrónico</string>
+    <string name="auth_forgot_password">¿Olvidaste tu contraseña?</string>
+    <string name="auth_create_cloud_account">Crear cuenta en la nube</string>
+    <string name="auth_sign_in_email">Iniciar sesión con correo</string>
+    <string name="auth_tab_sign_in">Iniciar sesión</string>
+    <string name="auth_tab_create_account">Crear cuenta</string>
+    <string name="auth_password">Contraseña</string>
+    <string name="cd_hide_password">Ocultar contraseña</string>
+    <string name="cd_show_password">Mostrar contraseña</string>
+    <string name="auth_reset_title">Restablecer contraseña</string>
+    <string name="auth_reset_desc">Introduce el correo de tu cuenta y te enviaremos un enlace para restablecer la contraseña.</string>
+    <string name="auth_error_invalid_email">Introduce un correo electrónico válido.</string>
+    <string name="auth_error_empty_password">Introduce tu contraseña.</string>
+    <string name="auth_error_short_password">La contraseña debe tener al menos 6 caracteres.</string>
+    <string name="auth_send_reset_link">Enviar enlace</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_screen_title">Planes de ReefGauge</string>
+    <string name="sub_plan_monthly_title">Mensual</string>
+    <string name="sub_plan_monthly_price">$2.99 / mes</string>
+    <string name="sub_plan_monthly_subtitle">Acceso flexible mes a mes</string>
+    <string name="sub_plan_yearly_title">Anual</string>
+    <string name="sub_plan_yearly_price">$19.99 / año</string>
+    <string name="sub_plan_yearly_subtitle">Mejor valor para varios acuarios</string>
+    <string name="sub_plan_yearly_badge" formatted="false">Ahorra 44%</string>
+    <string name="sub_plan_lifetime_title">Vitalicio</string>
+    <string name="sub_plan_lifetime_price">$39.99 único</string>
+    <string name="sub_plan_lifetime_subtitle">Pago único, cero cuotas recurrentes</string>
+    <string name="sub_plan_lifetime_badge">Para siempre</string>
+    <string name="sub_hero_pro">ReefGauge Pro activo</string>
+    <string name="sub_hero_free">ReefGauge Free</string>
+    <string name="sub_hero_pro_desc">Todas las funciones Pro están activas: gestión multiacuario, calculadoras de dosificación, matriz de compatibilidad y Asesor IA.</string>
+    <string name="sub_hero_free_desc">Tu registro de parámetros, medidor colorimétrico, ciclo del nitrógeno y 84+ fichas de especies son gratis para siempre y sin anuncios.</string>
+    <string name="sub_options_title">Opciones del plan Pro</string>
+    <string name="sub_try_pro_format">Probar ReefGauge Pro gratis (%1$s)</string>
+    <string name="sub_preview_note">La vista previa Pro desbloquea todas las herramientas al instante sin cargo hasta el lanzamiento de Google Play Billing.</string>
+    <string name="sub_switch_free">Cambiar al plan gratuito</string>
+    <string name="sub_play_store">Play Store</string>
+    <string name="sub_compare_header">Free vs. Pro</string>
+    <string name="sub_col_free">Free</string>
+    <string name="sub_col_pro">Pro</string>
+    <string name="sub_val_included">Incluido</string>
+    <string name="sub_val_unlimited">Ilimitado</string>
+    <string name="sub_val_one_tank">1 acuario</string>
+    <string name="sub_feat_logbook">Registro de 11 parámetros</string>
+    <string name="sub_feat_gauge">Medidor de zona segura y gráficos</string>
+    <string name="sub_feat_cycle_vol">Ciclo del nitrógeno y volumen</string>
+    <string name="sub_feat_species">84+ especies dulces y marinas</string>
+    <string name="sub_feat_multitank">Perfiles multiacuario</string>
+    <string name="sub_feat_dosing">Dosis EI / PPS-Pro y Reef 2-Part</string>
+    <string name="sub_feat_nh3_co2">NH3 libre y Drop-Checker CO2</string>
+    <string name="sub_feat_compat">Matriz de compatibilidad</string>
+    <string name="sub_feat_advisor_export">Asesor IA y exportación PDF/CSV</string>
+    <string name="sub_feat_cloud">Copia opcional en la nube</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_foss_title" formatted="false">Modo local 100% sin conexión</string>
+    <string name="settings_foss_subtitle">Versión FOSS · Cero rastreadores o cuentas en la nube</string>
+    <string name="settings_foss_desc">Tus acuarios, análisis y pautas de dosificación se quedan en tu dispositivo. Usa la copia JSON local abajo para exportar o restaurar cuando quieras.</string>
+    <string name="settings_cloud_title">Cuenta y copia en la nube</string>
+    <string name="settings_cloud_subtitle">Copia cifrada opcional entre dispositivos</string>
+    <string name="settings_cloud_desc">ReefGauge funciona completamente sin conexión. Inicia sesión opcionalmente para respaldar tus acuarios, análisis y preferencias.</string>
+    <string name="settings_btn_sign_in">Iniciar sesión / Crear cuenta</string>
+    <string name="settings_btn_delete_account">Eliminar cuenta</string>
+    <string name="settings_syncing">Sincronizando registro del acuario…</string>
+    <string name="settings_just_now">Ahora mismo</string>
+    <string name="settings_last_synced_format">Última sincronización: %1$s (%2$d elementos)</string>
+    <string name="settings_sync_paused">Sincronización en pausa — toca Sincronizar para reintentar</string>
+    <string name="settings_sync_idle">Listo para sincronizar tus acuarios y análisis locales</string>
+    <string name="settings_btn_sync_now">Sincronizar</string>
+    <string name="settings_btn_log_out">Cerrar sesión</string>
+    <string name="settings_sub_title">Suscripción y plan</string>
+    <string name="settings_tier_pro">PRO</string>
+    <string name="settings_tier_free">FREE</string>
+    <string name="settings_sub_pro_desc">Funciones ReefGauge Pro activas: perfiles multiacuario, calculadoras de dosis, matriz de compatibilidad y Asesor IA.</string>
+    <string name="settings_sub_free_desc">Plan gratuito activo. Compara las funciones Pro o gestiona tu plan cuando quieras.</string>
+    <string name="settings_btn_manage_plan">Gestionar plan y funciones Pro</string>
+    <string name="settings_prefs_title">Preferencias de la app</string>
+    <string name="settings_pref_fahrenheit">Temperatura en Fahrenheit (°F)</string>
+    <string name="settings_pref_gallons">Volumen en galones EE. UU. (gal)</string>
+    <string name="settings_pref_haptics">Vibración háptica del medidor</string>
+    <string name="settings_pref_dynamic_color">Color dinámico Material You</string>
+    <string name="settings_theme_mode">Tema</string>
+    <string name="settings_data_title">Datos, avisos y privacidad</string>
+    <string name="settings_data_desc" formatted="false">Tus acuarios, análisis, tareas de mantenimiento y listas de fauna permanecen 100% en el dispositivo.</string>
+    <string name="settings_btn_export_json">Exportar JSON</string>
+    <string name="settings_btn_restore_json">Restaurar JSON</string>
+    <string name="settings_btn_preview_reminder">Probar aviso de cambio de agua</string>
+    <string name="settings_btn_clear_cache">Limpiar caché de exportación</string>
+    <string name="settings_about_title">Acerca de y comunidad</string>
+    <string name="settings_version_format">ReefGauge v%1$s · %2$s</string>
+    <string name="settings_btn_rate">Valorar</string>
+    <string name="settings_btn_share">Compartir</string>
+    <string name="settings_btn_feedback">Comentarios</string>
+    <string name="settings_btn_licenses">Licencias de código abierto y créditos</string>
+    <string name="settings_dev_title">Opciones de desarrollador / vista previa</string>
+    <string name="settings_dev_subtitle">Alternar entre los modos Free y Pro Preview</string>
+    <string name="settings_dev_hide">Ocultar</string>
+    <string name="settings_dev_show">Mostrar</string>
+    <string name="settings_dev_free_tier">Plan Free</string>
+    <string name="settings_dev_pro_preview">Vista Pro</string>
+    <string name="settings_share_text">Descubre ReefGauge — registro de parámetros del acuario sin conexión, seguimiento del ciclo del nitrógeno y calculadora de dosificación: https://github.com/maansinghsidhu/reef-gauge</string>
+    <string name="settings_share_chooser">Compartir ReefGauge</string>
+    <string name="settings_feedback_subject_format">Comentarios de ReefGauge (v%1$s)</string>
+
+    <!-- Legal & Account Dialogs -->
+    <string name="legal_privacy_title">Política de privacidad</string>
+    <string name="legal_terms_title">Términos de servicio</string>
+    <string name="legal_licenses_title">Licencias de código abierto</string>
+    <string name="dialog_logout_title">¿Cerrar sesión de la cuenta en la nube?</string>
+    <string name="dialog_logout_body">Tus acuarios locales, análisis de agua, recordatorios y fauna seguirán seguros en este dispositivo. La sincronización en la nube se pausará hasta que vuelvas a iniciar sesión.</string>
+    <string name="dialog_delete_account_title">¿Eliminar cuenta en la nube?</string>
+    <string name="dialog_delete_account_final_title">Confirmación final</string>
+    <string name="dialog_delete_account_step1_format">Esto eliminará permanentemente tu cuenta en la nube de ReefGauge (%1$s) y todas las copias sincronizadas de esta app.</string>
+    <string name="dialog_delete_account_step1_note">Tus registros locales del dispositivo se conservan salvo que desinstales la aplicación.</string>
+    <string name="dialog_delete_account_step2_body">¿Seguro que deseas borrar permanentemente tu cuenta en la nube y copias sincronizadas? Esta acción no se puede deshacer.</string>
+    <string name="dialog_deleting">Eliminando…</string>
+    <string name="dialog_permanently_delete">Eliminar permanentemente</string>
+    <string name="dialog_reauth_title">Verifica tu sesión para eliminar la cuenta</string>
+    <string name="dialog_reauth_google_format">Toca Verificar con Google para confirmar la propiedad de %1$s antes de eliminarla.</string>
+    <string name="dialog_reauth_password_label">Contraseña actual</string>
+    <string name="dialog_reauth_verify_delete">Verificar y eliminar</string>
+    <string name="dialog_clear_cache_title">¿Limpiar caché de exportación?</string>
+    <string name="dialog_clear_cache_body">Elimina los archivos temporales PDF, CSV y JSON compartidos de la caché. Tu base de datos y análisis no se verán afectados.</string>
+    <string name="dialog_clear_cache_confirm">Limpiar caché</string>
+
+    <!-- Legal Document Content -->
+    <string name="legal_privacy_h1">1. Diseño local primero</string>
+    <string name="legal_privacy_b1">ReefGauge guarda los perfiles de acuario, análisis de agua, tareas de mantenimiento y listas de fauna localmente en tu dispositivo mediante una base de datos Room.</string>
+    <string name="legal_privacy_h2">2. Cero anuncios y cero rastreadores</string>
+    <string name="legal_privacy_b2_format">ReefGauge no incluye SDKs publicitarios de terceros ni analíticas de comportamiento. La compilación %1$s respeta tu privacidad en cada inicio.</string>
+    <string name="legal_privacy_h3">3. Sincronización opcional en la nube (Google Play)</string>
+    <string name="legal_privacy_b3">Si eliges iniciar sesión en la versión de Google Play, tu autenticación y copias JSON del acuario se guardan estrictamente dentro del inquilino aislado de Firebase y la base Firestore dedicada de ReefGauge. Iniciar sesión es totalmente opcional.</string>
+    <string name="legal_privacy_h4">4. Eliminación de cuenta y datos</string>
+    <string name="legal_privacy_b4">Puedes eliminar tu cuenta en la nube y todas tus copias sincronizadas en cualquier momento desde Ajustes -&gt; Cuenta -&gt; Eliminar cuenta. También puedes exportar o borrar los archivos locales cuando quieras.</string>
+
+    <string name="legal_terms_h1">1. Aviso de cuidado del acuario</string>
+    <string name="legal_terms_b1">Las calculadoras químicas, clasificaciones del ciclo del nitrógeno, compatibilidad de especies y consejos de IA de ReefGauge son solo herramientas informativas. Verifica siempre las lecturas con test de reactivos o refractómetros calibrados antes de dosificar.</string>
+    <string name="legal_terms_h2">2. Uso sin conexión y en la nube</string>
+    <string name="legal_terms_b2">Todas las funciones principales funcionan sin conexión y sin cuenta. Si activas la sincronización en la nube en Google Play, eres responsable de conservar copias de tus exportaciones JSON locales.</string>
+    <string name="legal_terms_h3">3. Licencia de código abierto</string>
+    <string name="legal_terms_b3">ReefGauge se distribuye como software de código abierto. Consulta el archivo LICENSE del repositorio y la pantalla de Licencias de código abierto para más detalles.</string>
+
+    <string name="legal_licenses_h1">Núcleo de ReefGauge</string>
+    <string name="legal_licenses_b1">Desarrollado con Kotlin, Jetpack Compose, Material 3, AndroidX Room, DataStore, Navigation y Glance.</string>
+    <string name="legal_licenses_h2">Tipografía</string>
+    <string name="legal_licenses_b2">Outfit (SIL Open Font License 1.1) y JetBrains Mono (SIL Open Font License 1.1).</string>
+    <string name="legal_licenses_h3">Integraciones opcionales de la versión Play</string>
+    <string name="legal_licenses_b3">Las compilaciones de Google Play usan además AndroidX Credential Manager, Firebase Auth, Cloud Firestore y Firebase AI Logic (Gemini). La variante FOSS excluye todo binario propietario.</string>
+
+    <!-- Widget & Notifications -->
+    <string name="widget_header">REEFGAUGE · SALUD DEL ACUARIO</string>
+    <string name="widget_empty_tank">Toca para configurar tu acuario</string>
+    <string name="widget_score_format">%1$d/100</string>
+    <string name="widget_readout_format">NH3 %1$s · NO2 %2$s · NO3 %3$s · pH %4$s</string>
+    <string name="widget_no_logs">Aún no hay análisis</string>
+    <string name="widget_wc_today_format">Próx. cambio: Hoy (%1$d%%)</string>
+    <string name="widget_wc_days_format">Próx. cambio: En %1$dd (%2$d%%)</string>
+    <string name="notif_maintenance_body">Toca mantenimiento programado del acuario. Márcalo hecho o pospón 1 día.</string>
+    <string name="notif_action_mark_done">Cambio de agua hecho</string>
+    <string name="notif_action_snooze">Posponer 1d</string>
+
+    <!-- ViewModel Snackbars & Share Choosers -->
+    <string name="snack_saved_tank_format">Acuario guardado: %1$s</string>
+    <string name="snack_tank_removed">Acuario eliminado</string>
+    <string name="snack_water_test_logged">Análisis registrado</string>
+    <string name="snack_water_test_deleted">Análisis eliminado</string>
+    <string name="snack_task_marked_done">Mantenimiento completado</string>
+    <string name="snack_task_snoozed">Pospuesto 1 día</string>
+    <string name="snack_removed_stock">Quitado de la fauna del acuario</string>
+    <string name="snack_added_stock">Añadido a la fauna del acuario</string>
+    <string name="snack_unlock_advisor_pro">Actualiza a ReefGauge Pro o activa Pro Preview en Ajustes para usar el Asesor IA</string>
+    <string name="snack_pro_unlocked">Vista previa de ReefGauge Pro desbloqueada</string>
+    <string name="snack_switched_free">Cambiado al plan gratuito</string>
+    <string name="snack_entitlement_active">La licencia ReefGauge Pro está activa en este dispositivo.</string>
+    <string name="snack_no_purchase_found">No se encontró compra activa en Play Store. Usa Pro Preview en Ajustes para probar las herramientas Pro.</string>
+    <string name="share_backup_chooser">Compartir copia JSON de ReefGauge</string>
+    <string name="snack_backup_saved_format">Copia guardada en %1$s</string>
+    <string name="snack_restored_format">Restaurado(s) %1$d acuario(s) desde JSON</string>
+    <string name="snack_invalid_backup_format">JSON de copia no válido: %1$s</string>
+    <string name="snack_cache_cleared_format">Eliminado(s) %1$d archivo(s) de caché</string>
+    <string name="snack_cache_already_clean">La caché de exportación ya está limpia</string>
+    <string name="share_csv_chooser">Compartir CSV de química del agua</string>
+    <string name="share_pdf_chooser">Compartir informe PDF del acuario</string>
+    <string name="snack_exported_format">Exportado %1$s</string>
+    <string name="snack_need_task_for_reminder">Crea un acuario con una tarea para probar recordatorios</string>
+    <string name="snack_sent_reminder">Recordatorio de cambio de agua enviado</string>
+    <string name="snack_enable_notifications">Activa el permiso de notificaciones para probar las acciones</string>
+    <string name="snack_signed_in_as_format">Sesión iniciada como %1$s</string>
+    <string name="auth_error_google_failed">Error al iniciar sesión con Google.</string>
+    <string name="snack_welcome_back_format">¡Hola de nuevo, %1$s!</string>
+    <string name="auth_error_unable_sign_in">No se pudo iniciar sesión.</string>
+    <string name="snack_account_created_format">Cuenta creada para %1$s</string>
+    <string name="auth_error_unable_create">No se pudo crear la cuenta.</string>
+    <string name="auth_info_reset_sent_format">Si existe una cuenta para %1$s, se ha enviado un enlace de restablecimiento.</string>
+    <string name="auth_error_reset_failed">No se pudo enviar el correo de restablecimiento.</string>
+    <string name="snack_sign_in_to_sync">Inicia sesión para sincronizar tu registro en la nube.</string>
+    <string name="snack_cloud_sync_complete">Sincronización en la nube completada</string>
+    <string name="snack_cloud_sync_unavailable">Sincronización en la nube no disponible ahora</string>
+    <string name="snack_signed_out">Sesión cerrada. Tus acuarios y análisis locales siguen seguros en este dispositivo.</string>
+    <string name="snack_account_deleted">Cuenta en la nube y copias eliminadas permanentemente. Los datos locales permanecen en el dispositivo.</string>
+    <string name="auth_error_google_verify_failed">Falló la verificación con Google.</string>
+    <string name="auth_error_password_verify_failed">Falló la verificación de contraseña.</string>
+</resources>

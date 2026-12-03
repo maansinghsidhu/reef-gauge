@@ -1,0 +1,21 @@
+ReefGauge è il diario offline per parametri dell'acqua, monitoraggio del ciclo dell'azoto e calcolatore di dosaggio pensato per appassionati di barriera corallina, plantacquari e acqua dolce. Avvio istantaneo senza login obbligatori, abbonamenti o telemetria.
+
+### 🌊 Funzioni principali (Piano Free - 100% offline e senza pubblicità)
+• **Avvio istantaneo offline**: Zero account obbligatori e zero telemetria. I tuoi dati restano privati in un database Room locale.
+• **Indicatori colorimetrici di zona sicura**: Registra e monitora Ammoniaca (NH3), Nitriti (NO2), Nitrati (NO3), pH, KH, GH, Temperatura, Salinità (SG), Calcio (Ca), Alcalinità (Alk) e Magnesio (Mg).
+• **Tracker del ciclo dell'azoto**: Avanzamento passo dopo passo della maturazione con promemoria per cambi d'acqua e filtro.
+• **Calcolatore volume e cambio acqua**: Calcolo netto in litri/galloni sottraendo fondo e rocce.
+• **Database delle specie**: Oltre 84 schede per acqua dolce e marina con range di temperatura, pH e difficoltà.
+• **Backup e ripristino locale**: Esportazione e importazione JSON sicura sul tuo dispositivo.
+
+### ⚡ Funzioni Pro (Selettore Free ↔ Anteprima Pro in Impostazioni)
+• **Dashboard multi-vasca**: Gestisci infiniti acquari reef, plantumati, ciclidi e caridina con target dedicati.
+• **Calcolatori di dosaggio avanzati**: Protocolli EI/PPS-Pro per piante e Two-Part (Ca, Alk, Mg) per il marino.
+• **Chimica avanzata**: Ammoniaca libera tossica (NH3) e calcolatore Drop-Checker CO2.
+• **Matrice di compatibilità**: Previeni conflitti di aggressività o valori tra le specie.
+• **Consulente IA**: Firebase AI Logic (Gemini) nella versione Play o regole euristiche offline nella FOSS.
+• **Report stampabili**: Esporta riepiloghi PDF e log CSV direttamente in locale.
+
+### 🔒 Privacy trasparente e doppia variante
+• **Zero tracciamento cloud**: Storage Room locale con backup cloud facoltativo su Google Play.
+• **Build FOSS e Play**: La versione FOSS è 100% open source senza tracker o Firebase; la Play offre login Google facoltativo ed eliminazione completa dell'account.

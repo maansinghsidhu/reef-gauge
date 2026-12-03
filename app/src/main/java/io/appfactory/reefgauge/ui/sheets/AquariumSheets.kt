@@ -28,11 +28,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.reefgauge.R
 import io.appfactory.reefgauge.domain.model.TankProfile
 import io.appfactory.reefgauge.domain.model.TankType
 import io.appfactory.reefgauge.domain.model.WaterTestLog
@@ -67,7 +69,10 @@ fun LogWaterTestSheet(tank: TankProfile, onDismiss: () -> Unit, onSave: (WaterTe
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Log Water Test · ${tank.name}", style = MaterialTheme.typography.titleLarge)
+            Text(
+                stringResource(R.string.sheet_log_test_title_format, tank.name),
+                style = MaterialTheme.typography.titleLarge,
+            )
             CoreParameterFields(
                 nh3,
                 no2,
@@ -99,12 +104,12 @@ fun LogWaterTestSheet(tank: TankProfile, onDismiss: () -> Unit, onSave: (WaterTe
             OutlinedTextField(
                 value = notes,
                 onValueChange = { notes = it },
-                label = { Text("Notes (optional)") },
+                label = { Text(stringResource(R.string.sheet_notes_optional)) },
                 modifier = Modifier.fillMaxWidth().testTag("input_notes"),
                 singleLine = true,
             )
             SheetActionButtons(
-                confirmLabel = "Save Reading",
+                confirmLabel = stringResource(R.string.sheet_save_reading),
                 confirmTag = "save_water_test_button",
                 onDismiss = onDismiss,
                 onConfirm = {
@@ -170,18 +175,43 @@ private fun CoreParameterFields(
     onTempChange: (String) -> Unit,
 ) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        SheetDecimalField("NH3 (ppm)", nh3, onNh3Change, Modifier.weight(1f).testTag("input_nh3"))
-        SheetDecimalField("NO2 (ppm)", no2, onNo2Change, Modifier.weight(1f).testTag("input_no2"))
+        SheetDecimalField(
+            stringResource(R.string.field_nh3_ppm),
+            nh3,
+            onNh3Change,
+            Modifier.weight(1f).testTag("input_nh3"),
+        )
+        SheetDecimalField(
+            stringResource(R.string.field_no2_ppm),
+            no2,
+            onNo2Change,
+            Modifier.weight(1f).testTag("input_no2"),
+        )
     }
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        SheetDecimalField("NO3 (ppm)", no3, onNo3Change, Modifier.weight(1f).testTag("input_no3"))
-        SheetDecimalField("pH", ph, onPhChange, Modifier.weight(1f).testTag("input_ph"))
+        SheetDecimalField(
+            stringResource(R.string.field_no3_ppm),
+            no3,
+            onNo3Change,
+            Modifier.weight(1f).testTag("input_no3"),
+        )
+        SheetDecimalField(stringResource(R.string.calc_ph), ph, onPhChange, Modifier.weight(1f).testTag("input_ph"))
     }
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        SheetDecimalField("KH (dKH)", kh, onKhChange, Modifier.weight(1f).testTag("input_kh"))
-        SheetDecimalField("GH (dGH)", gh, onGhChange, Modifier.weight(1f).testTag("input_gh"))
+        SheetDecimalField(stringResource(R.string.calc_kh_dkh), kh, onKhChange, Modifier.weight(1f).testTag("input_kh"))
+        SheetDecimalField(
+            stringResource(R.string.field_gh_dgh),
+            gh,
+            onGhChange,
+            Modifier.weight(1f).testTag("input_gh"),
+        )
     }
-    SheetDecimalField("Temp (°C)", tempC, onTempChange, Modifier.fillMaxWidth().testTag("input_temp"))
+    SheetDecimalField(
+        stringResource(R.string.calc_temp_c),
+        tempC,
+        onTempChange,
+        Modifier.fillMaxWidth().testTag("input_temp"),
+    )
 }
 
 @Composable
@@ -196,12 +226,12 @@ private fun MarineParameterFields(
     onMgChange: (String) -> Unit,
 ) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        SheetDecimalField("SG", salinitySg, onSalinityChange, Modifier.weight(1f))
-        SheetDecimalField("Ca (ppm)", caPpm, onCaChange, Modifier.weight(1f))
+        SheetDecimalField(stringResource(R.string.field_sg), salinitySg, onSalinityChange, Modifier.weight(1f))
+        SheetDecimalField(stringResource(R.string.field_ca_ppm), caPpm, onCaChange, Modifier.weight(1f))
     }
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        SheetDecimalField("Alk (dKH)", alkDkh, onAlkChange, Modifier.weight(1f))
-        SheetDecimalField("Mg (ppm)", mgPpm, onMgChange, Modifier.weight(1f))
+        SheetDecimalField(stringResource(R.string.field_alk_dkh), alkDkh, onAlkChange, Modifier.weight(1f))
+        SheetDecimalField(stringResource(R.string.field_mg_ppm), mgPpm, onMgChange, Modifier.weight(1f))
     }
 }
 
@@ -215,6 +245,8 @@ fun AddTankSheet(onDismiss: () -> Unit, onSave: (TankProfile) -> Unit) {
     var wcInterval by rememberSaveable { mutableStateOf("7") }
 
     val selectedType = runCatching { TankType.valueOf(tankTypeName) }.getOrDefault(TankType.FRESHWATER_COMMUNITY)
+    val typeLabel = stringResource(selectedType.displayNameRes)
+    val defaultTankName = stringResource(R.string.sheet_default_tank_name_format, typeLabel)
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
@@ -228,47 +260,45 @@ fun AddTankSheet(onDismiss: () -> Unit, onSave: (TankProfile) -> Unit) {
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Add Aquarium", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.sheet_add_tank_title), style = MaterialTheme.typography.titleLarge)
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it },
-                label = { Text("Tank Name (e.g., Nano Reef 90L)") },
+                label = { Text(stringResource(R.string.sheet_tank_name_hint)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth().testTag("input_tank_name"),
             )
-            Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                TankType.entries.forEach { option ->
-                    FilterChip(
-                        selected = option == selectedType,
-                        onClick = { tankTypeName = option.name },
-                        label = { Text(option.displayName, maxLines = 1) },
-                    )
-                }
-            }
+            TankTypeChipRow(selectedType = selectedType, onSelect = { tankTypeName = it.name })
             SheetDecimalField(
-                "Volume (L)",
+                stringResource(R.string.field_volume_l),
                 volumeLiters,
                 { volumeLiters = it },
                 Modifier.fillMaxWidth().testTag("input_tank_volume"),
             )
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SheetDecimalField("WC %", wcPercent, { wcPercent = it }, Modifier.weight(1f))
-                SheetDecimalField("Interval (d)", wcInterval, { wcInterval = it }, Modifier.weight(1f))
+                SheetDecimalField(
+                    label = stringResource(R.string.field_wc_pct),
+                    value = wcPercent,
+                    onValueChange = { wcPercent = it },
+                    modifier = Modifier.weight(1f),
+                )
+                SheetDecimalField(
+                    label = stringResource(R.string.field_interval_d),
+                    value = wcInterval,
+                    onValueChange = { wcInterval = it },
+                    modifier = Modifier.weight(1f),
+                )
             }
             SheetActionButtons(
-                confirmLabel = "Create Tank",
+                confirmLabel = stringResource(R.string.sheet_create_tank),
                 confirmTag = "save_tank_button",
                 onDismiss = onDismiss,
                 onConfirm = {
                     val now = System.currentTimeMillis()
-                    val cleanName = name.trim().ifBlank { "${selectedType.displayName} Tank" }
                     onSave(
                         TankProfile(
                             id = UUID.randomUUID().toString(),
-                            name = cleanName,
+                            name = name.trim().ifBlank { defaultTankName },
                             tankType = selectedType,
                             volumeLiters = (volumeLiters.toDoubleOrNull() ?: 75.0).coerceAtLeast(5.0),
                             waterChangePercent = (wcPercent.toIntOrNull() ?: 25).coerceIn(5, 80),
@@ -285,6 +315,22 @@ fun AddTankSheet(onDismiss: () -> Unit, onSave: (TankProfile) -> Unit) {
 }
 
 @Composable
+private fun TankTypeChipRow(selectedType: TankType, onSelect: (TankType) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        TankType.entries.forEach { option ->
+            FilterChip(
+                selected = option == selectedType,
+                onClick = { onSelect(option) },
+                label = { Text(stringResource(option.displayNameRes), maxLines = 1) },
+            )
+        }
+    }
+}
+
+@Composable
 private fun SheetActionButtons(
     confirmLabel: String,
     confirmTag: String,
@@ -295,7 +341,7 @@ private fun SheetActionButtons(
         modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        TextButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text("Cancel") }
+        TextButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.action_cancel)) }
         Button(onClick = onConfirm, modifier = Modifier.weight(1f).testTag(confirmTag)) { Text(confirmLabel) }
     }
 }
@@ -305,12 +351,12 @@ fun RestoreBackupDialog(onDismiss: () -> Unit, onRestore: (String) -> Unit) {
     var jsonText by rememberSaveable { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Restore Local JSON Backup") },
+        title = { Text(stringResource(R.string.dialog_restore_title)) },
         text = {
             OutlinedTextField(
                 value = jsonText,
                 onValueChange = { jsonText = it },
-                label = { Text("Paste ReefGauge backup JSON") },
+                label = { Text(stringResource(R.string.dialog_restore_label)) },
                 minLines = 4,
                 maxLines = 8,
                 modifier = Modifier.fillMaxWidth(),
@@ -324,10 +370,10 @@ fun RestoreBackupDialog(onDismiss: () -> Unit, onRestore: (String) -> Unit) {
                 },
                 enabled = jsonText.isNotBlank(),
             ) {
-                Text("Restore")
+                Text(stringResource(R.string.action_restore))
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
     )
 }
 
