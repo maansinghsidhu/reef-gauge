@@ -477,4 +477,6 @@
     <string name="snack_account_deleted">Cloud account and synced backups permanently deleted. Local tank data remains on-device.</string>
     <string name="auth_error_google_verify_failed">Google verification failed.</string>
     <string name="auth_error_password_verify_failed">Password verification failed.</string>
+    <string name="sub_start_trial_format">Start 7-Day Free Trial (%1$s)</string>
+    <string name="sub_billing_disclosure">Subscriptions are billed via Google Play and auto-renew unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in Google Play.</string>
 </resources>

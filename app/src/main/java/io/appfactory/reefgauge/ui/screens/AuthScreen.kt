@@ -1,6 +1,7 @@
 package io.appfactory.reefgauge.ui.screens
 
 import android.content.Context
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -8,11 +9,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -86,6 +89,7 @@ fun AuthScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val activity = LocalActivity.current
     var isCreateAccount by rememberSaveable { mutableStateOf(false) }
     var displayName by rememberSaveable { mutableStateOf("") }
     var email by rememberSaveable { mutableStateOf("") }
@@ -96,6 +100,7 @@ fun AuthScreen(
 
     Scaffold(
         modifier = modifier.fillMaxSize().testTag("auth_screen"),
+        contentWindowInsets = WindowInsets.safeDrawing,
         containerColor = MaterialTheme.colorScheme.background,
     ) { innerPadding ->
         AuthScreenBody(
@@ -110,7 +115,7 @@ fun AuthScreen(
             onGoogleClick = {
                 localValidationError = null
                 onClearMessages()
-                onGoogleSignIn(context)
+                onGoogleSignIn(activity ?: context)
             },
             onModeChange = { create ->
                 isCreateAccount = create

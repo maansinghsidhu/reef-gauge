@@ -14,6 +14,7 @@ import io.appfactory.reefgauge.domain.model.WaterTestLog
 import io.appfactory.reefgauge.platform.AccountState
 import io.appfactory.reefgauge.platform.AppTier
 import io.appfactory.reefgauge.platform.AuthCapabilities
+import io.appfactory.reefgauge.platform.BillingCatalogState
 import io.appfactory.reefgauge.platform.CloudSyncState
 import io.appfactory.reefgauge.platform.DeleteAccountResult
 import io.appfactory.reefgauge.platform.EntitlementSource
@@ -22,6 +23,8 @@ data class ReefGaugeUiState(
     val isLoading: Boolean = true,
     val tier: AppTier = AppTier.FREE,
     val entitlementSource: EntitlementSource = EntitlementSource.DEFAULT_FREE,
+    val isBillingLive: Boolean = false,
+    val billingCatalog: BillingCatalogState = BillingCatalogState(),
     val accountState: AccountState = AccountState.SignedOut,
     val authCapabilities: AuthCapabilities = AuthCapabilities(),
     val syncState: CloudSyncState = CloudSyncState(),

@@ -1,5 +1,6 @@
 package io.appfactory.reefgauge.ui.state
 
+import android.app.Activity
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -25,6 +26,8 @@ import io.appfactory.reefgauge.platform.AccountState
 import io.appfactory.reefgauge.platform.AiAdvisorRepository
 import io.appfactory.reefgauge.platform.AppLocaleManager
 import io.appfactory.reefgauge.platform.AppTier
+import io.appfactory.reefgauge.platform.BillingCatalogState
+import io.appfactory.reefgauge.platform.BillingPlan
 import io.appfactory.reefgauge.platform.CloudSyncRepository
 import io.appfactory.reefgauge.platform.CloudSyncState
 import io.appfactory.reefgauge.platform.DeleteAccountResult
@@ -71,15 +74,23 @@ class ReefGaugeViewModel(
             CoreSnapshot(tanks, tests, tasks, stock, prefs)
         }
 
-    private val platformFlow =
+    private val entitlementFlow =
         combine(
             entitlementRepository.tier,
             entitlementRepository.source,
+            entitlementRepository.billingCatalog,
+        ) { tier, source, catalog ->
+            Triple(tier, source, catalog)
+        }
+
+    private val platformFlow =
+        combine(
+            entitlementFlow,
             accountAuthRepository.accountState,
             cloudSyncRepository.syncState,
             selectedGaugeParam,
-        ) { tier, source, account, sync, param ->
-            PlatformSnapshot(tier, source, account, sync, param)
+        ) { (tier, source, catalog), account, sync, param ->
+            PlatformSnapshot(tier, source, catalog, account, sync, param)
         }
 
     private val transientFlow =
@@ -131,6 +142,8 @@ class ReefGaugeViewModel(
                 isLoading = false,
                 tier = platform.tier,
                 entitlementSource = platform.source,
+                isBillingLive = entitlementRepository.isBillingLive,
+                billingCatalog = platform.billingCatalog,
                 accountState = platform.account,
                 authCapabilities = accountAuthRepository.capabilities,
                 syncState = platform.sync,
@@ -162,6 +175,7 @@ class ReefGaugeViewModel(
             started = SharingStarted.WhileSubscribed(5_000L),
             initialValue =
             ReefGaugeUiState(
+                isBillingLive = entitlementRepository.isBillingLive,
                 advisorProviderLabel = aiAdvisorRepository.providerLabel,
                 authCapabilities = accountAuthRepository.capabilities,
             ),
@@ -284,6 +298,29 @@ class ReefGaugeViewModel(
                     if (tier == AppTier.PRO) R.string.snack_pro_unlocked else R.string.snack_switched_free,
                 )
             TankHealthWidgetUpdater.refreshAsync(appContext)
+        }
+    }
+
+    fun refreshEntitlements() {
+        viewModelScope.launch(Dispatchers.IO) {
+            entitlementRepository.refreshEntitlements()
+            TankHealthWidgetUpdater.refreshAsync(appContext)
+        }
+    }
+
+    fun launchSubscriptionPurchase(activity: Activity?, plan: BillingPlan) {
+        viewModelScope.launch(Dispatchers.IO) {
+            val result = entitlementRepository.launchSubscriptionPurchase(activity, plan)
+            result.fold(
+                onSuccess = { msg ->
+                    snackbarMessage.value = msg
+                    TankHealthWidgetUpdater.refreshAsync(appContext)
+                },
+                onFailure = { err ->
+                    val fallback = localizedContext().getString(R.string.snack_no_purchase_found)
+                    snackbarMessage.value = err.message ?: fallback
+                },
+            )
         }
     }
 
@@ -617,6 +654,7 @@ class ReefGaugeViewModel(
     private data class PlatformSnapshot(
         val tier: AppTier,
         val source: EntitlementSource,
+        val billingCatalog: BillingCatalogState,
         val account: AccountState,
         val sync: CloudSyncState,
         val selectedParam: ParameterKind,

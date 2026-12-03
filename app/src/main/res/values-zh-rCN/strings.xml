@@ -454,4 +454,6 @@
     <string name="snack_account_deleted">云端账号与同步备份已永久删除，本地数据保留在本机。</string>
     <string name="auth_error_google_verify_failed">Google 验证失败。</string>
     <string name="auth_error_password_verify_failed">密码验证失败。</string>
+    <string name="sub_start_trial_format">开始 7 天免费试用（%1$s）</string>
+    <string name="sub_billing_disclosure">订阅将通过 Google Play 计费，除非在当前周期结束前至少 24 小时取消，否则将自动续订。您可随时在 Google Play 中管理或取消。</string>
 </resources>

@@ -1,13 +1,20 @@
 package io.appfactory.reefgauge.ui
 
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AutoAwesome
@@ -51,6 +58,7 @@ import io.appfactory.reefgauge.domain.model.TankProfile
 import io.appfactory.reefgauge.domain.model.ThemeMode
 import io.appfactory.reefgauge.domain.model.WaterTestLog
 import io.appfactory.reefgauge.platform.AppTier
+import io.appfactory.reefgauge.platform.BillingPlan
 import io.appfactory.reefgauge.platform.MaintenanceNotificationHelper
 import io.appfactory.reefgauge.ui.screens.AdvisorScreen
 import io.appfactory.reefgauge.ui.screens.AuthScreen
@@ -91,6 +99,7 @@ data class AppRootActions(
     val onExportPdf: () -> Unit = {},
     val onExportCsv: () -> Unit = {},
     val onSetTier: (AppTier) -> Unit = {},
+    val onLaunchPurchase: (Activity?, BillingPlan) -> Unit = { _, _ -> },
     val onRestorePurchases: () -> Unit = {},
     val onSetUseFahrenheit: (Boolean) -> Unit = {},
     val onSetUseGallons: (Boolean) -> Unit = {},
@@ -135,6 +144,7 @@ fun AppRoot(viewModel: ReefGaugeViewModel, initialShortcutAction: String? = null
                 onExportPdf = viewModel::exportPdfReport,
                 onExportCsv = viewModel::exportCsvReport,
                 onSetTier = viewModel::setPreviewTier,
+                onLaunchPurchase = viewModel::launchSubscriptionPurchase,
                 onRestorePurchases = viewModel::restorePurchasesPreview,
                 onSetUseFahrenheit = viewModel::setUseFahrenheit,
                 onSetUseGallons = viewModel::setUseGallons,
@@ -283,10 +293,13 @@ private fun AppRootScreenHost(
             BackHandler { onSetShowSubscriptionScreen(false) }
             SubscriptionScreen(
                 currentTier = state.tier,
+                isBillingLive = state.isBillingLive,
+                billingCatalog = state.billingCatalog,
                 isCloudSupported = state.authCapabilities.isCloudSyncSupported,
                 snackbarMessage = state.snackbarMessage,
                 onClearSnackbar = actions.onClearSnackbar,
                 onSetTier = actions.onSetTier,
+                onLaunchPurchase = actions.onLaunchPurchase,
                 onRestorePurchases = actions.onRestorePurchases,
                 onManagePlaySubscription = { openPlaySubscriptions(context) },
                 onOpenPrivacyPolicy = { onOpenLegalSheet("PRIVACY") },
@@ -295,37 +308,84 @@ private fun AppRootScreenHost(
             )
         }
         else -> {
-            Scaffold(
-                modifier = Modifier.fillMaxSize(),
-                topBar = { ReefGaugeTopBar(isPro = state.isPro) },
-                snackbarHost = { SnackbarHost(snackbarHostState) },
-                floatingActionButton = {
-                    ReefGaugeLogFab(
-                        visible = currentTab == ReefTab.DASHBOARD && state.activeTank != null,
-                        onClick = onOpenLogSheet,
-                    )
+            MainAppScaffold(
+                currentTab = currentTab,
+                selectedTabIndex = selectedTabIndex,
+                calcInitialTab = calcInitialTab,
+                state = state,
+                actions = actions,
+                snackbarHostState = snackbarHostState,
+                onSelectTab = onSelectTab,
+                onOpenLogSheet = onOpenLogSheet,
+                onOpenAddTankSheet = onOpenAddTankSheet,
+                onOpenRestoreDialog = onOpenRestoreDialog,
+                onOpenAuthScreen = {
+                    actions.onClearAuthMessages()
+                    onSetShowAuthScreen(true)
                 },
-                bottomBar = { ReefGaugeBottomBar(selectedTabIndex, onSelectTab) },
-            ) { innerPadding ->
-                AppTabHost(
-                    currentTab = currentTab,
-                    calcInitialTab = calcInitialTab,
-                    state = state,
-                    actions = actions,
-                    onOpenAddTank = onOpenAddTankSheet,
-                    onOpenLogTest = onOpenLogSheet,
-                    onOpenRestoreBackup = onOpenRestoreDialog,
-                    onOpenAuthScreen = {
-                        actions.onClearAuthMessages()
-                        onSetShowAuthScreen(true)
-                    },
-                    onOpenSubscriptionScreen = { onSetShowSubscriptionScreen(true) },
-                    onOpenPrivacyPolicy = { onOpenLegalSheet("PRIVACY") },
-                    onOpenTermsOfService = { onOpenLegalSheet("TERMS") },
-                    modifier = Modifier.padding(innerPadding),
-                )
-            }
+                onOpenSubscriptionScreen = { onSetShowSubscriptionScreen(true) },
+                onOpenLegalSheet = onOpenLegalSheet,
+            )
         }
+    }
+}
+
+@Suppress("LongParameterList")
+@Composable
+private fun MainAppScaffold(
+    currentTab: ReefTab,
+    selectedTabIndex: Int,
+    calcInitialTab: Int,
+    state: ReefGaugeUiState,
+    actions: AppRootActions,
+    snackbarHostState: SnackbarHostState,
+    onSelectTab: (Int) -> Unit,
+    onOpenLogSheet: () -> Unit,
+    onOpenAddTankSheet: () -> Unit,
+    onOpenRestoreDialog: () -> Unit,
+    onOpenAuthScreen: () -> Unit,
+    onOpenSubscriptionScreen: () -> Unit,
+    onOpenLegalSheet: (String) -> Unit,
+) {
+    val barInsets = WindowInsets.systemBars.union(WindowInsets.displayCutout)
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        contentWindowInsets = barInsets,
+        topBar = {
+            ReefGaugeTopBar(
+                isPro = state.isPro,
+                windowInsets = barInsets.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top),
+            )
+        },
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+        floatingActionButton = {
+            ReefGaugeLogFab(
+                visible = currentTab == ReefTab.DASHBOARD && state.activeTank != null,
+                onClick = onOpenLogSheet,
+            )
+        },
+        bottomBar = {
+            ReefGaugeBottomBar(
+                selectedTabIndex = selectedTabIndex,
+                onSelectTab = onSelectTab,
+                windowInsets = barInsets.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
+            )
+        },
+    ) { innerPadding ->
+        AppTabHost(
+            currentTab = currentTab,
+            calcInitialTab = calcInitialTab,
+            state = state,
+            actions = actions,
+            onOpenAddTank = onOpenAddTankSheet,
+            onOpenLogTest = onOpenLogSheet,
+            onOpenRestoreBackup = onOpenRestoreDialog,
+            onOpenAuthScreen = onOpenAuthScreen,
+            onOpenSubscriptionScreen = onOpenSubscriptionScreen,
+            onOpenPrivacyPolicy = { onOpenLegalSheet("PRIVACY") },
+            onOpenTermsOfService = { onOpenLegalSheet("TERMS") },
+            modifier = Modifier.padding(innerPadding),
+        )
     }
 }
 
@@ -370,7 +430,7 @@ private fun ShortcutHandlerEffect(action: String?, onOpenLogTest: () -> Unit, on
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ReefGaugeTopBar(isPro: Boolean) {
+private fun ReefGaugeTopBar(isPro: Boolean, windowInsets: WindowInsets) {
     TopAppBar(
         title = {
             Text(
@@ -380,13 +440,14 @@ private fun ReefGaugeTopBar(isPro: Boolean) {
                 overflow = TextOverflow.Ellipsis,
             )
         },
+        windowInsets = windowInsets,
         colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
     )
 }
 
 @Composable
-private fun ReefGaugeBottomBar(selectedTabIndex: Int, onSelectTab: (Int) -> Unit) {
-    NavigationBar {
+private fun ReefGaugeBottomBar(selectedTabIndex: Int, onSelectTab: (Int) -> Unit, windowInsets: WindowInsets) {
+    NavigationBar(windowInsets = windowInsets) {
         ReefTab.entries.forEachIndexed { idx, tab ->
             val label = stringResource(tab.labelRes)
             NavigationBarItem(

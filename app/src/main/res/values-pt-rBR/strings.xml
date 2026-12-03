@@ -454,4 +454,6 @@
     <string name="snack_account_deleted">Conta na nuvem e backups excluídos permanentemente. Dados locais mantidos no dispositivo.</string>
     <string name="auth_error_google_verify_failed">Falha na verificação do Google.</string>
     <string name="auth_error_password_verify_failed">Falha na verificação da senha.</string>
+    <string name="sub_start_trial_format">Iniciar teste grátis de 7 dias (%1$s)</string>
+    <string name="sub_billing_disclosure">As assinaturas são cobradas pelo Google Play e renovadas automaticamente, salvo cancelamento com pelo menos 24 horas de antecedência. Gerencie ou cancele no Google Play.</string>
 </resources>

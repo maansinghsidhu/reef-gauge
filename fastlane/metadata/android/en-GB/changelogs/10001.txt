@@ -1,0 +1,1 @@
+Launch release: Android 16 (API 36) adaptive edge-to-edge UI, Google Play Billing 8 with 7-day free trial support, adaptive launcher icon, and R8 performance optimisations.

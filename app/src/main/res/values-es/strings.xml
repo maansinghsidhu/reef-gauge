@@ -477,4 +477,6 @@
     <string name="snack_account_deleted">Cuenta en la nube y copias eliminadas permanentemente. Los datos locales permanecen en el dispositivo.</string>
     <string name="auth_error_google_verify_failed">Falló la verificación con Google.</string>
     <string name="auth_error_password_verify_failed">Falló la verificación de contraseña.</string>
+    <string name="sub_start_trial_format">Iniciar prueba gratis de 7 días (%1$s)</string>
+    <string name="sub_billing_disclosure">Las suscripciones se cobran a través de Google Play y se renuevan automáticamente salvo que se cancelen al menos 24 horas antes del fin del periodo actual. Gestiona o cancela en Google Play.</string>
 </resources>

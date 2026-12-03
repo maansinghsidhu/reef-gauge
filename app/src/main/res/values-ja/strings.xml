@@ -454,4 +454,6 @@
     <string name="snack_account_deleted">クラウドアカウントと同期バックアップを完全に削除しました。ローカルデータは端末に残ります。</string>
     <string name="auth_error_google_verify_failed">Google認証に失敗しました。</string>
     <string name="auth_error_password_verify_failed">パスワード確認に失敗しました。</string>
+    <string name="sub_start_trial_format">7日間の無料トライアルを開始（%1$s）</string>
+    <string name="sub_billing_disclosure">サブスクリプションは Google Play で課金され、期間終了の24時間前までに解約しない限り自動更新されます。Google Play からいつでも管理・解約できます。</string>
 </resources>

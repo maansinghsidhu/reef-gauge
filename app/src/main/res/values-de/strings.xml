@@ -454,4 +454,6 @@
     <string name="snack_account_deleted">Cloud-Konto und Backups dauerhaft gelöscht. Lokale Daten bleiben auf dem Gerät.</string>
     <string name="auth_error_google_verify_failed">Google-Bestätigung fehlgeschlagen.</string>
     <string name="auth_error_password_verify_failed">Passwortbestätigung fehlgeschlagen.</string>
+    <string name="sub_start_trial_format">7 Tage kostenlos testen (%1$s)</string>
+    <string name="sub_billing_disclosure">Abonnements werden über Google Play abgerechnet und verlängern sich automatisch, sofern sie nicht mindestens 24 Stunden vor Ablauf gekündigt werden. Jederzeit in Google Play verwaltbar.</string>
 </resources>

@@ -454,4 +454,6 @@
     <string name="snack_account_deleted">Bulut hesabı ve eşitlenmiş yedekler kalıcı olarak silindi. Yerel veriler cihazda kalır.</string>
     <string name="auth_error_google_verify_failed">Google doğrulaması başarısız.</string>
     <string name="auth_error_password_verify_failed">Şifre doğrulaması başarısız.</string>
+    <string name="sub_start_trial_format">7 Günlük Ücretsiz Denemeyi Başlat (%1$s)</string>
+    <string name="sub_billing_disclosure">Abonelikler Google Play üzerinden faturalandırılır ve dönem bitiminden en az 24 saat önce iptal edilmezse otomatik yenilenir. Google Play üzerinden istediğiniz zaman yönetin.</string>
 </resources>

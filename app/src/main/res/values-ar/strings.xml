@@ -454,4 +454,6 @@
     <string name="snack_account_deleted">تم حذف الحساب السحابي والنسخ المتزامنة نهائيًا. تبقى البيانات المحلية على الجهاز.</string>
     <string name="auth_error_google_verify_failed">فشل التحقق عبر Google.</string>
     <string name="auth_error_password_verify_failed">فشل التحقق من كلمة المرور.</string>
+    <string name="sub_start_trial_format">ابدأ تجربة مجانية لمدة 7 أيام (%1$s)</string>
+    <string name="sub_billing_disclosure">تتم فوترة الاشتراكات عبر Google Play وتتجدد تلقائيًا ما لم يتم إلغاؤها قبل 24 ساعة على الأقل من نهاية الفترة الحالية. يمكنك الإدارة أو الإلغاء في أي وقت من Google Play.</string>
 </resources>

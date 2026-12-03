@@ -14,13 +14,13 @@ plugins {
 
 android {
     namespace = "io.appfactory.reefgauge"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "io.appfactory.reefgauge"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 10000
+        targetSdk = 36
+        versionCode = 10001
         versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -45,6 +45,7 @@ android {
         }
         create("play") {
             dimension = "distribution"
+            buildConfigField("boolean", "BILLING_ENABLED", "true")
             buildConfigField(
                 "String",
                 "FIREBASE_TENANT_ID",
@@ -59,6 +60,7 @@ android {
     }
 
     val keystorePropsFile = rootProject.file("keystore.properties")
+    val envKeystorePath = System.getenv("PLAY_KEYSTORE_PATH")
     signingConfigs {
         if (keystorePropsFile.exists()) {
             val props = Properties().apply { keystorePropsFile.inputStream().use { load(it) } }
@@ -68,6 +70,13 @@ android {
                 keyAlias = props.getProperty("keyAlias")
                 keyPassword = props.getProperty("keyPassword")
             }
+        } else if (!envKeystorePath.isNullOrBlank() && file(envKeystorePath).exists()) {
+            create("release") {
+                storeFile = file(envKeystorePath)
+                storePassword = System.getenv("PLAY_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("PLAY_KEY_ALIAS")
+                keyPassword = System.getenv("PLAY_KEY_PASSWORD")
+            }
         }
     }
 
@@ -75,6 +84,9 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            ndk {
+                debugSymbolLevel = "FULL"
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
@@ -122,6 +134,13 @@ android {
         abortOnError = true
         warningsAsErrors = false
         checkReleaseBuilds = false
+    }
+
+    bundle {
+        language {
+            // Keep all 13 bundled strings inside Play AAB so the in-app language picker works offline
+            enableSplit = false
+        }
     }
 }
 
@@ -183,7 +202,8 @@ dependencies {
     "playImplementation"(libs.firebase.firestore)
     "playImplementation"(libs.firebase.ai)
     "playImplementation"(libs.kotlinx.coroutines.play.services)
-    "playImplementation"("com.google.android.play:review-ktx:2.0.2")
+    "playImplementation"(libs.play.billing.ktx)
+    "playImplementation"(libs.play.review.ktx)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)

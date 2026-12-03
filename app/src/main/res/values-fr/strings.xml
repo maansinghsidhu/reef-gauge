@@ -454,4 +454,6 @@
     <string name="snack_account_deleted">Compte cloud et sauvegardes supprimés. Vos données locales restent sur l\'appareil.</string>
     <string name="auth_error_google_verify_failed">Échec de vérification Google.</string>
     <string name="auth_error_password_verify_failed">Échec de vérification du mot de passe.</string>
+    <string name="sub_start_trial_format">Essai gratuit de 7 jours (%1$s)</string>
+    <string name="sub_billing_disclosure">Les abonnements sont facturés via Google Play et renouvelés automatiquement sauf annulation au moins 24 heures avant la fin de la période en cours. Gérez ou annulez dans Google Play.</string>
 </resources>

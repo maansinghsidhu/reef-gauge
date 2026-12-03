@@ -454,4 +454,6 @@
     <string name="snack_account_deleted">Account cloud e backup eliminati definitivamente. I dati locali restano sul dispositivo.</string>
     <string name="auth_error_google_verify_failed">Verifica Google non riuscita.</string>
     <string name="auth_error_password_verify_failed">Verifica password non riuscita.</string>
+    <string name="sub_start_trial_format">Inizia prova gratuita di 7 giorni (%1$s)</string>
+    <string name="sub_billing_disclosure">Gli abbonamenti vengono addebitati tramite Google Play e si rinnovano automaticamente se non annullati almeno 24 ore prima della scadenza. Gestisci o annulla su Google Play.</string>
 </resources>

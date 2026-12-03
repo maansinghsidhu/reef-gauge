@@ -454,4 +454,6 @@
     <string name="snack_account_deleted">Akun cloud dan cadangan dihapus permanen. Data lokal tetap di perangkat.</string>
     <string name="auth_error_google_verify_failed">Verifikasi Google gagal.</string>
     <string name="auth_error_password_verify_failed">Verifikasi kata sandi gagal.</string>
+    <string name="sub_start_trial_format">Mulai Uji Coba Gratis 7 Hari (%1$s)</string>
+    <string name="sub_billing_disclosure">Langganan ditagih melalui Google Play dan diperpanjang otomatis kecuali dibatalkan minimal 24 jam sebelum periode berakhir. Kelola atau batalkan kapan saja di Google Play.</string>
 </resources>

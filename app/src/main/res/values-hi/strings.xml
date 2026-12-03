@@ -454,4 +454,6 @@
     <string name="snack_account_deleted">क्लाउड खाता और सिंक बैकअप स्थायी रूप से हटाए गए। स्थानीय डेटा डिवाइस पर रहेगा।</string>
     <string name="auth_error_google_verify_failed">Google सत्यापन विफल रहा।</string>
     <string name="auth_error_password_verify_failed">पासवर्ड सत्यापन विफल रहा।</string>
+    <string name="sub_start_trial_format">7-दिन का निःशुल्क ट्रायल शुरू करें (%1$s)</string>
+    <string name="sub_billing_disclosure">सदस्यता का बिल Google Play के माध्यम से लिया जाता है और अवधि समाप्त होने से कम से कम 24 घंटे पहले रद्द न करने पर स्वतः नवीनीकृत होती है। Google Play में कभी भी प्रबंधित करें।</string>
 </resources>

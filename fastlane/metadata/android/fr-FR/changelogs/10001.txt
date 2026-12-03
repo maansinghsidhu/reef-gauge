@@ -1,0 +1,1 @@
+Version de lancement : compatibilité Android 16 (API 36) bord à bord, abonnements Google Play Billing avec essai gratuit de 7 jours, icône adaptative et optimisations R8.
