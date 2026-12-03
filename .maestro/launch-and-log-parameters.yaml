@@ -19,7 +19,8 @@ appId: io.appfactory.reefgauge
 - tapOn:
     id: "log_test_fab"
 - extendedWaitUntil:
-    visible: "Log Water Test"
+    visible:
+      id: "input_nh3"
     timeout: 10000
 - scrollUntilVisible:
     element:
