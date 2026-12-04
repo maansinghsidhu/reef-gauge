@@ -1,21 +1,17 @@
-ReefGauge is the ultimate offline aquarium water parameter log, nitrogen cycle monitor, and dosing calculator designed for marine reef enthusiasts, planted tank hobbyists, and freshwater aquarists. Enjoy instant offline startup with zero forced logins, subscriptions, or intrusive telemetry.
+ReefGauge is an offline-first aquarium water parameter log, nitrogen cycle monitor, and dosing calculator built for marine reef keepers, planted tank aquascapers, and freshwater aquarists. Enjoy instant offline startup with zero ads and zero mandatory sign-up walls.
 
-### 🌊 Core Features (Free Tier - 100% Offline & Ad-Free)
-• **Instant Offline Start**: Zero forced account creation, zero login walls, and zero telemetry. Your data stays 100% private in a local Room database.
-• **Safe-Zone Colorimetric Gauges**: Track and log vital water parameters including Ammonia (NH3), Nitrite (NO2), Nitrate (NO3), pH, Carbonate Hardness (KH), General Hardness (GH), Water Temperature, Salinity (SG), Calcium (Ca), Alkalinity (Alk), and Magnesium (Mg).
-• **Nitrogen Cycle Progress Tracker**: Visual step-by-step cycle monitoring for new aquariums with instant status indicators and recurring water-change and filter maintenance reminders.
-• **Tank Volume & Water-Change Calculator**: Accurate volume calculation (gallons/liters) accounting for gravel and rock displacement, plus instant water-change percentage estimators.
-• **Species Care Database**: Browse 84+ bundled freshwater and marine species care cards with temperature, pH, and hardiness ranges.
-• **Local Backup & Restore**: Secure JSON backup and restore stored entirely on your device.
+Core Features (Free Forever — 100% Offline & Ad-Free):
+• Instant Offline Start: Zero forced account creation and zero telemetry. Your data stays private in a local database on your device.
+• Safe-Zone Colorimetric Gauges: Track Ammonia (NH3), Nitrite (NO2), Nitrate (NO3), pH, KH, GH, Water Temperature, Salinity (SG), Calcium (Ca), Alkalinity (Alk), and Magnesium (Mg).
+• Nitrogen Cycle Progress Tracker: Step-by-step cycle monitoring for new aquariums with status indicators and water-change/filter maintenance reminders.
+• Tank Volume & Water-Change Calculator: Accurate volume calculation (gallons or litres) with gravel/rock displacement and water-change percentage estimators.
+• Species Care Database: 84+ bundled freshwater and marine species care cards with temperature, pH, and compatibility guidelines.
+• Local Backup & Restore: Export and restore JSON backups directly on your device.
 
-### ⚡ Pro Features (Local Free ↔ Pro Preview Toggle in Settings)
-• **Multi-Tank Dashboard**: Manage unlimited marine reef, freshwater planted, cichlid, and shrimp tanks with custom target ranges per tank.
-• **Advanced Dosing Calculators**: Precision Planted Tank EI/PPS-Pro macro/micro fertilizer dosing and Reef Two-Part (Ca, Alk, Mg) weekly schedules.
-• **Advanced Chemistry Calculators**: Toxic Free-Ammonia (NH3) fractions from pH & Temp, and CO2 Drop-Checker calculators.
-• **Livestock Compatibility Matrix**: Prevent aggressive stocking conflicts across species.
-• **AI Aquascape & Water-Chemistry Advisor**: Firebase AI Logic / Gemini in Play flavor (or offline heuristic rules in FOSS flavor) that interprets water parameter trends and recommends safe corrective actions.
-• **Printable Reports**: Generate professional PDF and CSV reports of your water parameter history and tank maintenance logs.
-
-### 🔒 Honest Privacy & Dual-Flavor Architecture
-• **Zero Cloud Tracking**: Pure local Room DB storage with optional, user-controlled Google/Email cloud backup in the Play flavor.
-• **Dual-Flavor Builds**: The FOSS flavor is 100% open-source with zero trackers, GMS, or Firebase dependencies. The Play flavor supports optional Google OAuth and cloud sync with full account deletion control.
+ReefGauge Pro (Optional Subscription):
+• Multi-Tank Dashboard: Manage unlimited marine reef, planted, cichlid, and shrimp tanks with custom target ranges.
+• Advanced Dosing Calculators: Planted Tank EI/PPS-Pro fertilizer dosing and Reef Two-Part (Ca, Alk, Mg) schedules.
+• Advanced Chemistry Calculators: Toxic Free-Ammonia (NH3) fraction and CO2 Drop-Checker calculators.
+• Livestock Compatibility Matrix: Check stocking conflicts across species before adding livestock.
+• AI Water-Chemistry Advisor: Analyse water parameter trends and get corrective guidance.
+• Printable Reports & Optional Cloud Sync: Export PDF/CSV care reports and optionally sync backups with your account.
