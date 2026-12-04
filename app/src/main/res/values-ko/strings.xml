@@ -132,7 +132,7 @@
     <string name="dashboard_empty_logs_body">\'수질 기록\'을 눌러 NH3, NO2, NO3, pH, KH, GH, 수온을 기록하세요.</string>
     <string name="onboarding_welcome_title">리프게이지에 오신 것을 환영합니다</string>
     <string name="cd_dismiss_welcome">환영 카드 닫기</string>
-    <string name="onboarding_welcome_body" formatted="false">100% 오프라인 수질 기록장. 비색 안전 구간 게이지, 물잡이 추적, 84종 생물 가이드를 구독 없이 이용하세요.</string>
+    <string name="onboarding_welcome_body" formatted="false">100% 오프라인 수족관 수질 기록장, 질소 순환 추적, 84종 생물 케어 카드 — 광고 없음.</string>
     <string name="action_log_water_test">수질 측정 기록</string>
     <string name="action_add_tank">어항 추가</string>
     <string name="dashboard_multi_tank_pro">다중 어항 (Pro)</string>
@@ -456,4 +456,6 @@
     <string name="auth_error_password_verify_failed">비밀번호 확인에 실패했습니다.</string>
     <string name="sub_start_trial_format">7일 무료 체험 시작 (%1$s)</string>
     <string name="sub_billing_disclosure">구독은 Google Play를 통해 청구되며 기간 종료 최소 24시간 전에 취소하지 않으면 자동 갱신됩니다. Google Play에서 언제든지 관리하거나 취소할 수 있습니다.</string>
+    <string name="sub_start_intro_format">7일 특가 시작 (%1$s)</string>
+    <string name="sub_subscribe_format">ReefGauge Pro 계속하기 (%1$s)</string>
 </resources>

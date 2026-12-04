@@ -243,7 +243,7 @@ private fun SettingsContentList(
                 onOpenLicenses = onOpenLicenses,
             )
         }
-        if (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss") {
+        if (!state.isBillingLive && (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss")) {
             item(key = "developer_preview") {
                 DeveloperPreviewSection(
                     expanded = developerExpanded,

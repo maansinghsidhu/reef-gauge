@@ -1,0 +1,1 @@
+Versión de lanzamiento: compatibilidad con Android 16 (API 36) de borde a borde, suscripciones de Google Play Billing con oferta introductoria de 7 días, icono adaptativo y optimización R8.

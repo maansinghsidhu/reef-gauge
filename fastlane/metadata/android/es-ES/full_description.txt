@@ -8,7 +8,7 @@ ReefGauge es el registro sin conexión de parámetros de agua, monitor del ciclo
 • **Base de datos de especies**: Consulta 84+ fichas de cuidado de especies de agua dulce y marinas con rangos de temperatura, pH y dificultad.
 • **Copia y restauración local**: Exporta e importa copias JSON seguras directamente en tu dispositivo.
 
-### ⚡ Funciones Pro (Selector Free ↔ Pro Preview en Ajustes)
+### ⚡ Funciones Pro (Suscripción opcional)
 • **Panel multiacuario**: Gestiona ilimitados acuarios marinos, plantados, de cíclidos y gambarios con objetivos personalizados.
 • **Calculadoras de dosificación avanzadas**: Pautas semanales/diarias de abonado EI/PPS-Pro para plantados y dosificación Dos Partes (Ca, Alk, Mg) para arrecife.
 • **Química avanzada**: Amoniaco libre tóxico (NH3) según pH y temperatura, y cálculo Drop-Checker de CO2.

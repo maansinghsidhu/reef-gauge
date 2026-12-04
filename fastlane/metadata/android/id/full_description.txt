@@ -8,7 +8,7 @@ ReefGauge adalah catatan parameter air akuarium offline, pemantau siklus nitroge
 • **Basis Data Spesies**: Telusuri 84+ kartu perawatan spesies air tawar dan laut lengkap dengan rentang suhu dan pH.
 • **Cadangan & Pemulihan Lokal**: Ekspor dan impor JSON aman langsung di perangkat Anda.
 
-### ⚡ Fitur Pro (Sakelar Pratinjau Gratis ↔ Pro di Setelan)
+### ⚡ Fitur Pro (Langganan Opsional)
 • **Dasbor Multi-Tank**: Kelola akuarium laut, tanaman, cichlid, dan udang tanpa batas dengan target khusus.
 • **Kalkulator Dosis Lanjutan**: Jadwal pupuk EI/PPS-Pro dan dosis Reef Two-Part (Ca, Alk, Mg).
 • **Kimia Lanjutan**: Hitung fraksi Amonia Bebas Beracun (NH3) dan CO2 Drop-Checker.

@@ -144,7 +144,7 @@
     <string name="dashboard_empty_logs_body">Tap \'Log Test\' to record NH3, NO2, NO3, pH, KH, GH, and Temperature.</string>
     <string name="onboarding_welcome_title">Welcome to ReefGauge</string>
     <string name="cd_dismiss_welcome">Dismiss welcome card</string>
-    <string name="onboarding_welcome_body" formatted="false">100% offline aquarium logbook with colorimetric safe-zone gauges, nitrogen-cycle tracking, 84 species care cards, and zero subscriptions.</string>
+    <string name="onboarding_welcome_body" formatted="false">100% offline aquarium logbook with colorimetric safe-zone gauges, nitrogen-cycle tracking, 84 species care cards, and zero ads.</string>
     <string name="action_log_water_test">Log Water Test</string>
     <string name="action_add_tank">Add Tank</string>
     <string name="dashboard_multi_tank_pro">Multi-Tank (Pro)</string>
@@ -479,4 +479,6 @@
     <string name="auth_error_password_verify_failed">Password verification failed.</string>
     <string name="sub_start_trial_format">Start 7-Day Free Trial (%1$s)</string>
     <string name="sub_billing_disclosure">Subscriptions are billed via Google Play and auto-renew unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in Google Play.</string>
+    <string name="sub_start_intro_format">Start 7-Day Intro (%1$s)</string>
+    <string name="sub_subscribe_format">Continue with ReefGauge Pro (%1$s)</string>
 </resources>

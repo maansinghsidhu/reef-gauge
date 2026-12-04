@@ -1,0 +1,1 @@
+Çıkış sürümü: Android 16 (API 36) uçtan uca arayüz, 7 günlük tanıtım teklifli Google Play Billing, uyarlanabilir simge ve R8 performans iyileştirmeleri.

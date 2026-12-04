@@ -8,7 +8,7 @@ ReefGauge è il diario offline per parametri dell'acqua, monitoraggio del ciclo 
 • **Database delle specie**: Oltre 84 schede per acqua dolce e marina con range di temperatura, pH e difficoltà.
 • **Backup e ripristino locale**: Esportazione e importazione JSON sicura sul tuo dispositivo.
 
-### ⚡ Funzioni Pro (Selettore Free ↔ Anteprima Pro in Impostazioni)
+### ⚡ Funzionalità Pro (Abbonamento opzionale)
 • **Dashboard multi-vasca**: Gestisci infiniti acquari reef, plantumati, ciclidi e caridina con target dedicati.
 • **Calcolatori di dosaggio avanzati**: Protocolli EI/PPS-Pro per piante e Two-Part (Ca, Alk, Mg) per il marino.
 • **Chimica avanzata**: Ammoniaca libera tossica (NH3) e calcolatore Drop-Checker CO2.

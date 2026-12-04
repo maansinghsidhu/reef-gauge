@@ -26,7 +26,12 @@ enum class BillingPlan(val productId: String) {
     }
 }
 
-data class BillingProductOffer(val plan: BillingPlan, val formattedPrice: String, val hasFreeTrial: Boolean = false)
+data class BillingProductOffer(
+    val plan: BillingPlan,
+    val formattedPrice: String,
+    val hasFreeTrial: Boolean = false,
+    val introFormattedPrice: String? = null,
+)
 
 data class BillingCatalogState(
     val isConnected: Boolean = false,

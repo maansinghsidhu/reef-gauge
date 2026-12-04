@@ -132,7 +132,7 @@
     <string name="dashboard_empty_logs_body">Tippe auf \'Test erfassen\', um NH3, NO2, NO3, pH, KH, GH und Temperatur zu speichern.</string>
     <string name="onboarding_welcome_title">Willkommen bei ReefGauge</string>
     <string name="cd_dismiss_welcome">Willkommenskarte schließen</string>
-    <string name="onboarding_welcome_body" formatted="false">100% Offline-Aquarienlogbuch mit Farb-Skalenanzeigen, Stickstoffzyklus-Tracker, 84 Arten-Steckbriefen und ohne Abo.</string>
+    <string name="onboarding_welcome_body" formatted="false">100 % Offline-Aquarium-Logbuch mit kolorimetrischen Sicherheitszonen, Stickstoffkreislauf-Tracker, 84 Artenkarten und null Werbung.</string>
     <string name="action_log_water_test">Wassertest erfassen</string>
     <string name="action_add_tank">Becken hinzufügen</string>
     <string name="dashboard_multi_tank_pro">Multi-Becken (Pro)</string>
@@ -456,4 +456,6 @@
     <string name="auth_error_password_verify_failed">Passwortbestätigung fehlgeschlagen.</string>
     <string name="sub_start_trial_format">7 Tage kostenlos testen (%1$s)</string>
     <string name="sub_billing_disclosure">Abonnements werden über Google Play abgerechnet und verlängern sich automatisch, sofern sie nicht mindestens 24 Stunden vor Ablauf gekündigt werden. Jederzeit in Google Play verwaltbar.</string>
+    <string name="sub_start_intro_format">7-Tage-Einführung starten (%1$s)</string>
+    <string name="sub_subscribe_format">Mit ReefGauge Pro fortfahren (%1$s)</string>
 </resources>

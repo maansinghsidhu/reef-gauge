@@ -1,0 +1,1 @@
+Launch-Release: Android 16 (API 36) Edge-to-Edge-UI, Google Play Billing mit 7-Tage-Einführungsangebot, adaptives Symbol und R8-Leistungsoptimierungen.

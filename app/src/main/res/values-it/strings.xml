@@ -132,7 +132,7 @@
     <string name="dashboard_empty_logs_body">Tocca \'Registra test\' per annotare NH3, NO2, NO3, pH, KH, GH e temperatura.</string>
     <string name="onboarding_welcome_title">Benvenuto in ReefGauge</string>
     <string name="cd_dismiss_welcome">Chiudi scheda di benvenuto</string>
-    <string name="onboarding_welcome_body" formatted="false">Diario acquariofilo 100% offline con indicatori colorimetrici, ciclo dell\'azoto, 84 schede specie e zero abbonamenti.</string>
+    <string name="onboarding_welcome_body" formatted="false">Diario acquario 100% offline con indicatori colorimetrici, ciclo dell\'azoto, 84 schede specie e zero pubblicità.</string>
     <string name="action_log_water_test">Registra test acqua</string>
     <string name="action_add_tank">Aggiungi vasca</string>
     <string name="dashboard_multi_tank_pro">Multi-vasca (Pro)</string>
@@ -456,4 +456,6 @@
     <string name="auth_error_password_verify_failed">Verifica password non riuscita.</string>
     <string name="sub_start_trial_format">Inizia prova gratuita di 7 giorni (%1$s)</string>
     <string name="sub_billing_disclosure">Gli abbonamenti vengono addebitati tramite Google Play e si rinnovano automaticamente se non annullati almeno 24 ore prima della scadenza. Gestisci o annulla su Google Play.</string>
+    <string name="sub_start_intro_format">Inizia offerta 7 giorni (%1$s)</string>
+    <string name="sub_subscribe_format">Continua con ReefGauge Pro (%1$s)</string>
 </resources>

@@ -1,0 +1,1 @@
+Versão de lançamento: interface edge-to-edge para Android 16 (API 36), assinaturas Google Play Billing com oferta introdutória de 7 dias, ícone adaptativo e otimizações R8.

@@ -8,7 +8,7 @@ ReefGauge ist das Offline-Wasserwerte-Logbuch, der Stickstoffzyklus-Monitor und 
 • **Arten-Datenbank**: Über 84 Süß- und Meerwasser-Steckbriefe mit Temperatur-, pH- und Schwierigkeitsangaben.
 • **Lokales Backup & Wiederherstellung**: Sicheres JSON-Backup direkt auf dem Gerät.
 
-### ⚡ Pro-Funktionen (Free ↔ Pro-Vorschau in Einstellungen)
+### ⚡ Pro-Funktionen (Optionales Abonnement)
 • **Multi-Becken-Dashboard**: Verwalte beliebig viele Riff-, Pflanzen-, Buntbarsch- und Garnelenbecken mit eigenen Zielwerten.
 • **Erweiterte Dosierrechner**: EI/PPS-Pro-Düngepläne für Pflanzenbecken und Two-Part (Ca, Alk, Mg) für Riffaquarien.
 • **Erweiterte Chemie**: Berechnung von toxischem freiem NH3 sowie CO2-Dauertest-Rechner.

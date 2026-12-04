@@ -132,7 +132,7 @@
     <string name="dashboard_empty_logs_body">「水質記録」をタップして NH3, NO2, NO3, pH, KH, GH, 水温を記録しましょう。</string>
     <string name="onboarding_welcome_title">リーフゲージへようこそ</string>
     <string name="cd_dismiss_welcome">ウェルカムカードを閉じる</string>
-    <string name="onboarding_welcome_body" formatted="false">完全オフラインのアクアリウム管理帳。比色セーフゾーンゲージ、立ち上げ周期追跡、84種の生体図鑑をサブスクなしで利用できます。</string>
+    <string name="onboarding_welcome_body" formatted="false">完全オフラインのアクアリウム水質記録・窒素サイクル管理・84種ケアカード対応。広告ゼロ。</string>
     <string name="action_log_water_test">水質を記録</string>
     <string name="action_add_tank">水槽を追加</string>
     <string name="dashboard_multi_tank_pro">複数水槽 (Pro)</string>
@@ -456,4 +456,6 @@
     <string name="auth_error_password_verify_failed">パスワード確認に失敗しました。</string>
     <string name="sub_start_trial_format">7日間の無料トライアルを開始（%1$s）</string>
     <string name="sub_billing_disclosure">サブスクリプションは Google Play で課金され、期間終了の24時間前までに解約しない限り自動更新されます。Google Play からいつでも管理・解約できます。</string>
+    <string name="sub_start_intro_format">7日間お試し価格で開始（%1$s）</string>
+    <string name="sub_subscribe_format">ReefGauge Pro で続ける（%1$s）</string>
 </resources>

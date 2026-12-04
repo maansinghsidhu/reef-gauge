@@ -254,8 +254,22 @@ class PlatformEntitlementRepository(
             productDetailsByPlan[plan] = details
             val selectedOffer = selectPreferredOffer(details)
             val phases = selectedOffer?.pricingPhases?.pricingPhaseList.orEmpty()
-            val price = phases.lastOrNull()?.formattedPrice
+            val recurringPhase = phases.lastOrNull()
+            val firstPhase = phases.firstOrNull()
+            val price = recurringPhase?.formattedPrice
             val hasFreeTrial = phases.any { it.priceAmountMicros == 0L }
+            val introPrice =
+                if (
+                    !hasFreeTrial &&
+                    phases.size > 1 &&
+                    firstPhase != null &&
+                    recurringPhase != null &&
+                    firstPhase.priceAmountMicros < recurringPhase.priceAmountMicros
+                ) {
+                    firstPhase.formattedPrice
+                } else {
+                    null
+                }
             if (!price.isNullOrBlank()) {
                 val periodSuffix = if (plan == BillingPlan.MONTHLY) " / mo" else " / yr"
                 val displayPrice = if (price.contains("/")) price else "$price$periodSuffix"
@@ -264,6 +278,7 @@ class PlatformEntitlementRepository(
                         plan = plan,
                         formattedPrice = displayPrice,
                         hasFreeTrial = hasFreeTrial,
+                        introFormattedPrice = introPrice,
                     )
             }
         }
@@ -308,7 +323,8 @@ class PlatformEntitlementRepository(
     private fun selectPreferredOffer(details: ProductDetails): ProductDetails.SubscriptionOfferDetails? {
         val offers = details.subscriptionOfferDetails.orEmpty()
         return offers.firstOrNull { offer ->
-            offer.pricingPhases.pricingPhaseList.any { it.priceAmountMicros == 0L }
+            val phases = offer.pricingPhases.pricingPhaseList
+            phases.size > 1 && phases.first().priceAmountMicros < phases.last().priceAmountMicros
         } ?: offers.firstOrNull()
     }
 }

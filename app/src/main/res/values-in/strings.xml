@@ -132,7 +132,7 @@
     <string name="dashboard_empty_logs_body">Ketuk \'Catat Tes\' untuk mencatat NH3, NO2, NO3, pH, KH, GH, dan Suhu.</string>
     <string name="onboarding_welcome_title">Selamat Datang di ReefGauge</string>
     <string name="cd_dismiss_welcome">Tutup kartu sambutan</string>
-    <string name="onboarding_welcome_body" formatted="false">Catatan akuarium 100% offline dengan pengukur zona aman kolorimetri, pelacak siklus nitrogen, 84 kartu spesies, dan tanpa langganan.</string>
+    <string name="onboarding_welcome_body" formatted="false">Buku log akuarium 100% offline dengan pengukur zona aman, pelacak siklus nitrogen, 84 kartu spesies, dan bebas iklan.</string>
     <string name="action_log_water_test">Catat Tes Air</string>
     <string name="action_add_tank">Tambah Tank</string>
     <string name="dashboard_multi_tank_pro">Multi-Tank (Pro)</string>
@@ -456,4 +456,6 @@
     <string name="auth_error_password_verify_failed">Verifikasi kata sandi gagal.</string>
     <string name="sub_start_trial_format">Mulai Uji Coba Gratis 7 Hari (%1$s)</string>
     <string name="sub_billing_disclosure">Langganan ditagih melalui Google Play dan diperpanjang otomatis kecuali dibatalkan minimal 24 jam sebelum periode berakhir. Kelola atau batalkan kapan saja di Google Play.</string>
+    <string name="sub_start_intro_format">Mulai Promo 7 Hari (%1$s)</string>
+    <string name="sub_subscribe_format">Lanjutkan dengan ReefGauge Pro (%1$s)</string>
 </resources>

@@ -8,7 +8,7 @@ ReefGauge é o diário offline definitivo de parâmetros da água, monitor do ci
 • **Base de espécies**: Consulte 84+ fichas de espécies doces e marinhas com faixas de temperatura, pH e resistência.
 • **Backup e restauração local**: Backup JSON seguro armazenado inteiramente no seu aparelho.
 
-### ⚡ Recursos Pro (Alternância Free ↔ Pro Preview em Ajustes)
+### ⚡ Recursos Pro (Assinatura opcional)
 • **Painel multiaquário**: Gerencie aquários ilimitados de recife, plantados, ciclídeos e camarões com metas por tanque.
 • **Calculadoras de dosagem avançadas**: Protocolos EI/PPS-Pro para plantados e escalas semanais Duas Partes (Ca, Alk, Mg) para recifes.
 • **Química avançada**: Cálculo de Amônia livre tóxica (NH3) e Drop-Checker de CO2.

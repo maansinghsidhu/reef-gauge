@@ -132,7 +132,7 @@
     <string name="dashboard_empty_logs_body">NH3, NO2, NO3, pH, KH, GH और तापमान दर्ज करने के लिए \'टेस्ट दर्ज करें\' पर टैप करें।</string>
     <string name="onboarding_welcome_title">रीफ़गेज में आपका स्वागत है</string>
     <string name="cd_dismiss_welcome">स्वागत कार्ड बंद करें</string>
-    <string name="onboarding_welcome_body" formatted="false">100% ऑफ़लाइन एक्वेरियम लॉगबुक: कलरमेट्रिक गेज, नाइट्रोजन चक्र ट्रैकिंग, 84 प्रजाति कार्ड और बिना किसी सब्सक्रिप्शन के।</string>
+    <string name="onboarding_welcome_body" formatted="false">100% ऑफ़लाइन एक्वेरियम लॉगबुक — सुरक्षित-ज़ोन गेज, नाइट्रोजन-चक्र ट्रैकिंग, 84 प्रजाति कार्ड और शून्य विज्ञापन।</string>
     <string name="action_log_water_test">जल परीक्षण दर्ज करें</string>
     <string name="action_add_tank">टैंक जोड़ें</string>
     <string name="dashboard_multi_tank_pro">मल्टी-टैंक (Pro)</string>
@@ -456,4 +456,6 @@
     <string name="auth_error_password_verify_failed">पासवर्ड सत्यापन विफल रहा।</string>
     <string name="sub_start_trial_format">7-दिन का निःशुल्क ट्रायल शुरू करें (%1$s)</string>
     <string name="sub_billing_disclosure">सदस्यता का बिल Google Play के माध्यम से लिया जाता है और अवधि समाप्त होने से कम से कम 24 घंटे पहले रद्द न करने पर स्वतः नवीनीकृत होती है। Google Play में कभी भी प्रबंधित करें।</string>
+    <string name="sub_start_intro_format">7-दिन का परिचयात्मक ऑफर (%1$s)</string>
+    <string name="sub_subscribe_format">ReefGauge Pro के साथ जारी रखें (%1$s)</string>
 </resources>

@@ -175,6 +175,7 @@ fun SubscriptionScreen(
                     isBillingLive = isBillingLive,
                     selectedPlan = selectedPlan,
                     hasFreeTrial = activeOffer?.hasFreeTrial == true,
+                    introFormattedPrice = activeOffer?.introFormattedPrice,
                     onUnlockPro = {
                         val billingPlan = selectedPlan.billingPlan
                         if (isBillingLive && billingPlan != null) {
@@ -399,12 +400,14 @@ private fun PlanOptionCard(option: BillingPlanOption, priceLabel: String, isSele
     }
 }
 
+@Suppress("LongParameterList")
 @Composable
 private fun PlanActionCard(
     currentTier: AppTier,
     isBillingLive: Boolean,
     selectedPlan: BillingPlanOption,
     hasFreeTrial: Boolean,
+    introFormattedPrice: String?,
     onUnlockPro: () -> Unit,
     onSwitchFree: () -> Unit,
     onRestorePurchases: () -> Unit,
@@ -421,14 +424,19 @@ private fun PlanActionCard(
                     onClick = onUnlockPro,
                     modifier = Modifier.fillMaxWidth().testTag("sub_unlock_pro_button"),
                 ) {
-                    val ctaRes =
-                        if (isBillingLive && hasFreeTrial) {
-                            R.string.sub_start_trial_format
-                        } else {
-                            R.string.sub_try_pro_format
+                    val ctaText =
+                        when {
+                            isBillingLive && hasFreeTrial ->
+                                stringResource(R.string.sub_start_trial_format, stringResource(selectedPlan.titleRes))
+                            isBillingLive && !introFormattedPrice.isNullOrBlank() ->
+                                stringResource(R.string.sub_start_intro_format, introFormattedPrice)
+                            isBillingLive ->
+                                stringResource(R.string.sub_subscribe_format, stringResource(selectedPlan.titleRes))
+                            else ->
+                                stringResource(R.string.sub_try_pro_format, stringResource(selectedPlan.titleRes))
                         }
                     Text(
-                        text = stringResource(ctaRes, stringResource(selectedPlan.titleRes)),
+                        text = ctaText,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )

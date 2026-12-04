@@ -8,7 +8,7 @@ ReefGauge est le carnet hors ligne de paramètres d'eau, moniteur de cycle de l'
 • **Base d'espèces** : Plus de 84 fiches eau douce et marine avec plages de température, pH et difficulté.
 • **Sauvegarde et restauration locale** : Export et import JSON directement sur votre appareil.
 
-### ⚡ Fonctions Pro (Bascule Free ↔ Aperçu Pro dans Réglages)
+### ⚡ Fonctionnalités Pro (Abonnement optionnel)
 • **Tableau de bord multi-bacs** : Gérez un nombre illimité d'aquariums marins, plantés, cichlidés ou crevettes.
 • **Calculateurs de dosage avancés** : Programmes EI/PPS-Pro pour bacs plantés et Two-Part (Ca, Alk, Mg) pour récifal.
 • **Chimie avancée** : Ammoniaque libre toxique (NH3) et calculateur Drop-Checker CO2.

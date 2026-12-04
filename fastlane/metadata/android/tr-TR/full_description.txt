@@ -8,7 +8,7 @@ ReefGauge; deniz resif tutkunları, bitkili akvaryum hobicileri ve tatlı su akv
 • **Tür Bakım Veritabanı**: Sıcaklık, pH ve bakım zorluğu içeren 84+ tatlı su ve deniz türü kartı.
 • **Yerel Yedekleme ve Geri Yükleme**: Tamamen cihazınızda saklanan güvenli JSON yedeği.
 
-### ⚡ Pro Özellikler (Ayarlar'da Ücretsiz ↔ Pro Önizleme Anahtarı)
+### ⚡ Pro Özellikler (İsteğe Bağlı Abonelik)
 • **Çoklu Tank Paneli**: Özel hedef aralıklarıyla sınırsız resif, bitkili, cichlid ve karides akvaryumu yönetin.
 • **Gelişmiş Dozaj Hesaplayıcılar**: Bitkili EI/PPS-Pro gübreleme ve Resif İki Parça (Ca, Alk, Mg) haftalık programları.
 • **İleri Kimya**: Toksik Serbest Amonyak (NH3) ve CO2 Drop-Checker hesaplayıcıları.

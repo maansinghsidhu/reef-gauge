@@ -132,7 +132,7 @@
     <string name="dashboard_empty_logs_body">点击“记水质”记录 NH3、NO2、NO3、pH、KH、GH 和水温。</string>
     <string name="onboarding_welcome_title">欢迎使用珊测仪</string>
     <string name="cd_dismiss_welcome">关闭欢迎卡片</string>
-    <string name="onboarding_welcome_body" formatted="false">100% 离线水族记录本，配备比色安全区仪表、氮循环追踪、84 种生物资料卡，零订阅费。</string>
+    <string name="onboarding_welcome_body" formatted="false">100% 离线水族箱水质记录本，配备安全区色度表、氮循环追踪、84 种生物养护卡，全程无广告。</string>
     <string name="action_log_water_test">记录水质测试</string>
     <string name="action_add_tank">添加鱼缸</string>
     <string name="dashboard_multi_tank_pro">多缸管理 (Pro)</string>
@@ -456,4 +456,6 @@
     <string name="auth_error_password_verify_failed">密码验证失败。</string>
     <string name="sub_start_trial_format">开始 7 天免费试用（%1$s）</string>
     <string name="sub_billing_disclosure">订阅将通过 Google Play 计费，除非在当前周期结束前至少 24 小时取消，否则将自动续订。您可随时在 Google Play 中管理或取消。</string>
+    <string name="sub_start_intro_format">开启 7 天特惠体验（%1$s）</string>
+    <string name="sub_subscribe_format">继续使用 ReefGauge Pro（%1$s）</string>
 </resources>

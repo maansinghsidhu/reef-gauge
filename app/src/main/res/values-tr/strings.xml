@@ -132,7 +132,7 @@
     <string name="dashboard_empty_logs_body">NH3, NO2, NO3, pH, KH, GH ve Sıcaklık kaydetmek için \'Test Ekle\'ye dokunun.</string>
     <string name="onboarding_welcome_title">ReefGauge\'a Hoş Geldiniz</string>
     <string name="cd_dismiss_welcome">Karşılama kartını kapat</string>
-    <string name="onboarding_welcome_body" formatted="false">Renk skalalı güvenli bölge göstergeleri, azot döngüsü takibi, 84 tür kartı ve aboneliksiz %100 çevrimdışı akvaryum günlüğü.</string>
+    <string name="onboarding_welcome_body" formatted="false">Renkli güvenli bölge göstergeleri, azot döngüsü takibi, 84 tür bakım kartı ve sıfır reklam ile %100 çevrimdışı akvaryum günlüğü.</string>
     <string name="action_log_water_test">Su Testi Kaydet</string>
     <string name="action_add_tank">Tank Ekle</string>
     <string name="dashboard_multi_tank_pro">Çoklu Tank (Pro)</string>
@@ -456,4 +456,6 @@
     <string name="auth_error_password_verify_failed">Şifre doğrulaması başarısız.</string>
     <string name="sub_start_trial_format">7 Günlük Ücretsiz Denemeyi Başlat (%1$s)</string>
     <string name="sub_billing_disclosure">Abonelikler Google Play üzerinden faturalandırılır ve dönem bitiminden en az 24 saat önce iptal edilmezse otomatik yenilenir. Google Play üzerinden istediğiniz zaman yönetin.</string>
+    <string name="sub_start_intro_format">7 Günlük Tanıtım Teklifi (%1$s)</string>
+    <string name="sub_subscribe_format">ReefGauge Pro ile Devam Et (%1$s)</string>
 </resources>

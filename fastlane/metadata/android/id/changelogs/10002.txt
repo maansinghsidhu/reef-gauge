@@ -1,0 +1,1 @@
+Rilis peluncuran: dukungan layar penuh Android 16 (API 36), Google Play Billing dengan penawaran perkenalan 7 hari, ikon adaptif, dan optimasi performa R8.

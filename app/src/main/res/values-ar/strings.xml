@@ -132,7 +132,7 @@
     <string name="dashboard_empty_logs_body">اضغط \'تسجيل فحص\' لتدوين NH3 وNO2 وNO3 وpH وKH وGH والحرارة.</string>
     <string name="onboarding_welcome_title">مرحبًا بك في ريف غيج</string>
     <string name="cd_dismiss_welcome">إغلاق بطاقة الترحيب</string>
-    <string name="onboarding_welcome_body" formatted="false">سجل أحواض أسماك يعمل 100% دون اتصال بالإنترنت مع مقاييس المنطقة الآمنة اللونية وتتبع دورة النيتروجين و84 بطاقة رعاية للأنواع دون اشتراكات.</string>
+    <string name="onboarding_welcome_body" formatted="false">سجل أحواض سمك يعمل دون اتصال مع مقاييس المنطقة الآمنة، وتتبع دورة النيتروجين، و84 بطاقة عناية بالأنواع، دون أي إعلانات.</string>
     <string name="action_log_water_test">تسجيل فحص الماء</string>
     <string name="action_add_tank">إضافة حوض</string>
     <string name="dashboard_multi_tank_pro">تعدد الأحواض (Pro)</string>
@@ -456,4 +456,6 @@
     <string name="auth_error_password_verify_failed">فشل التحقق من كلمة المرور.</string>
     <string name="sub_start_trial_format">ابدأ تجربة مجانية لمدة 7 أيام (%1$s)</string>
     <string name="sub_billing_disclosure">تتم فوترة الاشتراكات عبر Google Play وتتجدد تلقائيًا ما لم يتم إلغاؤها قبل 24 ساعة على الأقل من نهاية الفترة الحالية. يمكنك الإدارة أو الإلغاء في أي وقت من Google Play.</string>
+    <string name="sub_start_intro_format">ابدأ العرض التمهيدي لمدة 7 أيام (%1$s)</string>
+    <string name="sub_subscribe_format">المتابعة مع ReefGauge Pro (%1$s)</string>
 </resources>
