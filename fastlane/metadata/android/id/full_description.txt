@@ -1,21 +1,17 @@
-ReefGauge adalah catatan parameter air akuarium offline, pemantau siklus nitrogen, dan kalkulator dosis terbaik bagi penghobi terumbu karang laut, aquascape tanaman, dan air tawar. Nikmati mulai instan tanpa login wajib, langganan, atau telemetri.
+ReefGauge adalah buku catatan parameter air akuarium offline, pemantau siklus nitrogen, dan kalkulator dosis yang dirancang untuk penghobi terumbu karang laut, aquascape tanaman air, dan akuarium air tawar. Mulai langsung secara offline tanpa iklan dan tanpa kewajiban daftar akun.
 
-### 🌊 Fitur Inti (Paket Gratis - 100% Offline & Bebas Iklan)
-• **Mulai Offline Instan**: Tanpa buat akun wajib dan tanpa telemetri. Data Anda tetap 100% pribadi di basis data Room lokal.
-• **Pengukur Zona Aman Kolorimetri**: Catat dan pantau Amonia (NH3), Nitrit (NO2), Nitrat (NO3), pH, KH, GH, Suhu, Salinitas (SG), Kalsium (Ca), Alkalinitas (Alk), dan Magnesium (Mg).
-• **Pelacak Siklus Nitrogen**: Pemantauan bertahap untuk akuarium baru dengan pengingat ganti air dan perawatan filter.
-• **Kalkulator Volume & Ganti Air**: Hitung volume bersih (liter/galon) dengan memperhitungkan substrat dan batu.
-• **Basis Data Spesies**: Telusuri 84+ kartu perawatan spesies air tawar dan laut lengkap dengan rentang suhu dan pH.
-• **Cadangan & Pemulihan Lokal**: Ekspor dan impor JSON aman langsung di perangkat Anda.
+Fitur Utama (Gratis Selamanya — 100% Offline & Bebas Iklan):
+• Mulai Instan Offline: Tanpa pendaftaran wajib dan tanpa pelacakan. Data Anda tersimpan secara pribadi di perangkat Anda.
+• Pengukur Zona Aman Kolorimetri: Catat Amonia (NH3), Nitrit (NO2), Nitrat (NO3), pH, KH, GH, Suhu Air, Salinitas (SG), Kalsium (Ca), Alkalinitas (Alk), dan Magnesium (Mg).
+• Pelacak Siklus Nitrogen: Pemantauan siklus bertahap untuk akuarium baru dengan indikator status serta pengingat ganti air dan perawatan filter.
+• Kalkulator Volume & Ganti Air: Perhitungan volume akurat (liter atau galon) termasuk pengurangan substrat dan batu.
+• Basis Data Spesies: Lebih dari 84 kartu perawatan spesies air tawar dan laut lengkap dengan rentang suhu, pH, dan kompatibilitas.
+• Cadangan & Pulihkan Lokal: Ekspor dan pulihkan cadangan JSON langsung di perangkat Anda.
 
-### ⚡ Fitur Pro (Langganan Opsional)
-• **Dasbor Multi-Tank**: Kelola akuarium laut, tanaman, cichlid, dan udang tanpa batas dengan target khusus.
-• **Kalkulator Dosis Lanjutan**: Jadwal pupuk EI/PPS-Pro dan dosis Reef Two-Part (Ca, Alk, Mg).
-• **Kimia Lanjutan**: Hitung fraksi Amonia Bebas Beracun (NH3) dan CO2 Drop-Checker.
-• **Matriks Kecocokan Fauna**: Cegah konflik agresivitas antar spesies.
-• **Penasihat Kimia AI**: Firebase AI Logic (Gemini) di varian Play atau aturan heuristik offline di FOSS.
-• **Laporan Siap Cetak**: Buat laporan PDF dan CSV riwayat air Anda secara lokal.
-
-### 🔒 Privasi Jujur & Arsitektur Dual-Flavor
-• **Tanpa Pelacakan Cloud**: Penyimpanan Room lokal dengan cadangan cloud opsional di Google Play.
-• **Build FOSS & Play**: Varian FOSS 100% sumber terbuka tanpa pelacak atau Firebase; varian Play mendukung login Google opsional dengan kontrol hapus akun penuh.
+ReefGauge Pro (Langganan Opsional):
+• Dasbor Multi-Akuarium: Kelola akuarium terumbu karang, aquascape, dan air tawar tanpa batas dengan rentang target khusus.
+• Kalkulator Dosis Lanjutan: Jadwal pupuk EI/PPS-Pro untuk aquascape dan dosis Two-Part (Ca, Alk, Mg) untuk reef.
+• Kalkulator Kimia Lanjutan: Perhitungan Amonia Bebas beracun (NH3) dan kalkulator CO2 Drop-Checker.
+• Matriks Kompatibilitas Biota: Periksa kecocokan antar spesies sebelum menambah ikan atau udang baru.
+• Penasihat Kimia Air AI: Analisis tren parameter air dan dapatkan rekomendasi perbaikan yang aman.
+• Laporan PDF/CSV & Sinkronisasi Cloud Opsional: Ekspor laporan perawatan yang dapat dicetak dan sinkronkan cadangan secara opsional dengan akun Anda.

@@ -1,21 +1,17 @@
-ReefGauge é o diário offline definitivo de parâmetros da água, monitor do ciclo do nitrogênio e calculadora de dosagem para aquaristas de recife marinho, plantados e água doce. Tenha inicialização instantânea sem logins forçados, assinaturas ou telemetria.
+ReefGauge é o diário offline de parâmetros da água, monitor do ciclo do nitrogênio e calculadora de dosagem feito para aquários marinhos de recife, plantados e de água doce. Comece na hora offline, sem anúncios e sem cadastro obrigatório.
 
-### 🌊 Recursos principais (Plano Free - 100% offline e sem anúncios)
-• **Início offline instantâneo**: Zero contas obrigatórias e zero telemetria. Seus dados ficam 100% privados em um banco Room local.
-• **Medidores colorimétricos de zona segura**: Registre e acompanhe Amônia (NH3), Nitrito (NO2), Nitrato (NO3), pH, KH, GH, Temperatura, Salinidade (SG), Cálcio (Ca), Alcalinidade (Alk) e Magnésio (Mg).
-• **Rastreador do ciclo do nitrogênio**: Monitoramento passo a passo da ciclagem com indicadores instantâneos e lembretes de troca de água e filtro.
-• **Calculadora de volume e troca de água**: Cálculo preciso em litros/galões considerando substrato e rochas, além da porcentagem de troca.
-• **Base de espécies**: Consulte 84+ fichas de espécies doces e marinhas com faixas de temperatura, pH e resistência.
-• **Backup e restauração local**: Backup JSON seguro armazenado inteiramente no seu aparelho.
+Recursos Principais (Grátis para Sempre — 100% Offline e Sem Anúncios):
+• Início Imediato Offline: Sem login obrigatório e sem rastreamento. Seus dados permanecem privados no seu dispositivo.
+• Medidores Colorimétricos de Zona Segura: Acompanhe Amônia (NH3), Nitrito (NO2), Nitrato (NO3), pH, KH, GH, Temperatura, Salinidade (SG), Cálcio (Ca), Alcalinidade (Alk) e Magnésio (Mg).
+• Rastreador do Ciclo do Nitrogênio: Acompanhamento passo a passo para aquários novos com lembretes de TPA e manutenção do filtro.
+• Calculadora de Volume e TPA: Cálculo preciso em litros ou galões considerando substrato e rochas.
+• Banco de Espécies: Mais de 84 fichas de peixes e invertebrados de água doce e marinha com faixas de temperatura, pH e compatibilidade.
+• Backup e Restauração Locais: Exporte e restaure backups em JSON diretamente no seu dispositivo.
 
-### ⚡ Recursos Pro (Assinatura opcional)
-• **Painel multiaquário**: Gerencie aquários ilimitados de recife, plantados, ciclídeos e camarões com metas por tanque.
-• **Calculadoras de dosagem avançadas**: Protocolos EI/PPS-Pro para plantados e escalas semanais Duas Partes (Ca, Alk, Mg) para recifes.
-• **Química avançada**: Cálculo de Amônia livre tóxica (NH3) e Drop-Checker de CO2.
-• **Matriz de compatibilidade**: Evite conflitos de agressividade e parâmetros entre espécies.
-• **Consultor IA de química**: Firebase AI Logic (Gemini) no Google Play ou regras heurísticas offline no FOSS para interpretar tendências.
-• **Relatórios imprimíveis**: Gere relatórios em PDF e CSV com todo o histórico do aquário.
-
-### 🔒 Privacidade honesta e arquitetura dual
-• **Zero rastreamento na nuvem**: Banco local Room com backup opcional em nuvem no Google Play.
-• **Builds duais**: A versão FOSS é 100% código aberto sem rastreadores ou Firebase. A versão Play oferece login opcional com exclusão total de conta.
+ReefGauge Pro (Assinatura Opcional):
+• Painel Multi-Aquários: Gerencie aquários marinhos, plantados e de água doce ilimitados com faixas personalizadas.
+• Calculadoras Avançadas de Dosagem: Fertilização EI/PPS-Pro para plantados e dosagem Reef Two-Part (Ca, Alk, Mg).
+• Calculadoras Avançadas de Química: Fração tóxica de Amônia Livre (NH3) e calculadora de CO2 Drop-Checker.
+• Matriz de Compatibilidade: Verifique a convivência entre espécies antes de adicionar novos habitantes.
+• Consultor de Química da Água com IA: Analisa tendências dos testes e recomenda correções seguras.
+• Relatórios PDF/CSV e Sincronização em Nuvem Opcional: Exporte relatórios imprimíveis e sincronize seus backups se desejar.

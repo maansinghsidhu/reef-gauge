@@ -1,21 +1,17 @@
-ReefGauge; deniz resif tutkunları, bitkili akvaryum hobicileri ve tatlı su akvaristleri için tasarlanmış çevrimdışı su parametresi günlüğü, azot döngüsü izleyicisi ve dozaj hesaplayıcısıdır. Zorunlu giriş, abonelik veya izleme olmadan anında kullanmaya başlayın.
+ReefGauge; deniz resif, bitkili ve tatlı su akvaryumları için geliştirilmiş çevrimdışı su parametresi günlüğü, azot döngüsü takipçisi ve dozlama hesaplayıcısıdır. Reklamsız ve zorunlu hesap açmadan hemen çevrimdışı başlayın.
 
-### 🌊 Temel Özellikler (Ücretsiz Plan - %100 Çevrimdışı ve Reklamsız)
-• **Anında Çevrimdışı Başlangıç**: Zorunlu hesap yok, giriş duvarı yok ve telemetri yok. Verileriniz yerel Room veritabanında tamamen gizli kalır.
-• **Renk Skalalı Güvenli Bölge Göstergeleri**: Amonyak (NH3), Nitrit (NO2), Nitrat (NO3), pH, KH, GH, Sıcaklık, Tuzluluk (SG), Kalsiyum (Ca), Alkalinite (Alk) ve Magnezyum (Mg) değerlerini kaydedin.
-• **Azot Döngüsü Takipçisi**: Yeni akvaryumlar için adım adım döngü izleme ve su değişimi / filtre bakım hatırlatıcıları.
-• **Hacim ve Su Değişimi Hesaplayıcı**: Kum ve kaya hacmini düşerek net su hacmini (litre/galon) hesaplar.
-• **Tür Bakım Veritabanı**: Sıcaklık, pH ve bakım zorluğu içeren 84+ tatlı su ve deniz türü kartı.
-• **Yerel Yedekleme ve Geri Yükleme**: Tamamen cihazınızda saklanan güvenli JSON yedeği.
+Temel Özellikler (Her Zaman Ücretsiz — %100 Çevrimdışı ve Reklamsız):
+• Anında Çevrimdışı Başlangıç: Zorunlu üyelik ve izleme yoktur. Verileriniz cihazınızda gizli kalır.
+• Güvenli Bölge Renkli Göstergeler: Amonyak (NH3), Nitrit (NO2), Nitrat (NO3), pH, KH, GH, Sıcaklık, Tuzluluk (SG), Kalsiyum (Ca), Alkalinite (Alk) ve Magnezyum (Mg) değerlerini kaydedin.
+• Azot Döngüsü Takipçisi: Yeni kurulan akvaryumlar için adım adım döngü takibi, su değişimi ve filtre bakım hatırlatıcıları.
+• Tank Hacmi ve Su Değişimi Hesaplayıcı: Kum ve kaya hacmini hesaba katan litre veya galon cinsinden hassas hesaplama.
+• Tür Bakım Veritabanı: Sıcaklık, pH ve uyumluluk rehberleriyle 84+ tatlı su ve deniz türü kartı.
+• Yerel Yedekleme ve Geri Yükleme: JSON yedeklerini doğrudan cihazınızda dışa aktarın ve geri yükleyin.
 
-### ⚡ Pro Özellikler (İsteğe Bağlı Abonelik)
-• **Çoklu Tank Paneli**: Özel hedef aralıklarıyla sınırsız resif, bitkili, cichlid ve karides akvaryumu yönetin.
-• **Gelişmiş Dozaj Hesaplayıcılar**: Bitkili EI/PPS-Pro gübreleme ve Resif İki Parça (Ca, Alk, Mg) haftalık programları.
-• **İleri Kimya**: Toksik Serbest Amonyak (NH3) ve CO2 Drop-Checker hesaplayıcıları.
-• **Canlı Uyumluluk Matrisi**: Türler arası agresiflik ve su değeri çatışmalarını önleyin.
-• **AI Akvaryum ve Kimya Danışmanı**: Play sürümünde Firebase AI Logic (Gemini) veya FOSS sürümünde çevrimdışı akıllı kurallar.
-• **Yazdırılabilir Raporlar**: Su parametresi geçmişiniz için PDF ve CSV dışa aktarımları oluşturun.
-
-### 🔒 Dürüst Gizlilik ve Çift Sürüm Mimarisi
-• **Sıfır Bulut İzleme**: Saf yerel Room depolama; Play sürümünde isteğe bağlı bulut yedekleme.
-• **FOSS ve Play Sürümleri**: FOSS %100 açık kaynaklıdır, izleyici veya Firebase içermez. Play sürümü isteğe bağlı Google girişi ve tam hesap silme kontrolü sunar.
+ReefGauge Pro (İsteğe Bağlı Abonelik):
+• Çoklu Akvaryum Paneli: Özel hedef aralıklarıyla sınırsız resif, bitkili ve tatlı su akvaryumu yönetin.
+• Gelişmiş Dozlama Hesaplayıcıları: Bitkili akvaryum EI/PPS-Pro gübreleme ve Resif Two-Part (Ca, Alk, Mg) haftalık planları.
+• Gelişmiş Kimya Hesaplayıcıları: Toksik Serbest Amonyak (NH3) ve CO2 Drop-Checker hesaplayıcıları.
+• Canlı Uyumluluk Matrisi: Yeni canlı eklemeden önce türler arası uyumluluğu kontrol edin.
+• Yapay Zeka Su Kimyası Danışmanı: Su testi eğilimlerini analiz eder ve güvenli düzeltme önerileri sunar.
+• PDF/CSV Raporları ve İsteğe Bağlı Bulut Eşitleme: Yazdırılabilir bakım raporları dışa aktarın ve yedeklerinizi isteğe bağlı olarak hesabınızla eşitleyin.
