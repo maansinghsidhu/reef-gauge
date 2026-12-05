@@ -243,7 +243,7 @@ private fun SettingsContentList(
                 onOpenLicenses = onOpenLicenses,
             )
         }
-        if (!state.isBillingLive && (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss")) {
+        if (!state.isBillingLive && BuildConfig.DEBUG) {
             item(key = "developer_preview") {
                 DeveloperPreviewSection(
                     expanded = developerExpanded,
@@ -939,7 +939,7 @@ private fun shareReefGauge(context: Context) {
 
 private fun sendFeedbackEmail(context: Context) {
     val intent =
-        Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:support@appfactory.io")).apply {
+        Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:maanindersinghsidhu@gmail.com")).apply {
             putExtra(
                 Intent.EXTRA_SUBJECT,
                 context.getString(R.string.settings_feedback_subject_format, BuildConfig.VERSION_NAME),

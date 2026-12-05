@@ -59,6 +59,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.reefgauge.BuildConfig
 import io.appfactory.reefgauge.R
 import io.appfactory.reefgauge.platform.AppTier
 import io.appfactory.reefgauge.platform.BillingCatalogState
@@ -420,39 +421,16 @@ private fun PlanActionCard(
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (currentTier == AppTier.FREE) {
-                Button(
-                    onClick = onUnlockPro,
-                    modifier = Modifier.fillMaxWidth().testTag("sub_unlock_pro_button"),
-                ) {
-                    val ctaText =
-                        when {
-                            isBillingLive && hasFreeTrial ->
-                                stringResource(R.string.sub_start_trial_format, stringResource(selectedPlan.titleRes))
-                            isBillingLive && !introFormattedPrice.isNullOrBlank() ->
-                                stringResource(R.string.sub_start_intro_format, introFormattedPrice)
-                            isBillingLive ->
-                                stringResource(R.string.sub_subscribe_format, stringResource(selectedPlan.titleRes))
-                            else ->
-                                stringResource(R.string.sub_try_pro_format, stringResource(selectedPlan.titleRes))
-                        }
-                    Text(
-                        text = ctaText,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                if (isBillingLive || BuildConfig.DEBUG) {
+                    PlanUnlockButtonBlock(
+                        isBillingLive = isBillingLive,
+                        selectedPlan = selectedPlan,
+                        hasFreeTrial = hasFreeTrial,
+                        introFormattedPrice = introFormattedPrice,
+                        onUnlockPro = onUnlockPro,
                     )
                 }
-                val noteRes =
-                    if (isBillingLive) {
-                        R.string.sub_billing_disclosure
-                    } else {
-                        R.string.sub_preview_note
-                    }
-                Text(
-                    text = stringResource(noteRes),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            } else if (!isBillingLive) {
+            } else if (!isBillingLive && BuildConfig.DEBUG) {
                 OutlinedButton(
                     onClick = onSwitchFree,
                     modifier = Modifier.fillMaxWidth().testTag("sub_switch_free_button"),
@@ -487,6 +465,43 @@ private fun PlanActionCard(
             }
         }
     }
+}
+
+@Composable
+private fun PlanUnlockButtonBlock(
+    isBillingLive: Boolean,
+    selectedPlan: BillingPlanOption,
+    hasFreeTrial: Boolean,
+    introFormattedPrice: String?,
+    onUnlockPro: () -> Unit,
+) {
+    Button(
+        onClick = onUnlockPro,
+        modifier = Modifier.fillMaxWidth().testTag("sub_unlock_pro_button"),
+    ) {
+        val ctaText =
+            when {
+                isBillingLive && hasFreeTrial ->
+                    stringResource(R.string.sub_start_trial_format, stringResource(selectedPlan.titleRes))
+                isBillingLive && !introFormattedPrice.isNullOrBlank() ->
+                    stringResource(R.string.sub_start_intro_format, introFormattedPrice)
+                isBillingLive ->
+                    stringResource(R.string.sub_subscribe_format, stringResource(selectedPlan.titleRes))
+                else ->
+                    stringResource(R.string.sub_try_pro_format, stringResource(selectedPlan.titleRes))
+            }
+        Text(
+            text = ctaText,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+    val noteRes = if (isBillingLive) R.string.sub_billing_disclosure else R.string.sub_preview_note
+    Text(
+        text = stringResource(noteRes),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 @Composable
