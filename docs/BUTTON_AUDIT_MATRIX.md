@@ -45,7 +45,7 @@
 | Volume Calculator | Shape Chips (`tank_shape_RECTANGULAR`, `BOWFRONT`, `CYLINDER`) | Changes geometry formula & toggles Bow / Width/Diameter fields | Fixed (added `testTag`) |
 | Volume Calculator | Dimension Fields (`input_length_cm`, `input_width_cm`, `input_height_cm`, `input_bow_cm`, `input_substrate_cm`, `input_hardscape_pct`, `input_wc_pct`) | Live-computes Gross L, Substrate L, Net Water L, US Gallons, Water Change L/gal | Fixed (added `testTag`s) |
 | Dosing Pro Gate | Explore Pro Plan (`enable_pro_preview_inline_button`) | Opens `SubscriptionScreen` | Verified |
-| Dosing Calculator | Method Chips (`dosing_method_ESTIMATIVE_INDEX`, `PPS_PRO`, `REEF_TWO_PART`) | Switches schedule & toggles Reef Ca/Alk/Mg inputs | Fixed (localized all schedules) |
+| Dosing Calculator | Method Chips (`dosing_method_ESTIMATIVE_INDEX`, `PPS_PRO`, `REEF_TWO_PART`) | Switches schedule & toggles Reef Ca/Alk/Mg inputs | Fixed (localized all schedules & converted to `FlowRow` so all 3 chips stay visible) |
 | Dosing Calculator | Volume & Reef Target Inputs (`dosing_volume_input`, `dosing_cur_*`, `dosing_tgt_*`) | Live-computes safe multi-day split schedules | Fixed (added `testTag`s) |
 | NH3 & CO2 Card | Chemistry Inputs (`nh3_tan_input`, `nh3_ph_input`, `nh3_temp_input`, `nh3_kh_input`) | Live-computes Emerson free NH3 fraction/status & CO2 drop-checker color/ppm | Fixed (added `testTag`s & localized summaries) |
 
@@ -87,7 +87,8 @@
 | Developer Preview | Show/Hide (`developer_preview_toggle`), Free (`tier_toggle_free`), Pro (`tier_toggle_pro`) | Expands/collapses debug preview switcher & toggles `AppTier` | Verified |
 | Auth Screen (Play) | Back (`auth_back_button`), Continue Offline (`auth_continue_offline`, `auth_not_now_button`), Google (`auth_google_button`), Tabs (`auth_mode_signin`, `auth_mode_signup`), Inputs (`auth_name_input`, `auth_email_input`, `auth_password_input`), Toggle PW (`auth_toggle_password`), Forgot PW (`auth_forgot_password`), Submit (`auth_submit_button`) | Authenticates via Google Credential Manager or Email/Password or Local Preview fallback | Fixed (RTL emblem padding & dialog semantics) |
 | Log Water Test Sheet | Inputs (`input_nh3`, `input_no2`, `input_no3`, `input_ph`, `input_kh`, `input_gh`, `input_temp`, `input_notes`), Marine fields, Cancel (`sheet_cancel_button`), Save (`save_water_test_button`) | Saves new `WaterTestLog` to Room DB & updates gauge/alerts/widget | Verified |
-| Add Tank Sheet | Name (`input_tank_name`), Type (`tank_type_<TankType>`), Volume (`input_tank_volume`), WC% (`input_tank_wc_pct`), Interval (`input_tank_interval_d`), Cancel (`sheet_cancel_button`), Create (`save_tank_button`) | Creates new `TankProfile` + default WC task in Room DB & selects it | Fixed (added `testTag`s) |
+| Add Tank Sheet | Name (`input_tank_name`), Type (`tank_type_<TankType>`), Volume (`input_tank_volume`), WC% (`input_tank_wc_pct`), Interval (`input_tank_interval_d`), Cancel (`sheet_cancel_button`), Create (`save_tank_button`) | Creates new `TankProfile` + default WC task in Room DB & selects it | Fixed (added `testTag`s & converted preset chips to `FlowRow` so all 8 tank types are visible) |
+| Navigation & Overlays | Auth / Subscription Back + Consecutive Snackbars (`AppRootScreenHost`) | Preserves active tab/calculator state via `SaveableStateProvider` and replaces stale snackbars immediately | Fixed (added `rememberSaveableStateHolder` & `currentSnackbarData?.dismiss()`) |
 
 ## 7. Native Android Superpowers
 
