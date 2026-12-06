@@ -15,66 +15,56 @@ import kotlin.math.ceil
 import kotlin.math.max
 
 @Composable
-internal fun localizedCycleHeadline(stage: NitrogenCycleStage, hasLogs: Boolean): String {
-    val resId =
-        when {
-            !hasLogs -> R.string.cycle_empty_headline
-            stage == NitrogenCycleStage.NOT_STARTED -> R.string.cycle_not_started_headline
-            stage == NitrogenCycleStage.AMMONIA_SPIKE -> R.string.cycle_ammonia_headline
-            stage == NitrogenCycleStage.NITRITE_SPIKE -> R.string.cycle_nitrite_headline
-            stage == NitrogenCycleStage.NITRATE_BUILDING -> R.string.cycle_nitrate_headline
-            else -> R.string.cycle_cycled_headline
-        }
-    return stringResource(resId)
-}
+internal fun localizedCycleHeadline(stage: NitrogenCycleStage, hasLogs: Boolean): String = stringResource(
+    when {
+        !hasLogs -> R.string.cycle_empty_headline
+        stage == NitrogenCycleStage.NOT_STARTED -> R.string.cycle_not_started_headline
+        stage == NitrogenCycleStage.AMMONIA_SPIKE -> R.string.cycle_ammonia_headline
+        stage == NitrogenCycleStage.NITRITE_SPIKE -> R.string.cycle_nitrite_headline
+        stage == NitrogenCycleStage.NITRATE_BUILDING -> R.string.cycle_nitrate_headline
+        else -> R.string.cycle_cycled_headline
+    },
+)
 
 @Composable
-internal fun localizedCycleGuidance(stage: NitrogenCycleStage, hasLogs: Boolean): String {
-    val resId =
-        when {
-            !hasLogs -> R.string.cycle_empty_guidance
-            stage == NitrogenCycleStage.NOT_STARTED -> R.string.cycle_not_started_guidance
-            stage == NitrogenCycleStage.AMMONIA_SPIKE -> R.string.cycle_ammonia_guidance
-            stage == NitrogenCycleStage.NITRITE_SPIKE -> R.string.cycle_nitrite_guidance
-            stage == NitrogenCycleStage.NITRATE_BUILDING -> R.string.cycle_nitrate_guidance
-            else -> R.string.cycle_cycled_guidance
-        }
-    return stringResource(resId)
-}
+internal fun localizedCycleGuidance(stage: NitrogenCycleStage, hasLogs: Boolean): String = stringResource(
+    when {
+        !hasLogs -> R.string.cycle_empty_guidance
+        stage == NitrogenCycleStage.NOT_STARTED -> R.string.cycle_not_started_guidance
+        stage == NitrogenCycleStage.AMMONIA_SPIKE -> R.string.cycle_ammonia_guidance
+        stage == NitrogenCycleStage.NITRITE_SPIKE -> R.string.cycle_nitrite_guidance
+        stage == NitrogenCycleStage.NITRATE_BUILDING -> R.string.cycle_nitrate_guidance
+        else -> R.string.cycle_cycled_guidance
+    },
+)
 
 @Composable
-internal fun localizedNh3Summary(nh3: ToxicAmmoniaResult): String {
-    val resId =
-        when {
-            nh3.unIonizedNh3Ppm >= 0.20 -> R.string.nh3_summary_lethal
-            nh3.unIonizedNh3Ppm >= 0.05 -> R.string.nh3_summary_toxic
-            nh3.unIonizedNh3Ppm >= 0.02 -> R.string.nh3_summary_caution
-            else -> R.string.nh3_summary_safe
-        }
-    return stringResource(resId)
-}
+internal fun localizedNh3Summary(nh3: ToxicAmmoniaResult): String = stringResource(
+    when {
+        nh3.unIonizedNh3Ppm >= 0.20 -> R.string.nh3_summary_lethal
+        nh3.unIonizedNh3Ppm >= 0.05 -> R.string.nh3_summary_toxic
+        nh3.unIonizedNh3Ppm >= 0.02 -> R.string.nh3_summary_caution
+        else -> R.string.nh3_summary_safe
+    },
+)
 
 @Composable
-internal fun localizedCo2Color(co2: Co2DropCheckerResult): String {
-    val resId =
-        when (co2.status) {
-            ParameterStatus.CAUTION -> R.string.co2_color_blue
-            ParameterStatus.OPTIMAL -> R.string.co2_color_green
-            ParameterStatus.DANGER -> R.string.co2_color_yellow
-        }
-    return stringResource(resId)
-}
+internal fun localizedCo2Color(co2: Co2DropCheckerResult): String = stringResource(
+    when (co2.status) {
+        ParameterStatus.CAUTION -> R.string.co2_color_blue
+        ParameterStatus.OPTIMAL -> R.string.co2_color_green
+        ParameterStatus.DANGER -> R.string.co2_color_yellow
+    },
+)
 
 @Composable
-internal fun localizedCo2Summary(co2: Co2DropCheckerResult): String {
-    val resId =
-        when (co2.status) {
-            ParameterStatus.CAUTION -> R.string.co2_summary_low
-            ParameterStatus.OPTIMAL -> R.string.co2_summary_optimal
-            ParameterStatus.DANGER -> R.string.co2_summary_high
-        }
-    return stringResource(resId)
-}
+internal fun localizedCo2Summary(co2: Co2DropCheckerResult): String = stringResource(
+    when (co2.status) {
+        ParameterStatus.CAUTION -> R.string.co2_summary_low
+        ParameterStatus.OPTIMAL -> R.string.co2_summary_optimal
+        ParameterStatus.DANGER -> R.string.co2_summary_high
+    },
+)
 
 @Suppress("LongParameterList")
 @Composable
@@ -87,21 +77,18 @@ internal fun localizedDosingPlan(
     targetAlkDkh: Double,
     currentMgPpm: Double,
     targetMgPpm: Double,
-): DosingPlanResult {
-    return when (method) {
-        DosingMethod.ESTIMATIVE_INDEX -> localizedEiPlan(volumeLiters)
-        DosingMethod.PPS_PRO -> localizedPpsProPlan(volumeLiters)
-        DosingMethod.REEF_TWO_PART ->
-            localizedReefTwoPartPlan(
-                volumeLiters = volumeLiters,
-                currentCaPpm = currentCaPpm,
-                targetCaPpm = targetCaPpm,
-                currentAlkDkh = currentAlkDkh,
-                targetAlkDkh = targetAlkDkh,
-                currentMgPpm = currentMgPpm,
-                targetMgPpm = targetMgPpm,
-            )
-    }
+): DosingPlanResult = when (method) {
+    DosingMethod.ESTIMATIVE_INDEX -> localizedEiPlan(volumeLiters)
+    DosingMethod.PPS_PRO -> localizedPpsProPlan(volumeLiters)
+    DosingMethod.REEF_TWO_PART -> localizedReefTwoPartPlan(
+        volumeLiters = volumeLiters,
+        currentCaPpm = currentCaPpm,
+        targetCaPpm = targetCaPpm,
+        currentAlkDkh = currentAlkDkh,
+        targetAlkDkh = targetAlkDkh,
+        currentMgPpm = currentMgPpm,
+        targetMgPpm = targetMgPpm,
+    )
 }
 
 @Composable
