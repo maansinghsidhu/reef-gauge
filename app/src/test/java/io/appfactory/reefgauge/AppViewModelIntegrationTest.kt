@@ -8,6 +8,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
@@ -46,10 +47,12 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import java.io.File
 import java.nio.file.Files
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w411dp-h891dp")
 class AppViewModelIntegrationTest {
     @get:Rule
     val composeRule = createComposeRule()
@@ -117,12 +120,16 @@ class AppViewModelIntegrationTest {
         composeRule.onNodeWithText("Nature Aquascape 75L").assertIsDisplayed()
 
         composeRule.onNodeWithTag("log_test_fab").performClick()
-        composeRule.onNodeWithTag("input_nh3").performTextReplacement("1.0")
-        composeRule.onNodeWithTag("save_water_test_button").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            composeRule.onAllNodesWithTag("input_nh3").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("input_nh3").performScrollTo().performTextReplacement("1.0")
+        composeRule.onNodeWithTag("save_water_test_button").performScrollTo().performClick()
 
         composeRule.waitUntil(timeoutMillis = 5_000L) {
-            composeRule.onAllNodesWithTag("spike_alert_banner").fetchSemanticsNodes().isNotEmpty()
+            runBlocking { repo.waterTests.first().size == 4 }
         }
+        composeRule.onNodeWithTag("dashboard_screen").performScrollToNode(hasTestTag("spike_alert_banner"))
         composeRule.onNodeWithTag("spike_alert_banner").assertIsDisplayed()
 
         runBlocking {
@@ -134,8 +141,15 @@ class AppViewModelIntegrationTest {
         composeRule.onNodeWithTag("nav_settings").performClick()
         composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("theme_mode_DARK"))
         composeRule.onNodeWithTag("theme_mode_DARK").performClick()
+        composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("unit_fahrenheit_switch"))
         composeRule.onNodeWithTag("unit_fahrenheit_switch").performClick()
 
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            runBlocking {
+                val prefs = prefsRepo.current()
+                prefs.themeMode == ThemeMode.DARK && prefs.useFahrenheit
+            }
+        }
         runBlocking {
             val prefs = prefsRepo.current()
             assertEquals(ThemeMode.DARK, prefs.themeMode)
