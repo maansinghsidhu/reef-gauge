@@ -150,13 +150,19 @@ class AppViewModelIntegrationTest {
 
         composeRule.onNodeWithTag("nav_settings").performClick()
         composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("export_backup_button"))
-        composeRule.onNodeWithTag("theme_mode_DARK").assertIsDisplayed().performClick()
+        composeRule
+            .onNodeWithTag("theme_mode_DARK")
+            .assertIsDisplayed()
+            .performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             runBlocking { prefsRepo.current().themeMode == ThemeMode.DARK }
         }
 
         composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("unit_fahrenheit_switch"))
-        composeRule.onNodeWithTag("unit_fahrenheit_switch").assertIsDisplayed().performClick()
+        composeRule
+            .onNodeWithTag("unit_fahrenheit_switch")
+            .assertIsDisplayed()
+            .performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             runBlocking { prefsRepo.current().useFahrenheit }
         }
