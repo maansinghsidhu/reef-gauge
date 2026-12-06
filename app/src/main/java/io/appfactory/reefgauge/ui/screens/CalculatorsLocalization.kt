@@ -15,56 +15,66 @@ import kotlin.math.ceil
 import kotlin.math.max
 
 @Composable
-internal fun localizedCycleHeadline(stage: NitrogenCycleStage, hasLogs: Boolean): String = stringResource(
-    when {
-        !hasLogs -> R.string.cycle_empty_headline
-        stage == NitrogenCycleStage.NOT_STARTED -> R.string.cycle_not_started_headline
-        stage == NitrogenCycleStage.AMMONIA_SPIKE -> R.string.cycle_ammonia_headline
-        stage == NitrogenCycleStage.NITRITE_SPIKE -> R.string.cycle_nitrite_headline
-        stage == NitrogenCycleStage.NITRATE_BUILDING -> R.string.cycle_nitrate_headline
-        else -> R.string.cycle_cycled_headline
-    },
-)
+internal fun localizedCycleHeadline(stage: NitrogenCycleStage, hasLogs: Boolean): String {
+    val resId =
+        when {
+            !hasLogs -> R.string.cycle_empty_headline
+            stage == NitrogenCycleStage.NOT_STARTED -> R.string.cycle_not_started_headline
+            stage == NitrogenCycleStage.AMMONIA_SPIKE -> R.string.cycle_ammonia_headline
+            stage == NitrogenCycleStage.NITRITE_SPIKE -> R.string.cycle_nitrite_headline
+            stage == NitrogenCycleStage.NITRATE_BUILDING -> R.string.cycle_nitrate_headline
+            else -> R.string.cycle_cycled_headline
+        }
+    return stringResource(resId)
+}
 
 @Composable
-internal fun localizedCycleGuidance(stage: NitrogenCycleStage, hasLogs: Boolean): String = stringResource(
-    when {
-        !hasLogs -> R.string.cycle_empty_guidance
-        stage == NitrogenCycleStage.NOT_STARTED -> R.string.cycle_not_started_guidance
-        stage == NitrogenCycleStage.AMMONIA_SPIKE -> R.string.cycle_ammonia_guidance
-        stage == NitrogenCycleStage.NITRITE_SPIKE -> R.string.cycle_nitrite_guidance
-        stage == NitrogenCycleStage.NITRATE_BUILDING -> R.string.cycle_nitrate_guidance
-        else -> R.string.cycle_cycled_guidance
-    },
-)
+internal fun localizedCycleGuidance(stage: NitrogenCycleStage, hasLogs: Boolean): String {
+    val resId =
+        when {
+            !hasLogs -> R.string.cycle_empty_guidance
+            stage == NitrogenCycleStage.NOT_STARTED -> R.string.cycle_not_started_guidance
+            stage == NitrogenCycleStage.AMMONIA_SPIKE -> R.string.cycle_ammonia_guidance
+            stage == NitrogenCycleStage.NITRITE_SPIKE -> R.string.cycle_nitrite_guidance
+            stage == NitrogenCycleStage.NITRATE_BUILDING -> R.string.cycle_nitrate_guidance
+            else -> R.string.cycle_cycled_guidance
+        }
+    return stringResource(resId)
+}
 
 @Composable
-internal fun localizedNh3Summary(nh3: ToxicAmmoniaResult): String = stringResource(
-    when {
-        nh3.unIonizedNh3Ppm >= 0.20 -> R.string.nh3_summary_lethal
-        nh3.unIonizedNh3Ppm >= 0.05 -> R.string.nh3_summary_toxic
-        nh3.unIonizedNh3Ppm >= 0.02 -> R.string.nh3_summary_caution
-        else -> R.string.nh3_summary_safe
-    },
-)
+internal fun localizedNh3Summary(nh3: ToxicAmmoniaResult): String {
+    val resId =
+        when {
+            nh3.unIonizedNh3Ppm >= 0.20 -> R.string.nh3_summary_lethal
+            nh3.unIonizedNh3Ppm >= 0.05 -> R.string.nh3_summary_toxic
+            nh3.unIonizedNh3Ppm >= 0.02 -> R.string.nh3_summary_caution
+            else -> R.string.nh3_summary_safe
+        }
+    return stringResource(resId)
+}
 
 @Composable
-internal fun localizedCo2Color(co2: Co2DropCheckerResult): String = stringResource(
-    when (co2.status) {
-        ParameterStatus.CAUTION -> R.string.co2_color_blue
-        ParameterStatus.OPTIMAL -> R.string.co2_color_green
-        ParameterStatus.DANGER -> R.string.co2_color_yellow
-    },
-)
+internal fun localizedCo2Color(co2: Co2DropCheckerResult): String {
+    val resId =
+        when (co2.status) {
+            ParameterStatus.CAUTION -> R.string.co2_color_blue
+            ParameterStatus.OPTIMAL -> R.string.co2_color_green
+            ParameterStatus.DANGER -> R.string.co2_color_yellow
+        }
+    return stringResource(resId)
+}
 
 @Composable
-internal fun localizedCo2Summary(co2: Co2DropCheckerResult): String = stringResource(
-    when (co2.status) {
-        ParameterStatus.CAUTION -> R.string.co2_summary_low
-        ParameterStatus.OPTIMAL -> R.string.co2_summary_optimal
-        ParameterStatus.DANGER -> R.string.co2_summary_high
-    },
-)
+internal fun localizedCo2Summary(co2: Co2DropCheckerResult): String {
+    val resId =
+        when (co2.status) {
+            ParameterStatus.CAUTION -> R.string.co2_summary_low
+            ParameterStatus.OPTIMAL -> R.string.co2_summary_optimal
+            ParameterStatus.DANGER -> R.string.co2_summary_high
+        }
+    return stringResource(resId)
+}
 
 @Suppress("LongParameterList")
 @Composable
@@ -77,18 +87,21 @@ internal fun localizedDosingPlan(
     targetAlkDkh: Double,
     currentMgPpm: Double,
     targetMgPpm: Double,
-): DosingPlanResult = when (method) {
-    DosingMethod.ESTIMATIVE_INDEX -> localizedEiPlan(volumeLiters)
-    DosingMethod.PPS_PRO -> localizedPpsProPlan(volumeLiters)
-    DosingMethod.REEF_TWO_PART -> localizedReefTwoPartPlan(
-        volumeLiters = volumeLiters,
-        currentCaPpm = currentCaPpm,
-        targetCaPpm = targetCaPpm,
-        currentAlkDkh = currentAlkDkh,
-        targetAlkDkh = targetAlkDkh,
-        currentMgPpm = currentMgPpm,
-        targetMgPpm = targetMgPpm,
-    )
+): DosingPlanResult {
+    return when (method) {
+        DosingMethod.ESTIMATIVE_INDEX -> localizedEiPlan(volumeLiters)
+        DosingMethod.PPS_PRO -> localizedPpsProPlan(volumeLiters)
+        DosingMethod.REEF_TWO_PART ->
+            localizedReefTwoPartPlan(
+                volumeLiters = volumeLiters,
+                currentCaPpm = currentCaPpm,
+                targetCaPpm = targetCaPpm,
+                currentAlkDkh = currentAlkDkh,
+                targetAlkDkh = targetAlkDkh,
+                currentMgPpm = currentMgPpm,
+                targetMgPpm = targetMgPpm,
+            )
+    }
 }
 
 @Composable
@@ -99,14 +112,13 @@ private fun localizedEiPlan(netVolumeLiters: Double): DosingPlanResult {
     val kh2po4Grams = AquariumChemistryEngine.round2(0.35 * scale).toString()
     val traceMl = AquariumChemistryEngine.round1(5.0 * scale).toString()
     val wcLiters = AquariumChemistryEngine.round1(safeLiters * 0.5).toString()
+    val volStr = AquariumChemistryEngine.round1(safeLiters).toString()
     return DosingPlanResult(
         method = DosingMethod.ESTIMATIVE_INDEX,
-        headline = stringResource(
-            R.string.dosing_ei_headline_format,
-            AquariumChemistryEngine.round1(safeLiters).toString(),
-        ),
+        headline = stringResource(R.string.dosing_ei_headline_format, volStr),
         safetyNote = stringResource(R.string.dosing_ei_safety),
-        schedule = listOf(
+        schedule =
+        listOf(
             DosingScheduleEntry(
                 dayLabel = stringResource(R.string.dosing_ei_d1_day),
                 supplement = stringResource(R.string.dosing_ei_d1_supp),
@@ -136,14 +148,13 @@ private fun localizedPpsProPlan(netVolumeLiters: Double): DosingPlanResult {
     val wcLiters = AquariumChemistryEngine.round1(safeLiters * 0.25).toString()
     val dailyLabel = stringResource(R.string.dosing_pps_day_daily)
     val doseStr = stringResource(R.string.dosing_pps_dose_format, dailyMl)
+    val volStr = AquariumChemistryEngine.round1(safeLiters).toString()
     return DosingPlanResult(
         method = DosingMethod.PPS_PRO,
-        headline = stringResource(
-            R.string.dosing_pps_headline_format,
-            AquariumChemistryEngine.round1(safeLiters).toString(),
-        ),
+        headline = stringResource(R.string.dosing_pps_headline_format, volStr),
         safetyNote = stringResource(R.string.dosing_pps_safety),
-        schedule = listOf(
+        schedule =
+        listOf(
             DosingScheduleEntry(
                 dayLabel = dailyLabel,
                 supplement = stringResource(R.string.dosing_pps_macro_supp),
@@ -187,14 +198,13 @@ private fun localizedReefTwoPartPlan(
     val caDays = max(1, ceil(deltaCa / 50.0).toInt())
     val alkDays = max(1, ceil(deltaAlk / 1.0).toInt())
     val mgDays = max(1, ceil(deltaMg / 100.0).toInt())
+    val volStr = AquariumChemistryEngine.round1(safeLiters).toString()
     return DosingPlanResult(
         method = DosingMethod.REEF_TWO_PART,
-        headline = stringResource(
-            R.string.dosing_reef_headline_format,
-            AquariumChemistryEngine.round1(safeLiters).toString(),
-        ),
+        headline = stringResource(R.string.dosing_reef_headline_format, volStr),
         safetyNote = stringResource(R.string.dosing_reef_safety),
-        schedule = listOf(
+        schedule =
+        listOf(
             reefEntry(deltaCa, totalCaMl, caDays, R.string.dosing_reef_ca_supp, R.string.dosing_reef_ca_note),
             reefEntry(deltaAlk, totalAlkMl, alkDays, R.string.dosing_reef_alk_supp, R.string.dosing_reef_alk_note),
             reefEntry(deltaMg, totalMgMl, mgDays, R.string.dosing_reef_mg_supp, R.string.dosing_reef_mg_note),
