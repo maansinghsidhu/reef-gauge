@@ -75,6 +75,10 @@ appId: io.appfactory.reefgauge
 - scrollUntilVisible:
     element: "Recent Water Tests"
     direction: DOWN
+- swipe:
+    start: "50%, 60%"
+    end: "50%, 35%"
+    duration: 400
 - extendedWaitUntil:
     visible:
       id: "snooze_task_task-wc-main"

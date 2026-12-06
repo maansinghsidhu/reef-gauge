@@ -141,6 +141,7 @@ appId: io.appfactory.reefgauge
 - assertVisible: "PPS-Pro Macro Solution"
 - tapOn:
     id: "dosing_method_REEF_TWO_PART"
+- waitForAnimationToEnd
 - scrollUntilVisible:
     element: "Part 1: Calcium Chloride"
     direction: DOWN
