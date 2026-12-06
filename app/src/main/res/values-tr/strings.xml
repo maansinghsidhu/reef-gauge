@@ -573,7 +573,7 @@
     <string name="advisor_step_stable_format">Tüm temel parametreler stabil (Sağlık Puanı %1$d/100, %2$s).</string>
     <string name="advisor_step_regular_wc_format">Her %3$d günde bir düzenli %%%1$d (%2$s L) su değişiminizi sürdürün.</string>
     <string name="advisor_dosing_reef_format">Resif dengesi: Alk %1$s dKH (hedef %2$s), Ca %3$s ppm (hedef %4$s). Alk değerini 24 saatte 1.0 dKH üzeri yükseltmeyin.</string>
-    <string name="advisor_dosing_fw_format">Tahmini CO2: %1$s ppm (%2$s). Serbest NH3: %3$s ppm (TAN'ın %%%4$s'i).</string>
+    <string name="advisor_dosing_fw_format">Tahmini CO2: %1$s ppm (%2$s). Serbest NH3: %3$s ppm (TAN\'ın %%%4$s\'i).</string>
     <string name="snack_no_email_app">E-posta uygulaması yüklü değil — maanindersinghsidhu@gmail.com ile iletişime geçin</string>
     <string name="snack_no_browser_app">Bağlantıyı açacak uygulama bulunamadı</string>
     <string name="snack_no_share_app">Bu cihazda paylaşım uygulaması yok</string>

@@ -737,35 +737,7 @@ private fun WaterTestLogRow(log: WaterTestLog, useFahrenheit: Boolean, onDelete:
                     )
                 }
             }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                MetricChipBox(
-                    label = stringResource(R.string.param_ammonia_short),
-                    value = "${log.ammoniaPpm}",
-                    accent = if (log.ammoniaPpm >= 0.25) CoralSalmon else MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.weight(1f),
-                )
-                MetricChipBox(
-                    label = stringResource(R.string.param_nitrite_short),
-                    value = "${log.nitritePpm}",
-                    accent = if (log.nitritePpm >= 0.25) CoralSalmon else MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.weight(1f),
-                )
-                MetricChipBox(
-                    label = stringResource(R.string.param_nitrate_short),
-                    value = "${log.nitratePpm}",
-                    accent = MaterialTheme.colorScheme.secondary,
-                    modifier = Modifier.weight(1f),
-                )
-                MetricChipBox(
-                    label = stringResource(R.string.param_ph_short),
-                    value = "${log.ph}",
-                    accent = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.weight(1f),
-                )
-            }
+            WaterTestMetricChips(log = log)
             val summaryBase =
                 stringResource(
                     R.string.dashboard_log_summary_format,
@@ -782,5 +754,38 @@ private fun WaterTestLogRow(log: WaterTestLog, useFahrenheit: Boolean, onDelete:
                 overflow = TextOverflow.Ellipsis,
             )
         }
+    }
+}
+
+@Composable
+private fun WaterTestMetricChips(log: WaterTestLog) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        MetricChipBox(
+            label = stringResource(R.string.param_ammonia_short),
+            value = "${log.ammoniaPpm}",
+            accent = if (log.ammoniaPpm >= 0.25) CoralSalmon else MaterialTheme.colorScheme.primary,
+            modifier = Modifier.weight(1f),
+        )
+        MetricChipBox(
+            label = stringResource(R.string.param_nitrite_short),
+            value = "${log.nitritePpm}",
+            accent = if (log.nitritePpm >= 0.25) CoralSalmon else MaterialTheme.colorScheme.primary,
+            modifier = Modifier.weight(1f),
+        )
+        MetricChipBox(
+            label = stringResource(R.string.param_nitrate_short),
+            value = "${log.nitratePpm}",
+            accent = MaterialTheme.colorScheme.secondary,
+            modifier = Modifier.weight(1f),
+        )
+        MetricChipBox(
+            label = stringResource(R.string.param_ph_short),
+            value = "${log.ph}",
+            accent = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f),
+        )
     }
 }

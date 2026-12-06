@@ -116,30 +116,7 @@ fun SpeciesScreen(
         }
 
         item(key = "water_filters") {
-            Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                FilterChip(
-                    selected = filterName == "ALL",
-                    onClick = { filterName = "ALL" },
-                    modifier = Modifier.testTag("species_filter_ALL"),
-                    label = {
-                        Text(
-                            stringResource(R.string.species_filter_all_format, SpeciesCatalog.allSpecies.size),
-                            maxLines = 1,
-                        )
-                    },
-                )
-                WaterType.entries.forEach { wt ->
-                    FilterChip(
-                        selected = filterName == wt.name,
-                        onClick = { filterName = wt.name },
-                        modifier = Modifier.testTag("species_filter_${wt.name}"),
-                        label = { Text(stringResource(wt.displayNameRes), maxLines = 1) },
-                    )
-                }
-            }
+            SpeciesWaterFilterRow(filterName = filterName, onSelectFilter = { filterName = it })
         }
 
         items(filteredSpecies, key = { it.id }) { species ->
@@ -147,6 +124,34 @@ fun SpeciesScreen(
                 species = species,
                 isStocked = species.id in stockedIds,
                 onToggleStock = { onToggleStockSpecies(species.id) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun SpeciesWaterFilterRow(filterName: String, onSelectFilter: (String) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        FilterChip(
+            selected = filterName == "ALL",
+            onClick = { onSelectFilter("ALL") },
+            modifier = Modifier.testTag("species_filter_ALL"),
+            label = {
+                Text(
+                    stringResource(R.string.species_filter_all_format, SpeciesCatalog.allSpecies.size),
+                    maxLines = 1,
+                )
+            },
+        )
+        WaterType.entries.forEach { wt ->
+            FilterChip(
+                selected = filterName == wt.name,
+                onClick = { onSelectFilter(wt.name) },
+                modifier = Modifier.testTag("species_filter_${wt.name}"),
+                label = { Text(stringResource(wt.displayNameRes), maxLines = 1) },
             )
         }
     }
