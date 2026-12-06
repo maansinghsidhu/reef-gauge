@@ -79,7 +79,7 @@ class AppViewModelIntegrationTest {
                 .build()
         repo = AquariumRepository(db)
         tempDir = Files.createTempDirectory("reefgauge-vm-int").toFile()
-        scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+        scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         val prefsDs = PreferenceDataStoreFactory.create(scope = scope) { File(tempDir, "prefs.preferences_pb") }
         prefsRepo = UserPreferencesRepository(prefsDs)
         entitlementRepo = LocalPreviewEntitlementRepository(context, scope)
@@ -145,17 +145,20 @@ class AppViewModelIntegrationTest {
             assertTrue(logs.any { it.ammoniaPpm == 1.0 })
         }
 
+        composeRule.mainClock.advanceTimeBy(5_000L)
+        composeRule.waitForIdle()
+
         composeRule.onNodeWithTag("nav_settings").performClick()
         composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("theme_mode_DARK"))
-        composeRule.onNodeWithTag("theme_mode_DARK").performClick()
-        composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("unit_fahrenheit_switch"))
-        composeRule.onNodeWithTag("unit_fahrenheit_switch").performClick()
-
+        composeRule.onNodeWithTag("theme_mode_DARK").assertIsDisplayed().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000L) {
-            runBlocking {
-                val prefs = prefsRepo.current()
-                prefs.themeMode == ThemeMode.DARK && prefs.useFahrenheit
-            }
+            runBlocking { prefsRepo.current().themeMode == ThemeMode.DARK }
+        }
+
+        composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("unit_fahrenheit_switch"))
+        composeRule.onNodeWithTag("unit_fahrenheit_switch").assertIsDisplayed().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            runBlocking { prefsRepo.current().useFahrenheit }
         }
         runBlocking {
             val prefs = prefsRepo.current()
