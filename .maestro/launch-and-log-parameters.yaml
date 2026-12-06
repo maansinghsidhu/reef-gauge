@@ -73,9 +73,12 @@ appId: io.appfactory.reefgauge
 - takeScreenshot: "maestro-artifacts/buttons/04_dashboard_spike_logged"
 
 - scrollUntilVisible:
-    element:
-      id: "snooze_task_task-wc-main"
+    element: "Recent Water Tests"
     direction: DOWN
+- extendedWaitUntil:
+    visible:
+      id: "snooze_task_task-wc-main"
+    timeout: 10000
 - tapOn:
     id: "snooze_task_task-wc-main"
 - extendedWaitUntil:

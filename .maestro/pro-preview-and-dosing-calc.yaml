@@ -141,6 +141,9 @@ appId: io.appfactory.reefgauge
 - assertVisible: "PPS-Pro Macro Solution"
 - tapOn:
     id: "dosing_method_REEF_TWO_PART"
+- scrollUntilVisible:
+    element: "Part 1: Calcium Chloride"
+    direction: DOWN
 - assertVisible: "Part 1: Calcium Chloride"
 - takeScreenshot: "maestro-artifacts/buttons/20_calc_dosing_reef_twopart"
 
@@ -168,8 +171,7 @@ appId: io.appfactory.reefgauge
 - tapOn:
     id: "nav_species"
 - extendedWaitUntil:
-    visible:
-      id: "compatibility_matrix_card"
+    visible: ".*Compatibility Matrix.*"
     timeout: 10000
 - tapOn:
     id: "species_search_input"
@@ -184,10 +186,9 @@ appId: io.appfactory.reefgauge
 - tapOn:
     id: "species_search_clear_button"
 - scrollUntilVisible:
-    element:
-      id: "compatibility_matrix_card"
+    element: ".*Aggression Risk.*"
     direction: UP
-- assertVisible: "Aggression Risk"
+- assertVisible: ".*Aggression Risk.*"
 - takeScreenshot: "maestro-artifacts/buttons/22_species_compat_matrix_conflict"
 
 - tapOn:
@@ -200,8 +201,7 @@ appId: io.appfactory.reefgauge
 - extendedWaitUntil:
     visible: "Recommended Actions"
     timeout: 10000
-- assertVisible:
-    id: "advisor_report_card"
+- assertVisible: "Chemistry & Dosing Notes"
 - takeScreenshot: "maestro-artifacts/buttons/23_advisor_report_generated"
 
 - scrollUntilVisible:

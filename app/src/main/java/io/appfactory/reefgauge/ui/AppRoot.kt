@@ -214,6 +214,7 @@ fun AppRootContent(
     LaunchedEffect(state.snackbarMessage, showAuthScreen, showSubscriptionScreen) {
         if (showAuthScreen || showSubscriptionScreen) return@LaunchedEffect
         val msg = state.snackbarMessage ?: return@LaunchedEffect
+        snackbarHostState.currentSnackbarData?.dismiss()
         snackbarHostState.showSnackbar(msg)
         actions.onClearSnackbar()
     }

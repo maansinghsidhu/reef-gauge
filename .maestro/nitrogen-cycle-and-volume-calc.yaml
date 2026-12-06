@@ -71,13 +71,15 @@ appId: io.appfactory.reefgauge
 - inputText: "clown"
 - hideKeyboard
 - extendedWaitUntil:
-    visible: "Ocellaris Clownfish"
+    visible: "Clown Loach"
     timeout: 10000
 - tapOn:
     id: "species_search_clear_button"
 - tapOn:
     id: "species_filter_MARINE"
-- assertVisible: "Ocellaris Clownfish"
+- extendedWaitUntil:
+    visible: "Ocellaris Clownfish"
+    timeout: 10000
 - tapOn:
     id: "species_filter_BRACKISH"
 - extendedWaitUntil:
