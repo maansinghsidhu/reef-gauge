@@ -39,8 +39,12 @@ wait "$REC_PID" || true
 sleep 2
 adb pull /sdcard/maestro-run.mp4 maestro-artifacts/maestro-run.mp4 || true
 
-# Normalize any stray root-level screenshot PNGs if Maestro wrote them outside buttons/
-find . -maxdepth 2 -name "*.png" -not -path "./maestro-artifacts/*" -exec cp {} maestro-artifacts/buttons/ \; || true
+# Collect button screenshots from wherever Maestro saved them (PWD, .maestro/, or ~/.maestro/tests/)
+find . "$HOME/.maestro" -type f -name "[0-9][0-9]_*.png" -not -path "./maestro-artifacts/buttons/*" -not -path "./maestro-artifacts/i18n/*" 2>/dev/null | while IFS= read -r png; do
+  base=$(basename "$png")
+  cp -f "$png" "maestro-artifacts/buttons/${base}" || true
+done
+echo "Collected $(find maestro-artifacts/buttons -maxdepth 1 -name '*.png' | wc -l) button screenshots."
 
 echo "=== Starting 13-Language Emulator Screenshot Sweep ==="
 adb shell pm clear "$APP_ID" || true

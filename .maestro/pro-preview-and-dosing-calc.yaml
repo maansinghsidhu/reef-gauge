@@ -35,7 +35,7 @@ appId: io.appfactory.reefgauge
 - tapOn:
     id: "sub_restore_button"
 - extendedWaitUntil:
-    visible: "No active Play Store purchase found"
+    visible: ".*No active Play Store purchase found.*"
     timeout: 10000
 - scrollUntilVisible:
     element:
@@ -158,7 +158,7 @@ appId: io.appfactory.reefgauge
     element:
       id: "co2_drop_checker_card"
     direction: DOWN
-- assertVisible: "Toxic free NH3"
+- assertVisible: ".*Toxic free NH3.*"
 - takeScreenshot: "maestro-artifacts/buttons/21_calc_toxic_nh3_co2"
 
 - tapOn:

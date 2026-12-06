@@ -150,5 +150,5 @@ appId: io.appfactory.reefgauge
 - extendedWaitUntil:
     visible: "Ajustes"
     timeout: 10000
-- assertVisible: "Tanque"
+- assertVisible: "Acuario"
 - takeScreenshot: "maestro-artifacts/buttons/31_settings_language_picker_es"

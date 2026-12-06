@@ -43,8 +43,9 @@ appId: io.appfactory.reefgauge
     id: "calc_tab_dosing"
 - extendedWaitUntil:
     visible:
-      id: "pro_gate_card"
+      id: "enable_pro_preview_inline_button"
     timeout: 10000
+- assertVisible: "Pro Dosing & Advanced Chemistry"
 - tapOn:
     id: "enable_pro_preview_inline_button"
 - extendedWaitUntil:
@@ -55,7 +56,7 @@ appId: io.appfactory.reefgauge
     id: "subscription_back_button"
 - extendedWaitUntil:
     visible:
-      id: "pro_gate_card"
+      id: "enable_pro_preview_inline_button"
     timeout: 10000
 - takeScreenshot: "maestro-artifacts/buttons/12_calc_dosing_free_gate"
 
@@ -79,7 +80,9 @@ appId: io.appfactory.reefgauge
 - assertVisible: "Ocellaris Clownfish"
 - tapOn:
     id: "species_filter_BRACKISH"
-- assertVisible: "Brackish"
+- extendedWaitUntil:
+    visible: "Figure 8 Puffer"
+    timeout: 10000
 - tapOn:
     id: "species_filter_ALL"
 - takeScreenshot: "maestro-artifacts/buttons/13_species_filter_and_search"
