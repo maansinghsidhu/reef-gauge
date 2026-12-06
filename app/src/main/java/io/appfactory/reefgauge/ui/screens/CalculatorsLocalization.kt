@@ -200,13 +200,7 @@ private fun localizedReefTwoPartPlan(
 }
 
 @Composable
-private fun reefEntry(
-    delta: Double,
-    totalMl: Double,
-    days: Int,
-    suppRes: Int,
-    noteRes: Int,
-): DosingScheduleEntry {
+private fun reefEntry(delta: Double, totalMl: Double, days: Int, suppRes: Int, noteRes: Int): DosingScheduleEntry {
     val dayLabel =
         if (days == 1) {
             stringResource(R.string.dosing_reef_single_dose)
