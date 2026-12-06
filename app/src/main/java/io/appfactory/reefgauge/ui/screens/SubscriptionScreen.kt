@@ -232,11 +232,11 @@ private fun SubscriptionLegalLinksRow(onOpenTermsOfService: () -> Unit, onOpenPr
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        TextButton(onClick = onOpenTermsOfService) {
+        TextButton(onClick = onOpenTermsOfService, modifier = Modifier.testTag("sub_terms_button")) {
             Text(stringResource(R.string.legal_terms_title), maxLines = 1)
         }
         Text("·", color = MaterialTheme.colorScheme.onSurfaceVariant)
-        TextButton(onClick = onOpenPrivacyPolicy) {
+        TextButton(onClick = onOpenPrivacyPolicy, modifier = Modifier.testTag("sub_privacy_button")) {
             Text(stringResource(R.string.legal_privacy_title), maxLines = 1)
         }
     }
@@ -446,7 +446,7 @@ private fun PlanActionCard(
                 ) {
                     Icon(Icons.Filled.Restore, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.action_restore), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.action_restore), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
                 if (!DistributionInfo.IS_FOSS) {
                     OutlinedButton(
@@ -459,7 +459,7 @@ private fun PlanActionCard(
                             modifier = Modifier.size(18.dp),
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(stringResource(R.string.sub_play_store), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(stringResource(R.string.sub_play_store), maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }
@@ -556,7 +556,7 @@ private fun ComparisonRowItem(item: FeatureComparisonRow) {
             style = MonoMetricSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(0.22f).padding(end = 4.dp),
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
         Row(
@@ -576,7 +576,7 @@ private fun ComparisonRowItem(item: FeatureComparisonRow) {
                 text = item.proLabel,
                 style = MonoMetricSmall,
                 color = MaterialTheme.colorScheme.primary,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }

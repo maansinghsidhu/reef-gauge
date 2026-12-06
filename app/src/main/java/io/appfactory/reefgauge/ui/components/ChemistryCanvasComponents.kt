@@ -269,12 +269,15 @@ private fun ColorimetricStripBar(
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = stringResource(R.string.gauge_colorimetric_strip),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f).padding(end = 8.dp),
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
             val safeRangeText =
                 if (assessment.kind == ParameterKind.TEMP && useFahrenheit) {
@@ -434,6 +437,8 @@ private fun TrendChartFooter(minVal: Double, latestVal: Double, maxVal: Double, 
             text = stringResource(R.string.trend_min_format, AquariumChemistryEngine.round2(minVal).toString(), unit),
             style = MonoMetricSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
         Text(
             text =
@@ -444,11 +449,15 @@ private fun TrendChartFooter(minVal: Double, latestVal: Double, maxVal: Double, 
             ),
             style = MonoMetricSmall,
             color = MaterialTheme.colorScheme.primary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
         Text(
             text = stringResource(R.string.trend_max_format, AquariumChemistryEngine.round2(maxVal).toString(), unit),
             style = MonoMetricSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }
@@ -621,7 +630,7 @@ fun MetricChipBox(label: String, value: String, accent: Color, modifier: Modifie
         color = MaterialTheme.colorScheme.surfaceContainer,
     ) {
         Column(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Text(

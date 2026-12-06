@@ -122,6 +122,7 @@ data class AppRootActions(
     val onReauthGoogleAndDelete: (Context) -> Unit = {},
     val onReauthEmailAndDelete: (String) -> Unit = {},
     val onDismissDeleteReauth: () -> Unit = {},
+    val onShowMessage: (String) -> Unit = {},
     val onClearSnackbar: () -> Unit = {},
 )
 
@@ -167,6 +168,7 @@ fun AppRoot(viewModel: ReefGaugeViewModel, initialShortcutAction: String? = null
                 onReauthGoogleAndDelete = viewModel::reauthenticateAndDeleteWithGoogle,
                 onReauthEmailAndDelete = viewModel::reauthenticateAndDeleteWithEmail,
                 onDismissDeleteReauth = viewModel::dismissDeleteReauth,
+                onShowMessage = viewModel::showMessage,
                 onClearSnackbar = viewModel::clearSnackbar,
             )
         }
@@ -208,7 +210,8 @@ fun AppRootContent(
         },
     )
 
-    LaunchedEffect(state.snackbarMessage) {
+    LaunchedEffect(state.snackbarMessage, showAuthScreen, showSubscriptionScreen) {
+        if (showAuthScreen || showSubscriptionScreen) return@LaunchedEffect
         val msg = state.snackbarMessage ?: return@LaunchedEffect
         snackbarHostState.showSnackbar(msg)
         actions.onClearSnackbar()
@@ -539,6 +542,7 @@ private fun AppTabHost(
                 onDismissDeleteReauth = actions.onDismissDeleteReauth,
                 onOpenPrivacyPolicy = onOpenPrivacyPolicy,
                 onOpenTermsOfService = onOpenTermsOfService,
+                onShowMessage = actions.onShowMessage,
                 modifier = modifier,
             )
     }

@@ -4,24 +4,61 @@ appId: io.appfactory.reefgauge
     clearState: true
 - extendedWaitUntil:
     visible: "Nature Aquascape 75L"
-    timeout: 15000
+    timeout: 20000
+- assertVisible: "ReefGauge"
+- assertVisible:
+    id: "onboarding_banner"
+- takeScreenshot: "maestro-artifacts/buttons/01_dashboard_initial"
+
+- tapOn:
+    id: "onboarding_log_test_button"
+- extendedWaitUntil:
+    visible:
+      id: "input_nh3"
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: "sheet_cancel_button"
+    direction: DOWN
+- tapOn:
+    id: "sheet_cancel_button"
+- extendedWaitUntil:
+    visible:
+      id: "dismiss_onboarding_button"
+    timeout: 10000
 - tapOn:
     id: "dismiss_onboarding_button"
-    optional: true
-- assertVisible: "ReefGauge"
+- assertNotVisible:
+    id: "onboarding_banner"
+- takeScreenshot: "maestro-artifacts/buttons/02_dashboard_onboarding_dismissed"
+
 - tapOn:
     id: "param_chip_NITRATE"
-    optional: true
+- assertVisible: "Nitrate Trend"
 - tapOn:
     id: "param_chip_PH"
-    optional: true
-- takeScreenshot: "01-dashboard-safe-zone-gauge"
+- assertVisible: "Acidity (pH) Trend"
+- takeScreenshot: "maestro-artifacts/buttons/03_dashboard_gauge_ph"
+
 - tapOn:
     id: "log_test_fab"
 - extendedWaitUntil:
     visible:
       id: "input_nh3"
     timeout: 10000
+- tapOn:
+    id: "input_nh3"
+- eraseText: 10
+- inputText: "1.0"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "input_notes"
+    direction: DOWN
+- tapOn:
+    id: "input_notes"
+- inputText: "QA spike check"
+- hideKeyboard
 - scrollUntilVisible:
     element:
       id: "save_water_test_button"
@@ -29,6 +66,56 @@ appId: io.appfactory.reefgauge
 - tapOn:
     id: "save_water_test_button"
 - extendedWaitUntil:
-    visible: "Water test logged"
+    visible:
+      id: "spike_alert_banner"
     timeout: 10000
-- takeScreenshot: "02-dashboard-after-water-test"
+- assertVisible: "Water test logged"
+- takeScreenshot: "maestro-artifacts/buttons/04_dashboard_spike_logged"
+
+- scrollUntilVisible:
+    element:
+      id: "snooze_task_task-wc-main"
+    direction: DOWN
+- tapOn:
+    id: "snooze_task_task-wc-main"
+- extendedWaitUntil:
+    visible: "Snoozed for 1 day"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/05_dashboard_task_snoozed"
+
+- tapOn:
+    id: "mark_task_done_task-wc-main"
+- extendedWaitUntil:
+    visible: "Maintenance marked done"
+    timeout: 10000
+- assertVisible: "Due in 7d"
+- takeScreenshot: "maestro-artifacts/buttons/06_dashboard_task_done"
+
+- scrollUntilVisible:
+    element:
+      id: "delete_log_button_log-seed-3"
+    direction: DOWN
+- tapOn:
+    id: "delete_log_button_log-seed-3"
+- extendedWaitUntil:
+    visible:
+      id: "confirm_delete_log_button"
+    timeout: 10000
+- tapOn:
+    id: "confirm_delete_log_button"
+- extendedWaitUntil:
+    visible: "Water test deleted"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/07_dashboard_log_deleted"
+
+- scrollUntilVisible:
+    element:
+      id: "add_tank_button"
+    direction: UP
+- tapOn:
+    id: "add_tank_button"
+- extendedWaitUntil:
+    visible:
+      id: "subscription_screen"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/08_dashboard_pro_gate_to_sub"

@@ -86,6 +86,11 @@ object AppLocaleManager {
         return if (normalized.isEmpty()) base else createLocalizedContext(base, normalized)
     }
 
+    fun localizedContext(base: Context): Context {
+        val tag = getSelectedLocaleTag(base)
+        return if (tag.isEmpty()) base else createLocalizedContext(base, tag)
+    }
+
     fun createLocalizedContext(base: Context, languageTag: String): Context {
         val locale = Locale.forLanguageTag(languageTag)
         Locale.setDefault(locale)

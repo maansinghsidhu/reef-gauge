@@ -280,13 +280,13 @@ fun AddTankSheet(onDismiss: () -> Unit, onSave: (TankProfile) -> Unit) {
                     label = stringResource(R.string.field_wc_pct),
                     value = wcPercent,
                     onValueChange = { wcPercent = it },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).testTag("input_tank_wc_pct"),
                 )
                 SheetDecimalField(
                     label = stringResource(R.string.field_interval_d),
                     value = wcInterval,
                     onValueChange = { wcInterval = it },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).testTag("input_tank_interval_d"),
                 )
             }
             SheetActionButtons(
@@ -324,6 +324,7 @@ private fun TankTypeChipRow(selectedType: TankType, onSelect: (TankType) -> Unit
             FilterChip(
                 selected = option == selectedType,
                 onClick = { onSelect(option) },
+                modifier = Modifier.testTag("tank_type_${option.name}"),
                 label = { Text(stringResource(option.displayNameRes), maxLines = 1) },
             )
         }
@@ -341,16 +342,20 @@ private fun SheetActionButtons(
         modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        TextButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.action_cancel)) }
+        TextButton(onClick = onDismiss, modifier = Modifier.weight(1f).testTag("sheet_cancel_button")) {
+            Text(stringResource(R.string.action_cancel))
+        }
         Button(onClick = onConfirm, modifier = Modifier.weight(1f).testTag(confirmTag)) { Text(confirmLabel) }
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun RestoreBackupDialog(onDismiss: () -> Unit, onRestore: (String) -> Unit) {
     var jsonText by rememberSaveable { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.dialog_restore_title)) },
         text = {
             OutlinedTextField(
@@ -359,7 +364,7 @@ fun RestoreBackupDialog(onDismiss: () -> Unit, onRestore: (String) -> Unit) {
                 label = { Text(stringResource(R.string.dialog_restore_label)) },
                 minLines = 4,
                 maxLines = 8,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().testTag("restore_json_input"),
             )
         },
         confirmButton = {
@@ -369,11 +374,16 @@ fun RestoreBackupDialog(onDismiss: () -> Unit, onRestore: (String) -> Unit) {
                     onDismiss()
                 },
                 enabled = jsonText.isNotBlank(),
+                modifier = Modifier.testTag("confirm_restore_button"),
             ) {
                 Text(stringResource(R.string.action_restore))
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
+        dismissButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.testTag("cancel_restore_button")) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        },
     )
 }
 

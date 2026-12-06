@@ -1,0 +1,154 @@
+appId: io.appfactory.reefgauge
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Nature Aquascape 75L"
+    timeout: 20000
+
+- tapOn:
+    id: "nav_settings"
+- extendedWaitUntil:
+    visible:
+      id: "settings_screen"
+    timeout: 10000
+- assertVisible: "100% Offline Local Mode"
+
+- scrollUntilVisible:
+    element:
+      id: "theme_mode_DARK"
+    direction: DOWN
+- tapOn:
+    id: "unit_fahrenheit_switch"
+- tapOn:
+    id: "unit_gallons_switch"
+- tapOn:
+    id: "haptics_switch"
+- tapOn:
+    id: "dynamic_color_switch"
+- tapOn:
+    id: "theme_mode_DARK"
+- waitForAnimationToEnd
+- takeScreenshot: "maestro-artifacts/buttons/25_settings_dark_and_toggles"
+
+- tapOn:
+    id: "theme_mode_LIGHT"
+- waitForAnimationToEnd
+- takeScreenshot: "maestro-artifacts/buttons/26_settings_light_mode"
+
+- scrollUntilVisible:
+    element:
+      id: "restore_backup_button"
+    direction: DOWN
+- tapOn:
+    id: "export_backup_button"
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      notVisible:
+        id: "nav_settings"
+    commands:
+      - back
+- extendedWaitUntil:
+    visible:
+      id: "restore_backup_button"
+    timeout: 10000
+- tapOn:
+    id: "restore_backup_button"
+- extendedWaitUntil:
+    visible:
+      id: "restore_json_input"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/27_settings_restore_dialog"
+- tapOn:
+    id: "cancel_restore_button"
+
+- scrollUntilVisible:
+    element:
+      id: "test_notification_button"
+    direction: DOWN
+- tapOn:
+    id: "test_notification_button"
+- tapOn:
+    text: "Allow"
+    optional: true
+- waitForAnimationToEnd
+- takeScreenshot: "maestro-artifacts/buttons/28_settings_notification_preview"
+
+- scrollUntilVisible:
+    element:
+      id: "terms_of_service_button"
+    direction: DOWN
+- tapOn:
+    id: "clear_cache_button"
+- extendedWaitUntil:
+    visible:
+      id: "confirm_clear_cache_button"
+    timeout: 10000
+- tapOn:
+    id: "confirm_clear_cache_button"
+- tapOn:
+    id: "privacy_policy_button"
+- extendedWaitUntil:
+    visible:
+      id: "legal_sheet"
+    timeout: 10000
+- tapOn:
+    id: "legal_sheet_close_button"
+- tapOn:
+    id: "terms_of_service_button"
+- extendedWaitUntil:
+    visible:
+      id: "legal_sheet"
+    timeout: 10000
+- tapOn:
+    id: "legal_sheet_close_button"
+- takeScreenshot: "maestro-artifacts/buttons/29_settings_legal_and_cache"
+
+- scrollUntilVisible:
+    element:
+      id: "developer_preview_toggle"
+    direction: DOWN
+- tapOn:
+    id: "licenses_button"
+- extendedWaitUntil:
+    visible:
+      id: "legal_sheet"
+    timeout: 10000
+- tapOn:
+    id: "legal_sheet_close_button"
+- tapOn:
+    id: "developer_preview_toggle"
+- scrollUntilVisible:
+    element:
+      id: "tier_toggle_pro"
+    direction: DOWN
+- tapOn:
+    id: "tier_toggle_pro"
+- extendedWaitUntil:
+    visible: "ReefGauge PRO"
+    timeout: 10000
+- tapOn:
+    id: "tier_toggle_free"
+- extendedWaitUntil:
+    visible: "ReefGauge"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/30_settings_dev_preview_and_about"
+
+- scrollUntilVisible:
+    element:
+      id: "settings_language_card"
+    direction: UP
+- tapOn:
+    id: "settings_language_card"
+- extendedWaitUntil:
+    visible:
+      id: "language_option_es"
+    timeout: 10000
+- tapOn:
+    id: "language_option_es"
+- extendedWaitUntil:
+    visible: "Ajustes"
+    timeout: 10000
+- assertVisible: "Tanque"
+- takeScreenshot: "maestro-artifacts/buttons/31_settings_language_picker_es"

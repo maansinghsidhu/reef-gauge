@@ -458,4 +458,124 @@
     <string name="sub_billing_disclosure">Langganan ditagih melalui Google Play dan diperpanjang otomatis kecuali dibatalkan minimal 24 jam sebelum periode berakhir. Kelola atau batalkan kapan saja di Google Play.</string>
     <string name="sub_start_intro_format">Mulai Promo 7 Hari (%1$s)</string>
     <string name="sub_subscribe_format">Lanjutkan dengan ReefGauge Pro (%1$s)</string>
+
+    <string name="seed_task_weekly_wc_format">Ganti Air Mingguan (%1$d%%)</string>
+    <string name="seed_task_wc_format">Ganti Air (%1$d%%)</string>
+    <string name="seed_task_filter_rinse">Bilas Media Filter Canister</string>
+    <string name="seed_note_mid_cycle">Cek pertengahan siklus</string>
+    <string name="seed_note_nitrite_clearing">Nitrit mulai turun</string>
+    <string name="seed_note_cycled_stable">Siklus matang &amp; stabil</string>
+    <string name="alert_ammonia_spike_format">LONJAKAN AMONIA (%1$s ppm) — Ganti air sekarang!</string>
+    <string name="alert_nitrite_spike_format">LONJAKAN NITRIT (%1$s ppm) — Beracun bagi insang ikan!</string>
+    <string name="alert_free_nh3_format">NH3 bebas di %1$s ppm (pH %2$s memperparah toksisitas).</string>
+
+    <string name="cycle_empty_headline">Siap memulai siklus tanpa ikan</string>
+    <string name="cycle_empty_guidance">Dosis 2 ppm amonia murni, jaga suhu 25-27°C, dan catat tes pertama Anda.</string>
+    <string name="cycle_not_started_headline">Siklus belum aktif</string>
+    <string name="cycle_not_started_guidance">Amonia, nitrit, dan nitrat masih mendekati nol. Tambahkan sumber amonia untuk menumbuhkan Nitrosomonas.</string>
+    <string name="cycle_ammonia_headline">Tahap 1: Pemrosesan amonia</string>
+    <string name="cycle_ammonia_guidance">Bakteri baik Nitrosomonas mulai mengkolonisasi media filter. Tunggu hingga nitrit muncul.</string>
+    <string name="cycle_nitrite_headline">Tahap 2: Puncak nitrit aktif</string>
+    <string name="cycle_nitrite_guidance">Koloni Nitrobacter sedang terbentuk. Jaga aerasi tinggi dan jangan ganti media filter.</string>
+    <string name="cycle_nitrate_headline">Tahap 3: Nitrat naik, nitrit turun</string>
+    <string name="cycle_nitrate_guidance" formatted="false">Hampir matang! Setelah 2 ppm amonia bersih menjadi 0 NH3 / 0 NO2 dalam 24 jam, ganti air 50%.</string>
+    <string name="cycle_cycled_headline">Siklus nitrogen telah terbentuk</string>
+    <string name="cycle_cycled_guidance">Biofilter mengubah amonia dan nitrit menjadi nitrat dengan aman. Siap isi fauna bertahap.</string>
+
+    <string name="dosing_ei_headline_format">Dosis EI Mingguan untuk %1$s L</string>
+    <string name="dosing_ei_safety" formatted="false">Metode EI mewajibkan ganti air 50% setiap minggu untuk mereset akumulasi nutrisi.</string>
+    <string name="dosing_ei_d1_day">Sen / Rab / Jum</string>
+    <string name="dosing_ei_d1_supp">Makro (KNO3 + KH2PO4)</string>
+    <string name="dosing_ei_d1_dose_format">%1$sg KNO3 + %2$sg KH2PO4</string>
+    <string name="dosing_ei_d1_note">Dosis tepat setelah lampu menyala untuk penyerapan optimal tanaman.</string>
+    <string name="dosing_ei_d2_day">Sel / Kam / Sab</string>
+    <string name="dosing_ei_d2_supp">Mikro (Jejak Besi CSM+B)</string>
+    <string name="dosing_ei_d2_dose_format">%1$s mL larutan cair</string>
+    <string name="dosing_ei_d2_note">Pisahkan dari hari fosfat agar zat besi tidak mengendap.</string>
+    <string name="dosing_ei_d3_day">Minggu</string>
+    <string name="dosing_ei_d3_supp" formatted="false">Ganti Air Reset 50%</string>
+    <string name="dosing_ei_d3_dose_format">%1$s L air bebas klorin</string>
+    <string name="dosing_ei_d3_note">Mencegah penumpukan mineral; hentikan dosis di hari reset.</string>
+    <string name="dosing_pps_headline_format">Dosis Harian PPS-Pro untuk %1$s L</string>
+    <string name="dosing_pps_safety">Dosis harian hemat meminimalkan frekuensi ganti air dan mencegah lonjakan nutrisi.</string>
+    <string name="dosing_pps_day_daily">Harian (Pagi)</string>
+    <string name="dosing_pps_macro_supp">Larutan Makro PPS-Pro</string>
+    <string name="dosing_pps_dose_format">%1$s mL / hari</string>
+    <string name="dosing_pps_macro_note">Menyuplai ~1 ppm NO3, 0.1 ppm PO4, 1.3 ppm K per hari.</string>
+    <string name="dosing_pps_micro_supp">Larutan Mikro PPS-Pro</string>
+    <string name="dosing_pps_micro_note">Dosis di area arus deras saat lampu menyala.</string>
+    <string name="dosing_pps_wc_day">Mingguan / 2 Mingguan</string>
+    <string name="dosing_pps_wc_supp" formatted="false">Ganti Air Perawatan 25%</string>
+    <string name="dosing_pps_wc_note">Reset ringan opsional untuk menjaga TDS tetap stabil.</string>
+    <string name="dosing_reef_headline_format">Rencana Reef Two-Part untuk %1$s L</string>
+    <string name="dosing_reef_safety">Jangan pernah dosis Kalsium dan Alkalinitas bersamaan di titik yang sama — tunggu 15 menit.</string>
+    <string name="dosing_reef_single_dose">Dosis Tunggal</string>
+    <string name="dosing_reef_split_days_format">Bagi dalam %1$d hari</string>
+    <string name="dosing_reef_at_target">0 mL (Sesuai target)</string>
+    <string name="dosing_reef_total_format">%1$s mL total (%2$s mL/hari)</string>
+    <string name="dosing_reef_ca_supp">Bagian 1: Kalsium Klorida</string>
+    <string name="dosing_reef_ca_note">Kenaikan aman maks: 50 ppm Ca/hari. Jeda 15 menit dari Alkalinitas.</string>
+    <string name="dosing_reef_alk_supp">Bagian 2: Soda Ash (Alk)</string>
+    <string name="dosing_reef_alk_note">Kenaikan aman maks: 1.0 dKH/hari untuk mencegah nekrosis SPS &amp; syok pH.</string>
+    <string name="dosing_reef_mg_supp">Bagian 3: Campuran Magnesium</string>
+    <string name="dosing_reef_mg_note">Kenaikan aman maks: 100 ppm Mg/hari. Menstabilkan Ca/Alk.</string>
+    <string name="nh3_summary_lethal" formatted="false">NH3 bebas mematikan — segera ganti air 50% &amp; gunakan pengikat amonia.</string>
+    <string name="nh3_summary_toxic" formatted="false">NH3 bebas beracun — lakukan ganti air 30-50% segera.</string>
+    <string name="nh3_summary_caution" formatted="false">NH3 bebas memicu stres — pantau ketat dan siapkan ganti air 25%.</string>
+    <string name="nh3_summary_safe">NH3 bebas tak terionisasi berada di ambang aman (&lt; 0.02 ppm).</string>
+    <string name="co2_color_blue">Biru (Rendah)</string>
+    <string name="co2_color_green">Hijau Limau (Optimal)</string>
+    <string name="co2_color_yellow">Kuning (Tinggi)</string>
+    <string name="co2_summary_low">CO2 di bawah 12 ppm — pertumbuhan tanaman lambat atau berisiko alga BBA.</string>
+    <string name="co2_summary_optimal">Zona CO2 optimal 15-35 ppm untuk fotosintesis subur dan keselamatan ikan.</string>
+    <string name="co2_summary_high">CO2 melebihi 35 ppm — tingkatkan agitasi permukaan dan kurangi gelembung segera.</string>
+
+    <string name="compat_empty_summary">Pilih 2 spesies atau lebih untuk cek kecocokan parameter air &amp; temperamen.</string>
+    <string name="compat_optimal_summary_format">Semua %1$d spesies berbagi parameter kimia &amp; temperamen aman.</string>
+    <string name="compat_caution_summary">Cocok dengan catatan — periksa catatan keamanan terumbu atau perawatan di bawah.</string>
+    <string name="compat_danger_summary">Ditemukan konflik serius — sesuaikan populasi sebelum menambah ikan.</string>
+    <string name="compat_no_overlap">Tidak ada irisan</string>
+    <string name="compat_issue_salinity_title">Konflik Salinitas Air</string>
+    <string name="compat_issue_salinity_detail_format">Jenis air berbeda (%1$s) tidak dapat disatukan dalam satu akuarium.</string>
+    <string name="compat_issue_mismatch_title_format">%1$s tidak cocok dengan air akuarium</string>
+    <string name="compat_issue_mismatch_detail_format">%1$s butuh %2$s, sedangkan %3$s adalah %4$s.</string>
+    <string name="compat_issue_reef_safe_title_format">%1$s tidak sepenuhnya aman untuk terumbu</string>
+    <string name="compat_issue_reef_safe_detail_format">Dapat mematuk koral LPS/SPS atau invertebrata di %1$s.</string>
+    <string name="compat_issue_tank_small_title_format">Akuarium terlalu kecil untuk %1$s</string>
+    <string name="compat_issue_tank_small_detail_format">Butuh minimal %1$d L; akuarium saat ini %2$s L.</string>
+    <string name="compat_issue_temp_title">Rentang Suhu Tidak Cocok</string>
+    <string name="compat_issue_temp_detail_format">Tidak ada rentang suhu yang beririsan (min %1$s°C &gt; maks %2$s°C).</string>
+    <string name="compat_issue_ph_title">Rentang pH Tidak Cocok</string>
+    <string name="compat_issue_ph_detail_format">Spesies yang dipilih membutuhkan rentang pH berbeda (%1$s vs %2$s).</string>
+    <string name="compat_issue_aggression_title">Risiko Agresi</string>
+    <string name="compat_issue_aggression_detail">Spesies agresif dengan ikan damai akan menyebabkan gigitan sirip atau pemangsaan.</string>
+    <string name="advisor_step_stocking_format">Saran populasi: %1$s — %2$s</string>
+    <string name="cd_clear_search">Hapus pencarian</string>
+    <string name="advisor_engine_foss">Mesin Heuristik Cerdas Offline (FOSS)</string>
+    <string name="advisor_engine_gemini_live">Gemini AI (Firebase AI Logic)</string>
+    <string name="advisor_engine_gemini_preview">Gemini AI (Pratinjau Lokal)</string>
+    <string name="advisor_headline_danger">Intervensi Kimia Mendesak Diperlukan</string>
+    <string name="advisor_headline_caution">Penyesuaian Kimia Disarankan</string>
+    <string name="advisor_headline_optimal">Parameter Aquascape Sangat Baik</string>
+    <string name="advisor_headline_empty">Catat Tes Air Pertama Anda</string>
+    <string name="advisor_summary_format">%1$s (%2$s) skor %3$d/100. Siklus: %4$s. NH3 %5$s | NO2 %6$s | NO3 %7$s ppm, pH %8$s.</string>
+    <string name="advisor_summary_empty_format">Belum ada log parameter air untuk %1$s. Catat NH3, NO2, NO3, pH, dan KH untuk analisis tren.</string>
+    <string name="advisor_step_empty_1">Ukur Amonia (NH3), Nitrit (NO2), Nitrat (NO3), pH, dan Suhu.</string>
+    <string name="advisor_step_empty_2">Catat pembacaan awal sebelum memberi pupuk atau menambah ikan baru.</string>
+    <string name="advisor_dosing_empty">Tunda semua dosis opsional hingga KH dan NO3 dasar tercatat.</string>
+    <string name="advisor_step_wc_spike_format">Lakukan ganti air segera 40%% (%1$s L) dengan suhu yang sama.</string>
+    <string name="advisor_step_pause_feed">Hentikan pemberian pakan selama 48 jam dan berikan kondisioner penetral racun.</string>
+    <string name="advisor_step_filter_flow">Periksa aliran filter dan hindari membilas media biologis dengan air keran.</string>
+    <string name="advisor_step_nitrate_high_format">Nitrat (%1$s ppm) melebihi target (%2$s ppm) — ganti air 30%% (%3$s L) dan sedot kotoran dasar.</string>
+    <string name="advisor_step_nitrate_rise_format">Nitrat naik +%1$s ppm sejak tes terakhir — pertimbangkan mempersingkat jadwal ganti air.</string>
+    <string name="advisor_step_ph_outside_format">pH (%1$s) di luar target %2$s–%3$s. Sesuaikan bertahap (&lt;= 0.2 pH/hari) dengan buffer KH atau air RO.</string>
+    <string name="advisor_step_low_kh_format">KH rendah (%1$s dKH) berisiko penurunan pH mendadak — stabilkan dengan kalium bikarbonat.</string>
+    <string name="advisor_step_stable_format">Semua parameter utama stabil (Skor Kesehatan %1$d/100, %2$s).</string>
+    <string name="advisor_step_regular_wc_format">Pertahankan ganti air rutin %1$d%% (%2$s L) setiap %3$d hari.</string>
+    <string name="advisor_dosing_reef_format">Keseimbangan Reef: Alk %1$s dKH (target %2$s), Ca %3$s ppm (target %4$s). Jangan naikkan Alk lebih dari 1.0 dKH dalam 24 jam.</string>
+    <string name="advisor_dosing_fw_format">Perkiraan CO2: %1$s ppm (%2$s). NH3 bebas: %3$s ppm (%4$s%% dari TAN).</string>
+    <string name="snack_no_email_app">Tidak ada aplikasi email terpasang — hubungi maanindersinghsidhu@gmail.com</string>
+    <string name="snack_no_browser_app">Tidak ada aplikasi untuk membuka tautan</string>
+    <string name="snack_no_share_app">Tidak ada aplikasi berbagi tersedia di perangkat ini</string>
 </resources>
+

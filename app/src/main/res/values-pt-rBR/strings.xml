@@ -458,4 +458,124 @@
     <string name="sub_billing_disclosure">As assinaturas são cobradas pelo Google Play e renovadas automaticamente, salvo cancelamento com pelo menos 24 horas de antecedência. Gerencie ou cancele no Google Play.</string>
     <string name="sub_start_intro_format">Iniciar oferta de 7 dias (%1$s)</string>
     <string name="sub_subscribe_format">Continuar com ReefGauge Pro (%1$s)</string>
+
+    <string name="seed_task_weekly_wc_format">Troca parcial semanal (%1$d%%)</string>
+    <string name="seed_task_wc_format">Troca parcial (%1$d%%)</string>
+    <string name="seed_task_filter_rinse">Lavagem da mídia do filtro</string>
+    <string name="seed_note_mid_cycle">Verificação de meio de ciclagem</string>
+    <string name="seed_note_nitrite_clearing">Nitrito baixando</string>
+    <string name="seed_note_cycled_stable">Ciclado e estável</string>
+    <string name="alert_ammonia_spike_format">PICO DE AMÔNIA (%1$s ppm) — Troca de água urgente!</string>
+    <string name="alert_nitrite_spike_format">PICO DE NITRITO (%1$s ppm) — Tóxico para as brânquias!</string>
+    <string name="alert_free_nh3_format">NH3 livre em %1$s ppm (pH %2$s amplifica a toxicidade).</string>
+
+    <string name="cycle_empty_headline">Pronto para iniciar ciclagem sem peixes</string>
+    <string name="cycle_empty_guidance">Dose 2 ppm de amônia pura, mantenha 25-27 °C e registre seu primeiro teste.</string>
+    <string name="cycle_not_started_headline">Ciclagem ainda não iniciada</string>
+    <string name="cycle_not_started_guidance">Amônia, nitrito e nitrato estão próximos de zero. Adicione uma fonte de amônia para colonizar Nitrosomonas.</string>
+    <string name="cycle_ammonia_headline">Etapa 1: Processando amônia</string>
+    <string name="cycle_ammonia_guidance">Bactérias benéficas Nitrosomonas estão colonizando o filtro. Aguarde o nitrito aparecer.</string>
+    <string name="cycle_nitrite_headline">Etapa 2: Pico de nitrito ativo</string>
+    <string name="cycle_nitrite_guidance">Colônias Nitrobacter estão se estabelecendo. Mantenha oxigenação alta e não troque as mídias.</string>
+    <string name="cycle_nitrate_headline">Etapa 3: Nitrato subindo, nitrito caindo</string>
+    <string name="cycle_nitrate_guidance" formatted="false">Quase ciclado! Quando 2 ppm de amônia zerarem NH3 / NO2 em 24 horas, faça uma TPA de 50%.</string>
+    <string name="cycle_cycled_headline">Ciclo do nitrogênio estabelecido</string>
+    <string name="cycle_cycled_guidance">O biofiltro converte amônia e nitrito em nitrato com segurança. Pronto para fauna gradual.</string>
+
+    <string name="dosing_ei_headline_format">Dosagem EI semanal para %1$s L</string>
+    <string name="dosing_ei_safety" formatted="false">O método EI exige TPA semanal obrigatória de 50% para zerar o acúmulo de nutrientes.</string>
+    <string name="dosing_ei_d1_day">Seg / Qua / Sex</string>
+    <string name="dosing_ei_d1_supp">Macros (KNO3 + KH2PO4)</string>
+    <string name="dosing_ei_d1_dose_format">%1$sg KNO3 + %2$sg KH2PO4</string>
+    <string name="dosing_ei_d1_note">Dose logo após ligar a iluminação para máxima absorção das plantas.</string>
+    <string name="dosing_ei_d2_day">Ter / Qui / Sáb</string>
+    <string name="dosing_ei_d2_supp">Micros (Traços de ferro CSM+B)</string>
+    <string name="dosing_ei_d2_dose_format">%1$s mL de solução líquida</string>
+    <string name="dosing_ei_d2_note">Separe dos dias de fosfato para evitar precipitação do ferro.</string>
+    <string name="dosing_ei_d3_day">Domingo</string>
+    <string name="dosing_ei_d3_supp" formatted="false">TPA de reinício de 50%</string>
+    <string name="dosing_ei_d3_dose_format">%1$s L de água sem cloro</string>
+    <string name="dosing_ei_d3_note">Evita acúmulo mineral; pule a dosagem no dia da TPA.</string>
+    <string name="dosing_pps_headline_format">Dosagem diária PPS-Pro para %1$s L</string>
+    <string name="dosing_pps_safety">A dosagem diária enxuta reduz TPAs enquanto evita picos de nutrientes.</string>
+    <string name="dosing_pps_day_daily">Diário (Manhã)</string>
+    <string name="dosing_pps_macro_supp">Solução Macro PPS-Pro</string>
+    <string name="dosing_pps_dose_format">%1$s mL / dia</string>
+    <string name="dosing_pps_macro_note">Fornece ~1 ppm NO3, 0.1 ppm PO4 e 1.3 ppm K por dia.</string>
+    <string name="dosing_pps_micro_supp">Solução Micro Traços PPS-Pro</string>
+    <string name="dosing_pps_micro_note">Dose em área de forte circulação ao ligar as luzes.</string>
+    <string name="dosing_pps_wc_day">Semanal / Quinzenal</string>
+    <string name="dosing_pps_wc_supp" formatted="false">TPA de manutenção de 25%</string>
+    <string name="dosing_pps_wc_note">Reinício leve opcional para manter TDS estável.</string>
+    <string name="dosing_reef_headline_format">Plano Reef Two-Part para %1$s L</string>
+    <string name="dosing_reef_safety">Nunca dose Cálcio e Alcalinidade juntos no mesmo local — aguarde 15 minutos.</string>
+    <string name="dosing_reef_single_dose">Dose única</string>
+    <string name="dosing_reef_split_days_format">Dividir em %1$d dias</string>
+    <string name="dosing_reef_at_target">0 mL (No alvo)</string>
+    <string name="dosing_reef_total_format">%1$s mL total (%2$s mL/dia)</string>
+    <string name="dosing_reef_ca_supp">Parte 1: Cloreto de cálcio</string>
+    <string name="dosing_reef_ca_note">Aumento máx. seguro: 50 ppm Ca/dia. Separe 15 min da Alcalinidade.</string>
+    <string name="dosing_reef_alk_supp">Parte 2: Carbonato de sódio (Alk)</string>
+    <string name="dosing_reef_alk_note">Aumento máx. seguro: 1.0 dKH/dia para evitar necrose em SPS e choque de pH.</string>
+    <string name="dosing_reef_mg_supp">Parte 3: Mix de magnésio</string>
+    <string name="dosing_reef_mg_note">Aumento máx. seguro: 100 ppm Mg/dia. Estabiliza Ca e Alk.</string>
+    <string name="nh3_summary_lethal" formatted="false">NH3 livre letal — faça TPA imediata de 50% e use removedor de amônia.</string>
+    <string name="nh3_summary_toxic" formatted="false">NH3 livre tóxico — faça TPA de 30-50% imediatamente.</string>
+    <string name="nh3_summary_caution" formatted="false">NH3 livre estressante — monitore de perto e prepare TPA de 25%.</string>
+    <string name="nh3_summary_safe">NH3 livre não ionizado dentro do limite seguro (&lt; 0.02 ppm).</string>
+    <string name="co2_color_blue">Azul (Baixo)</string>
+    <string name="co2_color_green">Verde-limão (Ótimo)</string>
+    <string name="co2_color_yellow">Amarelo (Alto)</string>
+    <string name="co2_summary_low">CO2 abaixo de 12 ppm — plantas podem crescer devagar ou surgir algas peteca.</string>
+    <string name="co2_summary_optimal">Zona ideal de 15-35 ppm de CO2 para fotossíntese intensa e segurança dos peixes.</string>
+    <string name="co2_summary_high">CO2 acima de 35 ppm — aumente a agitação superficial e reduza bolhas já.</string>
+
+    <string name="compat_empty_summary">Selecione 2 ou mais espécies para verificar compatibilidade química e de temperamento.</string>
+    <string name="compat_optimal_summary_format">Todas as %1$d espécies compartilham química e temperamento seguros.</string>
+    <string name="compat_caution_summary">Compatível com ressalvas — revise notas sobre corais ou cuidados abaixo.</string>
+    <string name="compat_danger_summary">Incompatibilidades críticas — ajuste a fauna antes de adicionar peixes.</string>
+    <string name="compat_no_overlap">Sem sobreposição</string>
+    <string name="compat_issue_salinity_title">Conflito de salinidade</string>
+    <string name="compat_issue_salinity_detail_format">Tipos de água misturados (%1$s) não podem dividir o mesmo aquário.</string>
+    <string name="compat_issue_mismatch_title_format">%1$s incompatível com a água do aquário</string>
+    <string name="compat_issue_mismatch_detail_format">%1$s requer %2$s, mas %3$s é %4$s.</string>
+    <string name="compat_issue_reef_safe_title_format">%1$s não é totalmente seguro para corais</string>
+    <string name="compat_issue_reef_safe_detail_format">Pode beliscar corais LPS/SPS ou invertebrados em %1$s.</string>
+    <string name="compat_issue_tank_small_title_format">Aquário pequeno demais para %1$s</string>
+    <string name="compat_issue_tank_small_detail_format">Requer ao menos %1$d L; o aquário atual tem %2$s L.</string>
+    <string name="compat_issue_temp_title">Incompatibilidade de temperatura</string>
+    <string name="compat_issue_temp_detail_format">Sem faixa de temperatura em comum (mín %1$s°C &gt; máx %2$s°C).</string>
+    <string name="compat_issue_ph_title">Incompatibilidade de pH</string>
+    <string name="compat_issue_ph_detail_format">As espécies exigem faixas de pH incompatíveis (%1$s vs %2$s).</string>
+    <string name="compat_issue_aggression_title">Risco de agressividade</string>
+    <string name="compat_issue_aggression_detail">Espécies agressivas com peixes pacíficos causam mordidas ou predação.</string>
+    <string name="advisor_step_stocking_format">Aviso de fauna: %1$s — %2$s</string>
+    <string name="cd_clear_search">Limpar busca</string>
+    <string name="advisor_engine_foss">Motor heurístico inteligente offline (FOSS)</string>
+    <string name="advisor_engine_gemini_live">Gemini AI (Firebase AI Logic)</string>
+    <string name="advisor_engine_gemini_preview">Gemini AI (Prévia local)</string>
+    <string name="advisor_headline_danger">Intervenção química urgente</string>
+    <string name="advisor_headline_caution">Ajuste químico recomendado</string>
+    <string name="advisor_headline_optimal">Parâmetros do aquário excelentes</string>
+    <string name="advisor_headline_empty">Registre seu primeiro teste de água</string>
+    <string name="advisor_summary_format">%1$s (%2$s) obteve %3$d/100. Ciclagem: %4$s. NH3 %5$s | NO2 %6$s | NO3 %7$s ppm, pH %8$s.</string>
+    <string name="advisor_summary_empty_format">Ainda não há registros de água para %1$s. Registre NH3, NO2, NO3, pH e KH para análise de tendências.</string>
+    <string name="advisor_step_empty_1">Meça Amônia (NH3), Nitrito (NO2), Nitrato (NO3), pH e Temperatura.</string>
+    <string name="advisor_step_empty_2">Registre os parâmetros base antes de fertilizar ou adicionar novos peixes.</string>
+    <string name="advisor_dosing_empty">Pause dosagens opcionais até registrar KH e NO3 de base.</string>
+    <string name="advisor_step_wc_spike_format">Faça uma TPA imediata de 40%% (%1$s L) na mesma temperatura.</string>
+    <string name="advisor_step_pause_feed">Pause a alimentação por 48 horas e use condicionador desintoxicante.</string>
+    <string name="advisor_step_filter_flow">Verifique a vazão do filtro e não lave mídias biológicas em água da torneira.</string>
+    <string name="advisor_step_nitrate_high_format">Nitrato (%1$s ppm) acima do alvo (%2$s ppm) — faça TPA de 30%% (%3$s L) e sifone detritos.</string>
+    <string name="advisor_step_nitrate_rise_format">Nitrato subiu +%1$s ppm desde o último teste — encurte o intervalo das TPAs.</string>
+    <string name="advisor_step_ph_outside_format">pH (%1$s) fora do alvo %2$s–%3$s. Ajuste gradualmente (&lt;= 0.2 pH/dia) com tamponador de KH ou água RO.</string>
+    <string name="advisor_step_low_kh_format">KH baixo (%1$s dKH) arrisca queda brusca de pH — tampe com bicarbonato de potássio.</string>
+    <string name="advisor_step_stable_format">Todos os parâmetros principais estão estáveis (Saúde %1$d/100, %2$s).</string>
+    <string name="advisor_step_regular_wc_format">Mantenha sua TPA regular de %1$d%% (%2$s L) a cada %3$d dias.</string>
+    <string name="advisor_dosing_reef_format">Equilíbrio Reef: Alk %1$s dKH (alvo %2$s), Ca %3$s ppm (alvo %4$s). Nunca suba Alk mais de 1.0 dKH em 24 h.</string>
+    <string name="advisor_dosing_fw_format">CO2 estimado: %1$s ppm (%2$s). NH3 livre: %3$s ppm (%4$s%% do TAN).</string>
+    <string name="snack_no_email_app">Nenhum app de e-mail instalado — contato: maanindersinghsidhu@gmail.com</string>
+    <string name="snack_no_browser_app">Nenhum aplicativo disponível para abrir o link</string>
+    <string name="snack_no_share_app">Nenhum aplicativo de compartilhamento disponível</string>
 </resources>
+

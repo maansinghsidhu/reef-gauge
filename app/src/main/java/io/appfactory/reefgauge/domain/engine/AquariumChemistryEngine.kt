@@ -4,6 +4,8 @@ import io.appfactory.reefgauge.domain.model.Co2DropCheckerResult
 import io.appfactory.reefgauge.domain.model.ParameterKind
 import io.appfactory.reefgauge.domain.model.ParameterReadingAssessment
 import io.appfactory.reefgauge.domain.model.ParameterStatus
+import io.appfactory.reefgauge.domain.model.SpikeAlert
+import io.appfactory.reefgauge.domain.model.SpikeAlertKind
 import io.appfactory.reefgauge.domain.model.TankHealthSummary
 import io.appfactory.reefgauge.domain.model.TankProfile
 import io.appfactory.reefgauge.domain.model.TankShape
@@ -168,6 +170,7 @@ object AquariumChemistryEngine {
 
         val assessments = buildParameterAssessments(tank, latestLog)
         val spikeAlerts = buildSpikeAlerts(latestLog)
+        val structuredAlerts = buildStructuredSpikeAlerts(latestLog)
         val score = computeHealthScore(assessments)
         val overallStatus =
             when {
@@ -191,6 +194,7 @@ object AquariumChemistryEngine {
             headline = headline,
             spikeAlerts = spikeAlerts,
             assessments = assessments,
+            structuredAlerts = structuredAlerts,
         )
     }
 
@@ -217,6 +221,25 @@ private fun buildSpikeAlerts(log: WaterTestLog): List<String> {
     if (toxicNh3.status == ParameterStatus.DANGER) {
         val phRounded = AquariumChemistryEngine.round1(log.ph)
         alerts += "Free NH3 at ${toxicNh3.unIonizedNh3Ppm} ppm (pH $phRounded amplifies toxicity)."
+    }
+    return alerts
+}
+
+private fun buildStructuredSpikeAlerts(log: WaterTestLog): List<SpikeAlert> {
+    val alerts = mutableListOf<SpikeAlert>()
+    if (log.ammoniaPpm >= 0.25) {
+        alerts += SpikeAlert(SpikeAlertKind.AMMONIA_SPIKE, AquariumChemistryEngine.round2(log.ammoniaPpm))
+    }
+    if (log.nitritePpm >= 0.25) {
+        alerts += SpikeAlert(SpikeAlertKind.NITRITE_SPIKE, AquariumChemistryEngine.round2(log.nitritePpm))
+    }
+    val toxicNh3 = AquariumChemistryEngine.calculateToxicAmmonia(log.ammoniaPpm, log.ph, log.tempC)
+    if (toxicNh3.status == ParameterStatus.DANGER) {
+        alerts += SpikeAlert(
+            kind = SpikeAlertKind.FREE_NH3_TOXIC,
+            value = toxicNh3.unIonizedNh3Ppm,
+            ph = AquariumChemistryEngine.round1(log.ph),
+        )
     }
     return alerts
 }

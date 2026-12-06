@@ -40,6 +40,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -47,6 +48,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -103,6 +105,7 @@ internal fun LanguageSectionCard(onOpenLanguagePicker: () -> Unit) {
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 internal fun LanguagePickerDialog(onDismiss: () -> Unit) {
     val context = LocalContext.current
@@ -113,16 +116,19 @@ internal fun LanguagePickerDialog(onDismiss: () -> Unit) {
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.settings_language_dialog_title)) },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 for ((tag, label) in options) {
                     val selected = currentTag.equals(tag, ignoreCase = true)
+                    val optTag = if (tag.isEmpty()) "system" else tag
                     Row(
                         modifier =
                         Modifier
                             .fillMaxWidth()
                             .heightIn(min = 48.dp)
+                            .testTag("language_option_$optTag")
                             .selectable(
                                 selected = selected,
                                 role = Role.RadioButton,
@@ -143,7 +149,10 @@ internal fun LanguagePickerDialog(onDismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.heightIn(min = 48.dp).testTag("cancel_language_button"),
+            ) {
                 Text(stringResource(R.string.action_cancel))
             }
         },
@@ -156,10 +165,12 @@ private tailrec fun Context.findActivity(): Activity? = when (this) {
     else -> null
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun LogoutConfirmDialog(onDismiss: () -> Unit, onConfirmLogout: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.dialog_logout_title)) },
         text = {
             Text(
@@ -184,6 +195,7 @@ fun LogoutConfirmDialog(onDismiss: () -> Unit, onConfirmLogout: () -> Unit) {
     )
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun DeleteAccountConfirmDialog(
     accountEmail: String,
@@ -195,6 +207,7 @@ fun DeleteAccountConfirmDialog(
 
     AlertDialog(
         onDismissRequest = { if (!isDeleting) onDismiss() },
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         icon = {
             Icon(
                 imageVector = Icons.Filled.Warning,
@@ -266,6 +279,7 @@ fun DeleteAccountConfirmDialog(
     )
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun ReauthDeleteDialog(
     prompt: DeleteAccountResult.RequiresRecentLogin,
@@ -280,6 +294,7 @@ fun ReauthDeleteDialog(
 
     AlertDialog(
         onDismissRequest = { if (!isDeleting) onDismiss() },
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.dialog_reauth_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -343,10 +358,12 @@ fun ReauthDeleteDialog(
     )
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun ClearCacheConfirmDialog(onDismiss: () -> Unit, onConfirmClear: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.dialog_clear_cache_title)) },
         text = {
             Text(
@@ -366,12 +383,14 @@ fun ClearCacheConfirmDialog(onDismiss: () -> Unit, onConfirmClear: () -> Unit) {
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+            TextButton(onClick = onDismiss, modifier = Modifier.testTag("cancel_clear_cache_button")) {
+                Text(stringResource(R.string.action_cancel))
+            }
         },
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun LegalDocumentSheet(title: String, paragraphs: List<Pair<String, String>>, onDismiss: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss) {
@@ -379,6 +398,8 @@ fun LegalDocumentSheet(title: String, paragraphs: List<Pair<String, String>>, on
             modifier =
             Modifier
                 .fillMaxWidth()
+                .semantics { testTagsAsResourceId = true }
+                .testTag("legal_sheet")
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -395,7 +416,9 @@ fun LegalDocumentSheet(title: String, paragraphs: List<Pair<String, String>>, on
                 }
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_close)) }
+                TextButton(onClick = onDismiss, modifier = Modifier.testTag("legal_sheet_close_button")) {
+                    Text(stringResource(R.string.action_close))
+                }
             }
         }
     }

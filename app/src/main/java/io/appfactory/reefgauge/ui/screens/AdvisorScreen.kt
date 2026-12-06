@@ -88,6 +88,13 @@ fun AdvisorScreen(
 
 @Composable
 private fun AdvisorHeroCard(providerLabel: String) {
+    val localizedProvider =
+        when (providerLabel) {
+            "Offline Smart Heuristic Engine (FOSS)" -> stringResource(R.string.advisor_engine_foss)
+            "Gemini AI (Local Preview)" -> stringResource(R.string.advisor_engine_gemini_preview)
+            "Gemini AI (Firebase AI Logic)" -> stringResource(R.string.advisor_engine_gemini_live)
+            else -> providerLabel
+        }
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
@@ -111,7 +118,7 @@ private fun AdvisorHeroCard(providerLabel: String) {
                 )
             }
             Text(
-                text = stringResource(R.string.advisor_engine_format, providerLabel),
+                text = stringResource(R.string.advisor_engine_format, localizedProvider),
                 style = MonoMetricSmall,
                 color = MaterialTheme.colorScheme.primary,
             )
