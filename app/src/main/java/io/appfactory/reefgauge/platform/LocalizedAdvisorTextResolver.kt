@@ -69,24 +69,22 @@ class LocalizedAdvisorTextResolver(private val context: Context) : AdvisorTextRe
 
     override fun filterFlowStep(): String = context.getString(R.string.advisor_step_filter_flow)
 
-    override fun nitrateHighStep(nitrate: Double, maxSafe: Double, wcVolLiters: Double): String =
-        context.getString(
-            R.string.advisor_step_nitrate_high_format,
-            nitrate.toString(),
-            maxSafe.toString(),
-            wcVolLiters.toString(),
-        )
+    override fun nitrateHighStep(nitrate: Double, maxSafe: Double, wcVolLiters: Double): String = context.getString(
+        R.string.advisor_step_nitrate_high_format,
+        nitrate.toString(),
+        maxSafe.toString(),
+        wcVolLiters.toString(),
+    )
 
     override fun nitrateRiseStep(rise: Double): String =
         context.getString(R.string.advisor_step_nitrate_rise_format, rise.toString())
 
-    override fun phOutsideStep(ph: Double, minPh: Double, maxPh: Double): String =
-        context.getString(
-            R.string.advisor_step_ph_outside_format,
-            ph.toString(),
-            minPh.toString(),
-            maxPh.toString(),
-        )
+    override fun phOutsideStep(ph: Double, minPh: Double, maxPh: Double): String = context.getString(
+        R.string.advisor_step_ph_outside_format,
+        ph.toString(),
+        minPh.toString(),
+        maxPh.toString(),
+    )
 
     override fun lowKhStep(kh: Double): String =
         context.getString(R.string.advisor_step_low_kh_format, kh.toString())
@@ -102,14 +100,18 @@ class LocalizedAdvisorTextResolver(private val context: Context) : AdvisorTextRe
     override fun regularWcStep(percent: Int, wcVolLiters: Double, intervalDays: Int): String =
         context.getString(R.string.advisor_step_regular_wc_format, percent, wcVolLiters.toString(), intervalDays)
 
-    override fun reefDosingGuidance(alk: Double, targetAlk: Double, ca: Double, targetCa: Double): String =
-        context.getString(
-            R.string.advisor_dosing_reef_format,
-            alk.toString(),
-            targetAlk.toString(),
-            ca.toString(),
-            targetCa.toString(),
-        )
+    override fun reefDosingGuidance(
+        alk: Double,
+        targetAlk: Double,
+        ca: Double,
+        targetCa: Double,
+    ): String = context.getString(
+        R.string.advisor_dosing_reef_format,
+        alk.toString(),
+        targetAlk.toString(),
+        ca.toString(),
+        targetCa.toString(),
+    )
 
     override fun freshwaterDosingGuidance(
         co2Ppm: Double,
@@ -125,8 +127,7 @@ class LocalizedAdvisorTextResolver(private val context: Context) : AdvisorTextRe
     )
 }
 
-fun localizeCompatibilityIssue(context: Context, issue: CompatibilityIssue): Pair<String, String> =
-    when (issue.code) {
+fun localizeCompatibilityIssue(context: Context, issue: CompatibilityIssue): Pair<String, String> = when (issue.code) {
         CompatibilityIssueCode.WATER_SALINITY_CONFLICT -> {
             val types =
                 issue.args.joinToString(", ") { name ->

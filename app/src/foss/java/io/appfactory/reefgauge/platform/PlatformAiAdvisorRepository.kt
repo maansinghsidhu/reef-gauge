@@ -52,8 +52,7 @@ object PlatformFactories {
         return PlatformCloudSyncRepository()
     }
 
-    fun createAiAdvisor(context: Context): AiAdvisorRepository =
-        PlatformAiAdvisorRepository(context.applicationContext)
+    fun createAiAdvisor(context: Context): AiAdvisorRepository = PlatformAiAdvisorRepository(context.applicationContext)
 
     fun createInAppReviewHelper(): InAppReviewHelper = PlatformInAppReviewHelper()
 }

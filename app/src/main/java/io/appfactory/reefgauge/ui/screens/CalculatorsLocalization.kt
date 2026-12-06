@@ -80,16 +80,15 @@ internal fun localizedDosingPlan(
 ): DosingPlanResult = when (method) {
     DosingMethod.ESTIMATIVE_INDEX -> localizedEiPlan(volumeLiters)
     DosingMethod.PPS_PRO -> localizedPpsProPlan(volumeLiters)
-    DosingMethod.REEF_TWO_PART ->
-        localizedReefTwoPartPlan(
-            volumeLiters = volumeLiters,
-            currentCaPpm = currentCaPpm,
-            targetCaPpm = targetCaPpm,
-            currentAlkDkh = currentAlkDkh,
-            targetAlkDkh = targetAlkDkh,
-            currentMgPpm = currentMgPpm,
-            targetMgPpm = targetMgPpm,
-        )
+    DosingMethod.REEF_TWO_PART -> localizedReefTwoPartPlan(
+        volumeLiters = volumeLiters,
+        currentCaPpm = currentCaPpm,
+        targetCaPpm = targetCaPpm,
+        currentAlkDkh = currentAlkDkh,
+        targetAlkDkh = targetAlkDkh,
+        currentMgPpm = currentMgPpm,
+        targetMgPpm = targetMgPpm,
+    )
 }
 
 @Composable
@@ -102,8 +101,7 @@ private fun localizedEiPlan(netVolumeLiters: Double): DosingPlanResult {
     val wcLiters = AquariumChemistryEngine.round1(safeLiters * 0.5).toString()
     return DosingPlanResult(
         method = DosingMethod.ESTIMATIVE_INDEX,
-        headline =
-        stringResource(
+        headline = stringResource(
             R.string.dosing_ei_headline_format,
             AquariumChemistryEngine.round1(safeLiters).toString(),
         ),
@@ -140,8 +138,7 @@ private fun localizedPpsProPlan(netVolumeLiters: Double): DosingPlanResult {
     val doseStr = stringResource(R.string.dosing_pps_dose_format, dailyMl)
     return DosingPlanResult(
         method = DosingMethod.PPS_PRO,
-        headline =
-        stringResource(
+        headline = stringResource(
             R.string.dosing_pps_headline_format,
             AquariumChemistryEngine.round1(safeLiters).toString(),
         ),
@@ -192,8 +189,7 @@ private fun localizedReefTwoPartPlan(
     val mgDays = max(1, ceil(deltaMg / 100.0).toInt())
     return DosingPlanResult(
         method = DosingMethod.REEF_TWO_PART,
-        headline =
-        stringResource(
+        headline = stringResource(
             R.string.dosing_reef_headline_format,
             AquariumChemistryEngine.round1(safeLiters).toString(),
         ),

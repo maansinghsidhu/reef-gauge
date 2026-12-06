@@ -15,13 +15,7 @@ interface AdvisorTextResolver {
     fun cycleStageLabel(stage: NitrogenCycleStage): String
     fun co2ColorLabel(indicatorColor: String): String
     fun headline(status: ParameterStatus): String
-    fun summary(
-        tankName: String,
-        tankTypeLabel: String,
-        score: Int,
-        cycleLabel: String,
-        latest: WaterTestLog,
-    ): String
+    fun summary(tankName: String, tankTypeLabel: String, score: Int, cycleLabel: String, latest: WaterTestLog): String
     fun emptyHeadline(): String
     fun emptySummary(tankName: String): String
     fun emptySteps(): List<String>
