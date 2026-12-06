@@ -149,7 +149,7 @@ class AppViewModelIntegrationTest {
         composeRule.waitForIdle()
 
         composeRule.onNodeWithTag("nav_settings").performClick()
-        composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("theme_mode_DARK"))
+        composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("export_backup_button"))
         composeRule.onNodeWithTag("theme_mode_DARK").assertIsDisplayed().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             runBlocking { prefsRepo.current().themeMode == ThemeMode.DARK }
@@ -173,6 +173,9 @@ class AppViewModelIntegrationTest {
         composeRule.onNodeWithTag("subscription_back_button").performClick()
 
         composeRule.onNodeWithTag("nav_advisor").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            composeRule.onAllNodesWithTag("run_advisor_button").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("run_advisor_button").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             composeRule.onAllNodesWithTag("advisor_report_card").fetchSemanticsNodes().isNotEmpty()
