@@ -1,6 +1,7 @@
 package io.appfactory.reefgauge
 
 import android.content.Context
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -10,6 +11,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
@@ -123,8 +125,13 @@ class AppViewModelIntegrationTest {
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             composeRule.onAllNodesWithTag("input_nh3").fetchSemanticsNodes().isNotEmpty()
         }
+        composeRule.mainClock.advanceTimeBy(500L)
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("input_nh3").performScrollTo().performTextReplacement("1.0")
-        composeRule.onNodeWithTag("save_water_test_button").performScrollTo().performClick()
+        composeRule
+            .onNodeWithTag("save_water_test_button")
+            .performScrollTo()
+            .performSemanticsAction(SemanticsActions.OnClick)
 
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             runBlocking { repo.waterTests.first().size == 4 }
