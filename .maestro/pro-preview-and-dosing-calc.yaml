@@ -95,6 +95,10 @@ appId: io.appfactory.reefgauge
 - hideKeyboard
 - tapOn:
     id: "tank_type_REEF_MIXED"
+- scrollUntilVisible:
+    element:
+      id: "input_tank_volume"
+    direction: DOWN
 - tapOn:
     id: "input_tank_volume"
 - eraseText: 6

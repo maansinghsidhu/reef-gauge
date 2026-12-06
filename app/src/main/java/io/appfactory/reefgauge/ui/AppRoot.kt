@@ -41,6 +41,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -272,6 +273,7 @@ private fun AppRootScreenHost(
 ) {
     val context = LocalContext.current
     val currentTab = ReefTab.entries.getOrElse(selectedTabIndex) { ReefTab.DASHBOARD }
+    val saveableStateHolder = rememberSaveableStateHolder()
 
     when {
         showAuthScreen && state.authCapabilities.isSignInSupported -> {
@@ -311,24 +313,26 @@ private fun AppRootScreenHost(
             )
         }
         else -> {
-            MainAppScaffold(
-                currentTab = currentTab,
-                selectedTabIndex = selectedTabIndex,
-                calcInitialTab = calcInitialTab,
-                state = state,
-                actions = actions,
-                snackbarHostState = snackbarHostState,
-                onSelectTab = onSelectTab,
-                onOpenLogSheet = onOpenLogSheet,
-                onOpenAddTankSheet = onOpenAddTankSheet,
-                onOpenRestoreDialog = onOpenRestoreDialog,
-                onOpenAuthScreen = {
-                    actions.onClearAuthMessages()
-                    onSetShowAuthScreen(true)
-                },
-                onOpenSubscriptionScreen = { onSetShowSubscriptionScreen(true) },
-                onOpenLegalSheet = onOpenLegalSheet,
-            )
+            saveableStateHolder.SaveableStateProvider("main_scaffold") {
+                MainAppScaffold(
+                    currentTab = currentTab,
+                    selectedTabIndex = selectedTabIndex,
+                    calcInitialTab = calcInitialTab,
+                    state = state,
+                    actions = actions,
+                    snackbarHostState = snackbarHostState,
+                    onSelectTab = onSelectTab,
+                    onOpenLogSheet = onOpenLogSheet,
+                    onOpenAddTankSheet = onOpenAddTankSheet,
+                    onOpenRestoreDialog = onOpenRestoreDialog,
+                    onOpenAuthScreen = {
+                        actions.onClearAuthMessages()
+                        onSetShowAuthScreen(true)
+                    },
+                    onOpenSubscriptionScreen = { onSetShowSubscriptionScreen(true) },
+                    onOpenLegalSheet = onOpenLegalSheet,
+                )
+            }
         }
     }
 }
