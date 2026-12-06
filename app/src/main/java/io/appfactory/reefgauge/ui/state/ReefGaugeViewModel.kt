@@ -200,7 +200,7 @@ class ReefGaugeViewModel(
         }
     }
 
-    private fun localizedContext(): Context = AppLocaleManager.wrapContext(appContext)
+    private fun localizedContext(): Context = AppLocaleManager.localizedContext(appContext)
 
     fun saveTank(tank: TankProfile) {
         viewModelScope.launch(Dispatchers.IO) {
@@ -633,6 +633,10 @@ class ReefGaugeViewModel(
 
     fun dismissDeleteReauth() {
         authUiState.value = authUiState.value.copy(isDeleting = false, reauthPrompt = null, reauthError = null)
+    }
+
+    fun showMessage(message: String) {
+        snackbarMessage.value = message
     }
 
     fun clearSnackbar() {

@@ -3,6 +3,8 @@ package io.appfactory.reefgauge.ui.screens
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,7 +37,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.reefgauge.R
 import io.appfactory.reefgauge.domain.engine.AquariumChemistryEngine
-import io.appfactory.reefgauge.domain.engine.DosingCalculatorEngine
 import io.appfactory.reefgauge.domain.model.DosingMethod
 import io.appfactory.reefgauge.domain.model.NitrogenCycleAssessment
 import io.appfactory.reefgauge.domain.model.ParameterStatus
@@ -90,7 +91,10 @@ fun CalculatorsScreen(
             when (selectedTab) {
                 0 -> {
                     item(key = "cycle_panel") {
-                        NitrogenCyclePanel(assessment = state.cycleAssessment)
+                        NitrogenCyclePanel(
+                            assessment = state.cycleAssessment,
+                            hasLogs = state.activeTankLogs.isNotEmpty(),
+                        )
                     }
                 }
                 1 -> {
@@ -121,7 +125,7 @@ fun CalculatorsScreen(
 }
 
 @Composable
-private fun NitrogenCyclePanel(assessment: NitrogenCycleAssessment?) {
+private fun NitrogenCyclePanel(assessment: NitrogenCycleAssessment?, hasLogs: Boolean) {
     if (assessment == null) return
     val status =
         when (assessment.progressPercent) {
@@ -150,9 +154,12 @@ private fun NitrogenCyclePanel(assessment: NitrogenCycleAssessment?) {
                 progress = { assessment.progressPercent / 100f },
                 modifier = Modifier.fillMaxWidth(),
             )
-            Text(text = assessment.headline, style = MaterialTheme.typography.titleMedium)
             Text(
-                text = assessment.guidance,
+                text = localizedCycleHeadline(assessment.stage, hasLogs),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+                text = localizedCycleGuidance(assessment.stage, hasLogs),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -229,6 +236,7 @@ private fun TankVolumeCalculatorPanel() {
                     FilterChip(
                         selected = option == shape,
                         onClick = { shapeName = option.name },
+                        modifier = Modifier.testTag("tank_shape_${option.name}"),
                         label = { Text(stringResource(option.displayNameRes), maxLines = 1) },
                     )
                 }
@@ -331,7 +339,12 @@ private fun VolumeDimensionFields(
             modifier = Modifier.weight(1f).testTag("input_height_cm"),
         )
         if (shape == TankShape.BOWFRONT) {
-            NumericField(stringResource(R.string.calc_bow_cm), bowDepthCm, onBowChange, Modifier.weight(1f))
+            NumericField(
+                stringResource(R.string.calc_bow_cm),
+                bowDepthCm,
+                onBowChange,
+                Modifier.weight(1f).testTag("input_bow_cm"),
+            )
         }
     }
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -341,9 +354,19 @@ private fun VolumeDimensionFields(
             onValueChange = onSubstrateChange,
             modifier = Modifier.weight(1f).testTag("input_substrate_cm"),
         )
-        NumericField(stringResource(R.string.calc_hardscape_pct), hardscapePct, onHardscapeChange, Modifier.weight(1f))
+        NumericField(
+            stringResource(R.string.calc_hardscape_pct),
+            hardscapePct,
+            onHardscapeChange,
+            Modifier.weight(1f).testTag("input_hardscape_pct"),
+        )
     }
-    NumericField(stringResource(R.string.calc_water_change_pct), wcPct, onWcChange, Modifier.fillMaxWidth())
+    NumericField(
+        stringResource(R.string.calc_water_change_pct),
+        wcPct,
+        onWcChange,
+        Modifier.fillMaxWidth().testTag("input_wc_pct"),
+    )
 }
 
 @Composable
@@ -361,20 +384,16 @@ private fun DosingAndAdvancedChemistryPanel(defaultVolumeLiters: Double) {
     val method = runCatching { DosingMethod.valueOf(methodName) }.getOrDefault(DosingMethod.ESTIMATIVE_INDEX)
     val volume = volumeText.toDoubleOrNull() ?: defaultVolumeLiters
     val dosingPlan =
-        when (method) {
-            DosingMethod.ESTIMATIVE_INDEX -> DosingCalculatorEngine.calculatePlantedEiSchedule(volume)
-            DosingMethod.PPS_PRO -> DosingCalculatorEngine.calculatePlantedPpsProSchedule(volume)
-            DosingMethod.REEF_TWO_PART ->
-                DosingCalculatorEngine.calculateReefTwoPart(
-                    netVolumeLiters = volume,
-                    currentCaPpm = currentCa.toDoubleOrNull() ?: 380.0,
-                    targetCaPpm = targetCa.toDoubleOrNull() ?: 420.0,
-                    currentAlkDkh = currentAlk.toDoubleOrNull() ?: 7.5,
-                    targetAlkDkh = targetAlk.toDoubleOrNull() ?: 8.5,
-                    currentMgPpm = currentMg.toDoubleOrNull() ?: 1250.0,
-                    targetMgPpm = targetMg.toDoubleOrNull() ?: 1320.0,
-                )
-        }
+        localizedDosingPlan(
+            method = method,
+            volumeLiters = volume,
+            currentCaPpm = currentCa.toDoubleOrNull() ?: 380.0,
+            targetCaPpm = targetCa.toDoubleOrNull() ?: 420.0,
+            currentAlkDkh = currentAlk.toDoubleOrNull() ?: 7.5,
+            targetAlkDkh = targetAlk.toDoubleOrNull() ?: 8.5,
+            currentMgPpm = currentMg.toDoubleOrNull() ?: 1250.0,
+            targetMgPpm = targetMg.toDoubleOrNull() ?: 1320.0,
+        )
 
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Card(
@@ -389,7 +408,7 @@ private fun DosingAndAdvancedChemistryPanel(defaultVolumeLiters: Double) {
                     label = stringResource(R.string.calc_net_water_volume_l),
                     value = volumeText,
                     onValueChange = { volumeText = it },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("dosing_volume_input"),
                 )
                 if (method == DosingMethod.REEF_TWO_PART) {
                     ReefTwoPartFields(
@@ -421,11 +440,13 @@ private fun DosingAndAdvancedChemistryPanel(defaultVolumeLiters: Double) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun DosingMethodChipRow(selected: DosingMethod, onSelect: (DosingMethod) -> Unit) {
-    Row(
-        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         DosingMethod.entries.forEach { option ->
             FilterChip(
@@ -454,16 +475,46 @@ private fun ReefTwoPartFields(
     onTargetMgChange: (String) -> Unit,
 ) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        NumericField(stringResource(R.string.calc_cur_ca_ppm), currentCa, onCurrentCaChange, Modifier.weight(1f))
-        NumericField(stringResource(R.string.calc_tgt_ca_ppm), targetCa, onTargetCaChange, Modifier.weight(1f))
+        NumericField(
+            stringResource(R.string.calc_cur_ca_ppm),
+            currentCa,
+            onCurrentCaChange,
+            Modifier.weight(1f).testTag("dosing_cur_ca"),
+        )
+        NumericField(
+            stringResource(R.string.calc_tgt_ca_ppm),
+            targetCa,
+            onTargetCaChange,
+            Modifier.weight(1f).testTag("dosing_tgt_ca"),
+        )
     }
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        NumericField(stringResource(R.string.calc_cur_alk_dkh), currentAlk, onCurrentAlkChange, Modifier.weight(1f))
-        NumericField(stringResource(R.string.calc_tgt_alk_dkh), targetAlk, onTargetAlkChange, Modifier.weight(1f))
+        NumericField(
+            stringResource(R.string.calc_cur_alk_dkh),
+            currentAlk,
+            onCurrentAlkChange,
+            Modifier.weight(1f).testTag("dosing_cur_alk"),
+        )
+        NumericField(
+            stringResource(R.string.calc_tgt_alk_dkh),
+            targetAlk,
+            onTargetAlkChange,
+            Modifier.weight(1f).testTag("dosing_tgt_alk"),
+        )
     }
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        NumericField(stringResource(R.string.calc_cur_mg_ppm), currentMg, onCurrentMgChange, Modifier.weight(1f))
-        NumericField(stringResource(R.string.calc_tgt_mg_ppm), targetMg, onTargetMgChange, Modifier.weight(1f))
+        NumericField(
+            stringResource(R.string.calc_cur_mg_ppm),
+            currentMg,
+            onCurrentMgChange,
+            Modifier.weight(1f).testTag("dosing_cur_mg"),
+        )
+        NumericField(
+            stringResource(R.string.calc_tgt_mg_ppm),
+            targetMg,
+            onTargetMgChange,
+            Modifier.weight(1f).testTag("dosing_tgt_mg"),
+        )
     }
 }
 
@@ -517,12 +568,32 @@ private fun ToxicAmmoniaAndCo2Card() {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(stringResource(R.string.calc_nh3_co2_title), style = MaterialTheme.typography.titleMedium)
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                NumericField(stringResource(R.string.calc_tan_ppm), tanPpm, { tanPpm = it }, Modifier.weight(1f))
-                NumericField(stringResource(R.string.calc_ph), phText, { phText = it }, Modifier.weight(1f))
+                NumericField(
+                    stringResource(R.string.calc_tan_ppm),
+                    tanPpm,
+                    { tanPpm = it },
+                    Modifier.weight(1f).testTag("nh3_tan_input"),
+                )
+                NumericField(
+                    stringResource(R.string.calc_ph),
+                    phText,
+                    { phText = it },
+                    Modifier.weight(1f).testTag("nh3_ph_input"),
+                )
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                NumericField(stringResource(R.string.calc_temp_c), tempText, { tempText = it }, Modifier.weight(1f))
-                NumericField(stringResource(R.string.calc_kh_dkh), khText, { khText = it }, Modifier.weight(1f))
+                NumericField(
+                    stringResource(R.string.calc_temp_c),
+                    tempText,
+                    { tempText = it },
+                    Modifier.weight(1f).testTag("nh3_temp_input"),
+                )
+                NumericField(
+                    stringResource(R.string.calc_kh_dkh),
+                    khText,
+                    { khText = it },
+                    Modifier.weight(1f).testTag("nh3_kh_input"),
+                )
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 MetricChipBox(
@@ -532,15 +603,15 @@ private fun ToxicAmmoniaAndCo2Card() {
                     modifier = Modifier.weight(1f),
                 )
                 MetricChipBox(
-                    label = stringResource(R.string.calc_co2_format, co2.indicatorColor),
+                    label = stringResource(R.string.calc_co2_format, localizedCo2Color(co2)),
                     value = stringResource(R.string.calc_ppm_format, co2.co2Ppm.toString()),
                     accent = statusColor(co2.status),
                     modifier = Modifier.weight(1f).testTag("co2_drop_checker_card"),
                 )
             }
-            Text(nh3.summary, style = MaterialTheme.typography.bodySmall, color = statusColor(nh3.status))
+            Text(localizedNh3Summary(nh3), style = MaterialTheme.typography.bodySmall, color = statusColor(nh3.status))
             Text(
-                text = co2.summary,
+                text = localizedCo2Summary(co2),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

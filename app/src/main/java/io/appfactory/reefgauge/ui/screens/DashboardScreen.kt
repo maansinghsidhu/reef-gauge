@@ -40,11 +40,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.reefgauge.R
@@ -52,6 +56,8 @@ import io.appfactory.reefgauge.domain.engine.AquariumChemistryEngine
 import io.appfactory.reefgauge.domain.model.MaintenanceTask
 import io.appfactory.reefgauge.domain.model.ParameterKind
 import io.appfactory.reefgauge.domain.model.ParameterStatus
+import io.appfactory.reefgauge.domain.model.SpikeAlert
+import io.appfactory.reefgauge.domain.model.SpikeAlertKind
 import io.appfactory.reefgauge.domain.model.TankHealthSummary
 import io.appfactory.reefgauge.domain.model.TankProfile
 import io.appfactory.reefgauge.domain.model.WaterTestLog
@@ -162,8 +168,10 @@ private fun DashboardContentList(
             return@LazyColumn
         }
         val health = state.healthSummary
-        if (health != null && health.spikeAlerts.isNotEmpty()) {
-            item(key = "spike_alerts") { SpikeAlertBanner(alerts = health.spikeAlerts) }
+        if (health != null && (health.structuredAlerts.isNotEmpty() || health.spikeAlerts.isNotEmpty())) {
+            item(key = "spike_alerts") {
+                SpikeAlertBanner(alerts = health.spikeAlerts, structuredAlerts = health.structuredAlerts)
+            }
         }
         item(key = "gauge_card") {
             SafeZoneGaugeCard(
@@ -207,6 +215,7 @@ private fun DashboardContentList(
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun DashboardConfirmDialogs(
     pendingDeleteLogId: String?,
@@ -219,18 +228,23 @@ private fun DashboardConfirmDialogs(
     pendingDeleteLogId?.let { logId ->
         AlertDialog(
             onDismissRequest = onDismissDeleteLog,
+            modifier = Modifier.semantics { testTagsAsResourceId = true },
             title = { Text(stringResource(R.string.dialog_delete_test_title)) },
             text = { Text(stringResource(R.string.dialog_delete_test_body)) },
             confirmButton = {
                 Button(
                     onClick = { onConfirmDeleteLog(logId) },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                    modifier = Modifier.testTag("confirm_delete_log_button"),
                 ) {
                     Text(stringResource(R.string.action_delete))
                 }
             },
             dismissButton = {
-                TextButton(onClick = onDismissDeleteLog) { Text(stringResource(R.string.action_cancel)) }
+                TextButton(
+                    onClick = onDismissDeleteLog,
+                    modifier = Modifier.testTag("cancel_delete_log_button"),
+                ) { Text(stringResource(R.string.action_cancel)) }
             },
         )
     }
@@ -238,18 +252,23 @@ private fun DashboardConfirmDialogs(
     pendingDeleteTankId?.let { tankId ->
         AlertDialog(
             onDismissRequest = onDismissDeleteTank,
+            modifier = Modifier.semantics { testTagsAsResourceId = true },
             title = { Text(stringResource(R.string.dialog_remove_tank_title)) },
             text = { Text(stringResource(R.string.dialog_remove_tank_body)) },
             confirmButton = {
                 Button(
                     onClick = { onConfirmDeleteTank(tankId) },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                    modifier = Modifier.testTag("confirm_delete_tank_button"),
                 ) {
                     Text(stringResource(R.string.action_remove))
                 }
             },
             dismissButton = {
-                TextButton(onClick = onDismissDeleteTank) { Text(stringResource(R.string.action_cancel)) }
+                TextButton(
+                    onClick = onDismissDeleteTank,
+                    modifier = Modifier.testTag("cancel_delete_tank_button"),
+                ) { Text(stringResource(R.string.action_cancel)) }
             },
         )
     }
@@ -325,7 +344,7 @@ private fun OnboardingWelcomeCard(onDismiss: () -> Unit, onLogFirstTest: () -> U
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
             )
-            Button(onClick = onLogFirstTest) {
+            Button(onClick = onLogFirstTest, modifier = Modifier.testTag("onboarding_log_test_button")) {
                 Text(stringResource(R.string.action_log_water_test))
             }
         }
@@ -364,6 +383,7 @@ private fun TankSwitcherBar(
             FilterChip(
                 selected = tank.id == activeTank?.id,
                 onClick = { onSelectTank(tank.id) },
+                modifier = Modifier.testTag("tank_chip_${tank.id}"),
                 label = {
                     Text(
                         text = "${tank.name} · $volLabel",
@@ -411,8 +431,23 @@ private fun EmptyTankCard(onAddTank: () -> Unit) {
 }
 
 @Composable
-private fun SpikeAlertBanner(alerts: List<String>) {
+private fun SpikeAlertBanner(alerts: List<String>, structuredAlerts: List<SpikeAlert> = emptyList()) {
     val alertAccent = statusTextColor(ParameterStatus.DANGER)
+    val displayAlerts =
+        if (structuredAlerts.isNotEmpty()) {
+            structuredAlerts.map { alert ->
+                when (alert.kind) {
+                    SpikeAlertKind.AMMONIA_SPIKE ->
+                        stringResource(R.string.alert_ammonia_spike_format, alert.value.toString())
+                    SpikeAlertKind.NITRITE_SPIKE ->
+                        stringResource(R.string.alert_nitrite_spike_format, alert.value.toString())
+                    SpikeAlertKind.FREE_NH3_TOXIC ->
+                        stringResource(R.string.alert_free_nh3_format, alert.value.toString(), alert.ph.toString())
+                }
+            }
+        } else {
+            alerts
+        }
     Surface(
         modifier = Modifier.fillMaxWidth().testTag("spike_alert_banner"),
         shape = MaterialTheme.shapes.medium,
@@ -431,7 +466,7 @@ private fun SpikeAlertBanner(alerts: List<String>) {
                     color = alertAccent,
                 )
             }
-            alerts.forEach { msg ->
+            displayAlerts.forEach { msg ->
                 Text(
                     text = "• $msg",
                     style = MaterialTheme.typography.bodySmall,
@@ -497,7 +532,9 @@ private fun SafeZoneGaugeCard(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Button(onClick = onOpenLogTest) { Text(stringResource(R.string.action_log_first_test)) }
+                Button(onClick = onOpenLogTest, modifier = Modifier.testTag("empty_log_first_test_button")) {
+                    Text(stringResource(R.string.action_log_first_test))
+                }
             }
         }
     }
@@ -544,7 +581,7 @@ private fun SafeZoneGaugeHeader(
                 status = health?.status ?: ParameterStatus.CAUTION,
             )
             if (canDeleteTank) {
-                IconButton(onClick = onRequestDeleteTank) {
+                IconButton(onClick = onRequestDeleteTank, modifier = Modifier.testTag("delete_tank_button")) {
                     Icon(
                         imageVector = Icons.Filled.Delete,
                         contentDescription = stringResource(R.string.cd_remove_tank),
@@ -605,9 +642,9 @@ private fun MaintenanceTaskCard(task: MaintenanceTask, onMarkDone: () -> Unit, o
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column(modifier = Modifier.weight(1f)) {
+                Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                     Text(
-                        text = task.title,
+                        text = localizedTaskTitle(task),
                         style = MaterialTheme.typography.titleSmall,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -644,10 +681,33 @@ private fun MaintenanceTaskCard(task: MaintenanceTask, onMarkDone: () -> Unit, o
 }
 
 @Composable
+private fun localizedTaskTitle(task: MaintenanceTask): String {
+    val pctMatch = Regex("^(\\d+)% Water Change$").matchEntire(task.title)
+    return when {
+        task.title == "Weekly 30% Water Change" -> stringResource(R.string.seed_task_weekly_wc_format, 30)
+        task.title == "Canister Filter Media Rinse" -> stringResource(R.string.seed_task_filter_rinse)
+        pctMatch != null -> {
+            val pct = pctMatch.groupValues[1].toIntOrNull() ?: 25
+            stringResource(R.string.seed_task_wc_format, pct)
+        }
+        else -> task.title
+    }
+}
+
+@Composable
+private fun localizedSeedNote(notes: String): String = when (notes) {
+    "Mid-cycle check" -> stringResource(R.string.seed_note_mid_cycle)
+    "Nitrite clearing" -> stringResource(R.string.seed_note_nitrite_clearing)
+    "Cycled & stable" -> stringResource(R.string.seed_note_cycled_stable)
+    else -> notes
+}
+
+@Composable
 private fun WaterTestLogRow(log: WaterTestLog, useFahrenheit: Boolean, onDelete: () -> Unit) {
+    val locale = LocalConfiguration.current.locales[0]
     val dateLabel =
         DateTimeFormatter
-            .ofPattern("MMM d, HH:mm")
+            .ofPattern("MMM d, HH:mm", locale)
             .withZone(ZoneId.systemDefault())
             .format(Instant.ofEpochMilli(log.timestampEpochMs))
     val tempLabel =
@@ -669,7 +729,7 @@ private fun WaterTestLogRow(log: WaterTestLog, useFahrenheit: Boolean, onDelete:
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(text = dateLabel, style = MaterialTheme.typography.labelLarge)
-                IconButton(onClick = onDelete) {
+                IconButton(onClick = onDelete, modifier = Modifier.testTag("delete_log_button_${log.id}")) {
                     Icon(
                         Icons.Filled.Delete,
                         contentDescription = stringResource(R.string.cd_delete_water_test),
@@ -677,35 +737,7 @@ private fun WaterTestLogRow(log: WaterTestLog, useFahrenheit: Boolean, onDelete:
                     )
                 }
             }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                MetricChipBox(
-                    label = stringResource(R.string.param_ammonia_short),
-                    value = "${log.ammoniaPpm}",
-                    accent = if (log.ammoniaPpm >= 0.25) CoralSalmon else MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.weight(1f),
-                )
-                MetricChipBox(
-                    label = stringResource(R.string.param_nitrite_short),
-                    value = "${log.nitritePpm}",
-                    accent = if (log.nitritePpm >= 0.25) CoralSalmon else MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.weight(1f),
-                )
-                MetricChipBox(
-                    label = stringResource(R.string.param_nitrate_short),
-                    value = "${log.nitratePpm}",
-                    accent = MaterialTheme.colorScheme.secondary,
-                    modifier = Modifier.weight(1f),
-                )
-                MetricChipBox(
-                    label = stringResource(R.string.param_ph_short),
-                    value = "${log.ph}",
-                    accent = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.weight(1f),
-                )
-            }
+            WaterTestMetricChips(log = log)
             val summaryBase =
                 stringResource(
                     R.string.dashboard_log_summary_format,
@@ -713,13 +745,47 @@ private fun WaterTestLogRow(log: WaterTestLog, useFahrenheit: Boolean, onDelete:
                     log.ghDgh.toString(),
                     tempLabel,
                 )
+            val displayNotes = localizedSeedNote(log.notes)
             Text(
-                text = if (log.notes.isNotBlank()) "$summaryBase · ${log.notes}" else summaryBase,
+                text = if (displayNotes.isNotBlank()) "$summaryBase · $displayNotes" else summaryBase,
                 style = MonoMetricSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }
+    }
+}
+
+@Composable
+private fun WaterTestMetricChips(log: WaterTestLog) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        MetricChipBox(
+            label = stringResource(R.string.param_ammonia_short),
+            value = "${log.ammoniaPpm}",
+            accent = if (log.ammoniaPpm >= 0.25) CoralSalmon else MaterialTheme.colorScheme.primary,
+            modifier = Modifier.weight(1f),
+        )
+        MetricChipBox(
+            label = stringResource(R.string.param_nitrite_short),
+            value = "${log.nitritePpm}",
+            accent = if (log.nitritePpm >= 0.25) CoralSalmon else MaterialTheme.colorScheme.primary,
+            modifier = Modifier.weight(1f),
+        )
+        MetricChipBox(
+            label = stringResource(R.string.param_nitrate_short),
+            value = "${log.nitratePpm}",
+            accent = MaterialTheme.colorScheme.secondary,
+            modifier = Modifier.weight(1f),
+        )
+        MetricChipBox(
+            label = stringResource(R.string.param_ph_short),
+            value = "${log.ph}",
+            accent = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f),
+        )
     }
 }

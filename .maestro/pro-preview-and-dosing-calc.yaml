@@ -4,46 +4,194 @@ appId: io.appfactory.reefgauge
     clearState: true
 - extendedWaitUntil:
     visible: "Nature Aquascape 75L"
-    timeout: 15000
+    timeout: 20000
+- tapOn:
+    id: "dismiss_onboarding_button"
+    optional: true
+
 - tapOn:
     id: "nav_settings"
 - extendedWaitUntil:
-    visible: "Subscription & Plan"
+    visible:
+      id: "open_subscription_button"
     timeout: 10000
 - tapOn:
     id: "open_subscription_button"
 - extendedWaitUntil:
-    visible: "ReefGauge Plans"
+    visible:
+      id: "subscription_screen"
+    timeout: 10000
+
+- tapOn:
+    id: "plan_card_monthly"
+- tapOn:
+    id: "plan_card_lifetime"
+- tapOn:
+    id: "plan_card_yearly"
+- scrollUntilVisible:
+    element:
+      id: "sub_restore_button"
+    direction: DOWN
+- tapOn:
+    id: "sub_restore_button"
+- extendedWaitUntil:
+    visible: ".*No active Play Store purchase found.*"
     timeout: 10000
 - scrollUntilVisible:
     element:
-      id: "sub_unlock_pro_button"
+      id: "sub_terms_button"
     direction: DOWN
+- tapOn:
+    id: "sub_terms_button"
+- extendedWaitUntil:
+    visible:
+      id: "legal_sheet"
+    timeout: 10000
+- tapOn:
+    id: "legal_sheet_close_button"
+- tapOn:
+    id: "sub_privacy_button"
+- extendedWaitUntil:
+    visible:
+      id: "legal_sheet"
+    timeout: 10000
+- tapOn:
+    id: "legal_sheet_close_button"
+- takeScreenshot: "maestro-artifacts/buttons/15_subscription_plans_and_legal"
+
+- scrollUntilVisible:
+    element:
+      id: "sub_unlock_pro_button"
+    direction: UP
 - tapOn:
     id: "sub_unlock_pro_button"
 - scrollUntilVisible:
     element: "ReefGauge Pro Active"
     direction: UP
+- takeScreenshot: "maestro-artifacts/buttons/16_subscription_pro_active"
+
 - tapOn:
     id: "subscription_back_button"
 - extendedWaitUntil:
     visible: "ReefGauge PRO"
     timeout: 10000
-- takeScreenshot: "05-settings-pro-preview"
+- takeScreenshot: "maestro-artifacts/buttons/17_settings_pro_active"
+
+- tapOn:
+    id: "nav_dashboard"
+- extendedWaitUntil:
+    visible:
+      id: "add_tank_button"
+    timeout: 10000
+- tapOn:
+    id: "add_tank_button"
+- extendedWaitUntil:
+    visible:
+      id: "input_tank_name"
+    timeout: 10000
+- tapOn:
+    id: "input_tank_name"
+- inputText: "Nano Reef 90L"
+- hideKeyboard
+- tapOn:
+    id: "tank_type_REEF_MIXED"
+- scrollUntilVisible:
+    element:
+      id: "input_tank_volume"
+    direction: DOWN
+- tapOn:
+    id: "input_tank_volume"
+- eraseText: 6
+- inputText: "90"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "save_tank_button"
+    direction: DOWN
+- tapOn:
+    id: "save_tank_button"
+- extendedWaitUntil:
+    visible: "Saved tank: Nano Reef 90L"
+    timeout: 10000
+- assertVisible: "Nano Reef 90L"
+- takeScreenshot: "maestro-artifacts/buttons/18_dashboard_second_tank_created"
+
+- tapOn:
+    id: "delete_tank_button"
+- extendedWaitUntil:
+    visible:
+      id: "confirm_delete_tank_button"
+    timeout: 10000
+- tapOn:
+    id: "confirm_delete_tank_button"
+- extendedWaitUntil:
+    visible: "Tank removed"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/19_dashboard_second_tank_deleted"
+
 - tapOn:
     id: "nav_calculators"
-- extendedWaitUntil:
-    visible: "Dosing"
-    timeout: 10000
 - tapOn:
     id: "calc_tab_dosing"
 - extendedWaitUntil:
     visible: "Fertilizer & Reef Dosing Calculator"
     timeout: 10000
 - tapOn:
+    id: "dosing_method_PPS_PRO"
+- assertVisible: "PPS-Pro Macro Solution"
+- tapOn:
     id: "dosing_method_REEF_TWO_PART"
-    optional: true
-- takeScreenshot: "06-pro-dosing-calculator"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Part 1: Calcium Chloride"
+    direction: DOWN
+- assertVisible: "Part 1: Calcium Chloride"
+- takeScreenshot: "maestro-artifacts/buttons/20_calc_dosing_reef_twopart"
+
+- scrollUntilVisible:
+    element:
+      id: "nh3_tan_input"
+    direction: DOWN
+- tapOn:
+    id: "nh3_tan_input"
+- eraseText: 6
+- inputText: "1.0"
+- hideKeyboard
+- tapOn:
+    id: "nh3_ph_input"
+- eraseText: 6
+- inputText: "8.2"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "co2_drop_checker_card"
+    direction: DOWN
+- assertVisible: ".*Toxic free NH3.*"
+- takeScreenshot: "maestro-artifacts/buttons/21_calc_toxic_nh3_co2"
+
+- tapOn:
+    id: "nav_species"
+- extendedWaitUntil:
+    visible: ".*Compatibility Matrix.*"
+    timeout: 10000
+- tapOn:
+    id: "species_search_input"
+- inputText: "Oscar"
+- hideKeyboard
+- extendedWaitUntil:
+    visible:
+      id: "species_stock_button_oscar"
+    timeout: 10000
+- tapOn:
+    id: "species_stock_button_oscar"
+- tapOn:
+    id: "species_search_clear_button"
+- scrollUntilVisible:
+    element: ".*Aggression Risk.*"
+    direction: UP
+- assertVisible: ".*Aggression Risk.*"
+- takeScreenshot: "maestro-artifacts/buttons/22_species_compat_matrix_conflict"
+
 - tapOn:
     id: "nav_advisor"
 - extendedWaitUntil:
@@ -54,4 +202,24 @@ appId: io.appfactory.reefgauge
 - extendedWaitUntil:
     visible: "Recommended Actions"
     timeout: 10000
-- takeScreenshot: "07-pro-ai-advisor"
+- assertVisible: "Chemistry & Dosing Notes"
+- takeScreenshot: "maestro-artifacts/buttons/23_advisor_report_generated"
+
+- scrollUntilVisible:
+    element:
+      id: "export_csv_button"
+    direction: DOWN
+- tapOn:
+    id: "export_csv_button"
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      notVisible:
+        id: "nav_advisor"
+    commands:
+      - back
+- extendedWaitUntil:
+    visible:
+      id: "nav_advisor"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/24_advisor_export_csv"

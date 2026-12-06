@@ -52,16 +52,43 @@ class LocalizationTest {
 
     @Test
     fun allTwelveTargetLocalesResolveCoreStringsWithoutFormatErrors() {
-        val enSettings = AppLocaleManager.createLocalizedContext(appContext, "en").getString(R.string.nav_settings)
+        val enContext = AppLocaleManager.createLocalizedContext(appContext, "en")
+        val enSettings = enContext.getString(R.string.nav_settings)
+        val enCycleHeadline = enContext.getString(R.string.cycle_cycled_headline)
+        val enAdvisorHeadline = enContext.getString(R.string.advisor_headline_optimal)
         for (locale in AppLocaleManager.supportedLocales.filter { it.languageTag != "en" }) {
             val localized = AppLocaleManager.createLocalizedContext(appContext, locale.languageTag)
             val appName = localized.getString(R.string.app_name)
             val settingsTitle = localized.getString(R.string.nav_settings)
             val langTitle = localized.getString(R.string.settings_language_title)
+            val cycleHeadline = localized.getString(R.string.cycle_cycled_headline)
+            val advisorHeadline = localized.getString(R.string.advisor_headline_optimal)
+            val summary = localized.getString(
+                R.string.advisor_summary_format,
+                "Tank",
+                localized.getString(R.string.tank_type_planted_high_tech),
+                95,
+                localized.getString(R.string.cycle_cycled),
+                "0.0",
+                "0.0",
+                "12.0",
+                "6.8",
+            )
             assertFalse("Blank app_name for ${locale.languageTag}", appName.isBlank())
             assertFalse("Blank nav_settings for ${locale.languageTag}", settingsTitle.isBlank())
             assertFalse("Blank settings_language_title for ${locale.languageTag}", langTitle.isBlank())
             assertNotEquals("Untranslated nav_settings for ${locale.languageTag}", enSettings, settingsTitle)
+            assertNotEquals(
+                "Untranslated cycle_cycled_headline for ${locale.languageTag}",
+                enCycleHeadline,
+                cycleHeadline,
+            )
+            assertNotEquals(
+                "Untranslated advisor_headline_optimal for ${locale.languageTag}",
+                enAdvisorHeadline,
+                advisorHeadline,
+            )
+            assertTrue("Blank formatted advisor summary for ${locale.languageTag}", summary.isNotBlank())
         }
     }
 }

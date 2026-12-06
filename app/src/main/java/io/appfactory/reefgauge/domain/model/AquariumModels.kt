@@ -476,12 +476,23 @@ data class ParameterReadingAssessment(
 )
 
 @Serializable
+enum class SpikeAlertKind {
+    AMMONIA_SPIKE,
+    NITRITE_SPIKE,
+    FREE_NH3_TOXIC,
+}
+
+@Serializable
+data class SpikeAlert(val kind: SpikeAlertKind, val value: Double, val ph: Double = 7.0)
+
+@Serializable
 data class TankHealthSummary(
     val score: Int,
     val status: ParameterStatus,
     val headline: String,
     val spikeAlerts: List<String>,
     val assessments: List<ParameterReadingAssessment>,
+    val structuredAlerts: List<SpikeAlert> = emptyList(),
 )
 
 @Serializable
@@ -508,7 +519,25 @@ data class DosingPlanResult(
 )
 
 @Serializable
-data class CompatibilityIssue(val severity: ParameterStatus, val title: String, val detail: String)
+enum class CompatibilityIssueCode {
+    WATER_SALINITY_CONFLICT,
+    WATER_TYPE_MISMATCH,
+    NOT_REEF_SAFE,
+    TANK_TOO_SMALL,
+    TEMP_MISMATCH,
+    PH_MISMATCH,
+    AGGRESSION_RISK,
+    GENERIC,
+}
+
+@Serializable
+data class CompatibilityIssue(
+    val severity: ParameterStatus,
+    val title: String,
+    val detail: String,
+    val code: CompatibilityIssueCode = CompatibilityIssueCode.GENERIC,
+    val args: List<String> = emptyList(),
+)
 
 @Serializable
 data class CompatibilityReport(

@@ -1,6 +1,7 @@
 package io.appfactory.reefgauge.domain.engine
 
 import io.appfactory.reefgauge.domain.model.CompatibilityIssue
+import io.appfactory.reefgauge.domain.model.CompatibilityIssueCode
 import io.appfactory.reefgauge.domain.model.CompatibilityReport
 import io.appfactory.reefgauge.domain.model.ParameterStatus
 import io.appfactory.reefgauge.domain.model.SpeciesProfile
@@ -80,6 +81,8 @@ object SpeciesCompatibilityEngine {
                     severity = ParameterStatus.DANGER,
                     title = "Water Salinity Conflict",
                     detail = "Mixed water types (${waterTypes.joinToString { it.displayName }}) cannot share a tank.",
+                    code = CompatibilityIssueCode.WATER_SALINITY_CONFLICT,
+                    args = waterTypes.map { it.name },
                 )
         }
         speciesList.filter { it.waterType != expectedWaterType && it.waterType != WaterType.BRACKISH }.forEach { sp ->
@@ -90,6 +93,8 @@ object SpeciesCompatibilityEngine {
                     detail =
                     "${sp.commonName} requires ${sp.waterType.displayName}, " +
                         "but ${tank.name} is ${tank.tankType.displayName}.",
+                    code = CompatibilityIssueCode.WATER_TYPE_MISMATCH,
+                    args = listOf(sp.commonName, sp.waterType.name, tank.name, tank.tankType.name),
                 )
         }
         if (isReefTank) {
@@ -99,6 +104,8 @@ object SpeciesCompatibilityEngine {
                         severity = ParameterStatus.CAUTION,
                         title = "${sp.commonName} is not strictly reef-safe",
                         detail = "May nip LPS/SPS corals or invertebrates in a ${tank.tankType.displayName}.",
+                        code = CompatibilityIssueCode.NOT_REEF_SAFE,
+                        args = listOf(sp.commonName, tank.tankType.name),
                     )
             }
         }
@@ -110,6 +117,12 @@ object SpeciesCompatibilityEngine {
                     detail =
                     "Requires at least ${sp.minTankLiters} L; current tank is " +
                         "${AquariumChemistryEngine.round1(tank.volumeLiters)} L.",
+                    code = CompatibilityIssueCode.TANK_TOO_SMALL,
+                    args = listOf(
+                        sp.commonName,
+                        sp.minTankLiters.toString(),
+                        AquariumChemistryEngine.round1(tank.volumeLiters).toString(),
+                    ),
                 )
         }
     }
@@ -129,6 +142,8 @@ object SpeciesCompatibilityEngine {
                     detail =
                     "No overlapping temperature band across selected species " +
                         "(min $overlapMin°C > max $overlapMax°C).",
+                    code = CompatibilityIssueCode.TEMP_MISMATCH,
+                    args = listOf(overlapMin.toString(), overlapMax.toString()),
                 )
             "No overlap"
         }
@@ -145,6 +160,8 @@ object SpeciesCompatibilityEngine {
                     severity = ParameterStatus.DANGER,
                     title = "pH Range Mismatch",
                     detail = "Selected species require incompatible pH ranges ($overlapMin vs $overlapMax).",
+                    code = CompatibilityIssueCode.PH_MISMATCH,
+                    args = listOf(overlapMin.toString(), overlapMax.toString()),
                 )
             "No overlap"
         }
@@ -159,6 +176,7 @@ object SpeciesCompatibilityEngine {
                     severity = ParameterStatus.DANGER,
                     title = "Aggression Risk",
                     detail = "Aggressive species paired with peaceful tankmates will cause fin nipping or predation.",
+                    code = CompatibilityIssueCode.AGGRESSION_RISK,
                 )
         }
     }

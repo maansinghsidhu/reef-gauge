@@ -1,8 +1,12 @@
 package io.appfactory.reefgauge.ui.screens
 
+import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -75,6 +79,7 @@ import io.appfactory.reefgauge.platform.AppTier
 import io.appfactory.reefgauge.platform.CloudSyncState
 import io.appfactory.reefgauge.platform.CloudSyncStatus
 import io.appfactory.reefgauge.platform.DistributionInfo
+import io.appfactory.reefgauge.platform.MaintenanceNotificationHelper
 import io.appfactory.reefgauge.ui.state.ReefGaugeUiState
 import io.appfactory.reefgauge.ui.theme.MonoMetricSmall
 import java.time.Instant
@@ -105,14 +110,29 @@ fun SettingsScreen(
     onDismissDeleteReauth: () -> Unit,
     onOpenPrivacyPolicy: () -> Unit,
     onOpenTermsOfService: () -> Unit,
+    onShowMessage: (String) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
     var showLogoutConfirm by rememberSaveable { mutableStateOf(false) }
     var showDeleteAccountConfirm by rememberSaveable { mutableStateOf(false) }
     var showClearCacheConfirm by rememberSaveable { mutableStateOf(false) }
     var showLicensesSheet by rememberSaveable { mutableStateOf(false) }
     var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
     var developerExpanded by rememberSaveable { mutableStateOf(false) }
+    val notificationPermissionLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { _ ->
+            onSendTestNotification()
+        }
+    val handleSendTestNotification: () -> Unit = {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            !MaintenanceNotificationHelper.canPostNotifications(context)
+        ) {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            onSendTestNotification()
+        }
+    }
 
     SettingsContentList(
         state = state,
@@ -128,7 +148,7 @@ fun SettingsScreen(
         onExportBackup = onExportBackup,
         onOpenRestoreBackup = onOpenRestoreBackup,
         onRequestClearCache = { showClearCacheConfirm = true },
-        onSendTestNotification = onSendTestNotification,
+        onSendTestNotification = handleSendTestNotification,
         onOpenAuthScreen = onOpenAuthScreen,
         onOpenSubscriptionScreen = onOpenSubscriptionScreen,
         onSyncNow = onSyncNow,
@@ -137,6 +157,7 @@ fun SettingsScreen(
         onOpenPrivacyPolicy = onOpenPrivacyPolicy,
         onOpenTermsOfService = onOpenTermsOfService,
         onOpenLicenses = { showLicensesSheet = true },
+        onShowMessage = onShowMessage,
         modifier = modifier,
     )
 
@@ -186,6 +207,7 @@ private fun SettingsContentList(
     onOpenPrivacyPolicy: () -> Unit,
     onOpenTermsOfService: () -> Unit,
     onOpenLicenses: () -> Unit,
+    onShowMessage: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -237,9 +259,9 @@ private fun SettingsContentList(
         }
         item(key = "about_and_growth") {
             AboutAndGrowthCard(
-                onRateApp = { openPlayListing(context) },
-                onShareApp = { shareReefGauge(context) },
-                onSendFeedback = { sendFeedbackEmail(context) },
+                onRateApp = { openPlayListing(context, onShowMessage) },
+                onShareApp = { shareReefGauge(context, onShowMessage) },
+                onSendFeedback = { sendFeedbackEmail(context, onShowMessage) },
                 onOpenLicenses = onOpenLicenses,
             )
         }
@@ -574,14 +596,19 @@ private fun SubscriptionSummaryCard(tier: AppTier, onOpenSubscription: () -> Uni
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).padding(end = 8.dp),
                 ) {
                     Icon(
                         imageVector = Icons.Filled.WorkspacePremium,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                     )
-                    Text(stringResource(R.string.settings_sub_title), style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        stringResource(R.string.settings_sub_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
                 Surface(
                     shape = MaterialTheme.shapes.small,
@@ -672,6 +699,7 @@ private fun UnitsAndAppearanceCard(
                         selected = themeMode == mode,
                         onClick = { onSetThemeMode(mode) },
                         shape = SegmentedButtonDefaults.itemShape(index = idx, count = ThemeMode.entries.size),
+                        modifier = Modifier.testTag("theme_mode_${mode.name}"),
                     ) {
                         Text(
                             text = stringResource(mode.labelRes),
@@ -738,7 +766,7 @@ private fun DataAndPrivacyCard(
                 ) {
                     Icon(Icons.Filled.CloudUpload, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(exportLabel, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(exportLabel, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
                 OutlinedButton(
                     onClick = onOpenRestoreBackup,
@@ -746,7 +774,7 @@ private fun DataAndPrivacyCard(
                 ) {
                     Icon(Icons.Filled.CloudDownload, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(restoreLabel, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(restoreLabel, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
             OutlinedButton(
@@ -755,7 +783,7 @@ private fun DataAndPrivacyCard(
             ) {
                 Icon(Icons.Filled.NotificationsActive, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(reminderLabel, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(reminderLabel, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             OutlinedButton(
                 onClick = onRequestClearCache,
@@ -763,7 +791,7 @@ private fun DataAndPrivacyCard(
             ) {
                 Icon(Icons.Filled.DeleteSweep, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(stringResource(R.string.settings_btn_clear_cache), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.settings_btn_clear_cache), maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TextButton(
@@ -772,7 +800,7 @@ private fun DataAndPrivacyCard(
                 ) {
                     Icon(Icons.Filled.PrivacyTip, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text(stringResource(R.string.legal_privacy_title), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.legal_privacy_title), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
                 TextButton(
                     onClick = onOpenTermsOfService,
@@ -780,7 +808,7 @@ private fun DataAndPrivacyCard(
                 ) {
                     Icon(Icons.Filled.Gavel, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text(stringResource(R.string.legal_terms_title), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.legal_terms_title), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -910,7 +938,7 @@ private fun DeveloperPreviewSection(
     }
 }
 
-private fun openPlayListing(context: Context) {
+private fun openPlayListing(context: Context, onShowMessage: (String) -> Unit) {
     val pkg = context.packageName
     val marketIntent =
         Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$pkg")).apply {
@@ -921,10 +949,13 @@ private fun openPlayListing(context: Context) {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
     runCatching { context.startActivity(marketIntent) }
-        .onFailure { runCatching { context.startActivity(webIntent) } }
+        .onFailure {
+            runCatching { context.startActivity(webIntent) }
+                .onFailure { onShowMessage(context.getString(R.string.snack_no_browser_app)) }
+        }
 }
 
-private fun shareReefGauge(context: Context) {
+private fun shareReefGauge(context: Context, onShowMessage: (String) -> Unit) {
     val intent =
         Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
@@ -935,9 +966,10 @@ private fun shareReefGauge(context: Context) {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
     runCatching { context.startActivity(chooser) }
+        .onFailure { onShowMessage(context.getString(R.string.snack_no_share_app)) }
 }
 
-private fun sendFeedbackEmail(context: Context) {
+private fun sendFeedbackEmail(context: Context, onShowMessage: (String) -> Unit) {
     val intent =
         Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:maanindersinghsidhu@gmail.com")).apply {
             putExtra(
@@ -947,4 +979,5 @@ private fun sendFeedbackEmail(context: Context) {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
     runCatching { context.startActivity(intent) }
+        .onFailure { onShowMessage(context.getString(R.string.snack_no_email_app)) }
 }

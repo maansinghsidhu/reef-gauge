@@ -5,6 +5,7 @@ import com.google.firebase.Firebase
 import com.google.firebase.FirebaseApp
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.GenerativeBackend
+import io.appfactory.reefgauge.R
 import io.appfactory.reefgauge.data.prefs.UserPreferencesRepository
 import io.appfactory.reefgauge.data.repository.AquariumRepository
 import io.appfactory.reefgauge.domain.engine.OfflineChemistryAdvisorEngine
@@ -29,12 +30,18 @@ class PlatformAiAdvisorRepository(private val context: Context) : AiAdvisorRepos
         recentLogs: List<WaterTestLog>,
         stockedSpecies: List<SpeciesProfile>,
     ): AdvisorReport {
+        val localized = AppLocaleManager.localizedContext(context)
+        val localizedLabel =
+            localized.getString(
+                if (isFirebaseReady) R.string.advisor_engine_gemini_live else R.string.advisor_engine_gemini_preview,
+            )
         val baseline =
             OfflineChemistryAdvisorEngine.analyze(
                 tank = tank,
                 recentLogs = recentLogs,
                 stockedSpecies = stockedSpecies,
-                sourceLabel = providerLabel,
+                sourceLabel = localizedLabel,
+                textResolver = LocalizedAdvisorTextResolver(localized),
             )
         if (!isFirebaseReady || recentLogs.isEmpty()) {
             return baseline

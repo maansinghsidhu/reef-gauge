@@ -4,18 +4,103 @@ appId: io.appfactory.reefgauge
     clearState: true
 - extendedWaitUntil:
     visible: "Nature Aquascape 75L"
-    timeout: 15000
+    timeout: 20000
+- tapOn:
+    id: "dismiss_onboarding_button"
+    optional: true
+
 - tapOn:
     id: "nav_calculators"
 - extendedWaitUntil:
     visible: "Nitrogen Cycle Tracker"
     timeout: 10000
-- takeScreenshot: "03-nitrogen-cycle-tracker"
+- assertVisible:
+    id: "nitrogen_cycle_graph"
+- takeScreenshot: "maestro-artifacts/buttons/09_calc_cycle_tracker"
+
 - tapOn:
     id: "calc_tab_volume"
 - extendedWaitUntil:
     visible: "Tank Volume & Water-Change Calculator"
     timeout: 10000
-- tapOn: "Bowfront"
+- tapOn:
+    id: "tank_shape_BOWFRONT"
+- assertVisible: "Bow (cm)"
+- takeScreenshot: "maestro-artifacts/buttons/10_calc_volume_bowfront"
+
+- tapOn:
+    id: "tank_shape_CYLINDER"
+- assertVisible: "Diameter (cm)"
+- tapOn:
+    id: "input_length_cm"
+- eraseText: 10
+- inputText: "50"
+- hideKeyboard
 - assertVisible: "Net Water (L)"
-- takeScreenshot: "04-tank-volume-calculator"
+- takeScreenshot: "maestro-artifacts/buttons/11_calc_volume_cylinder"
+
+- tapOn:
+    id: "calc_tab_dosing"
+- extendedWaitUntil:
+    visible:
+      id: "enable_pro_preview_inline_button"
+    timeout: 10000
+- assertVisible: "Pro Dosing & Advanced Chemistry"
+- tapOn:
+    id: "enable_pro_preview_inline_button"
+- extendedWaitUntil:
+    visible:
+      id: "subscription_screen"
+    timeout: 10000
+- tapOn:
+    id: "subscription_back_button"
+- extendedWaitUntil:
+    visible:
+      id: "enable_pro_preview_inline_button"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/12_calc_dosing_free_gate"
+
+- tapOn:
+    id: "nav_species"
+- extendedWaitUntil:
+    visible:
+      id: "species_search_input"
+    timeout: 10000
+- tapOn:
+    id: "species_search_input"
+- inputText: "clown"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Clown Loach"
+    timeout: 10000
+- tapOn:
+    id: "species_search_clear_button"
+- tapOn:
+    id: "species_filter_MARINE"
+- extendedWaitUntil:
+    visible: "Ocellaris Clownfish"
+    timeout: 10000
+- tapOn:
+    id: "species_filter_BRACKISH"
+- extendedWaitUntil:
+    visible: "Figure 8 Puffer"
+    timeout: 10000
+- tapOn:
+    id: "species_filter_ALL"
+- takeScreenshot: "maestro-artifacts/buttons/13_species_filter_and_search"
+
+- scrollUntilVisible:
+    element:
+      id: "species_stock_button_neon_tetra"
+    direction: DOWN
+- tapOn:
+    id: "species_stock_button_neon_tetra"
+- extendedWaitUntil:
+    visible: "Removed from tank stocking"
+    timeout: 10000
+- tapOn:
+    id: "species_stock_button_neon_tetra"
+- extendedWaitUntil:
+    visible: "Added to tank stocking"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/14_species_stock_toggled"

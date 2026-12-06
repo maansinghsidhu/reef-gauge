@@ -458,4 +458,124 @@
     <string name="sub_billing_disclosure">订阅将通过 Google Play 计费，除非在当前周期结束前至少 24 小时取消，否则将自动续订。您可随时在 Google Play 中管理或取消。</string>
     <string name="sub_start_intro_format">开启 7 天特惠体验（%1$s）</string>
     <string name="sub_subscribe_format">继续使用 ReefGauge Pro（%1$s）</string>
+
+    <string name="seed_task_weekly_wc_format">每周 %1$d%% 换水</string>
+    <string name="seed_task_wc_format">%1$d%% 换水</string>
+    <string name="seed_task_filter_rinse">清洗滤桶滤材</string>
+    <string name="seed_note_mid_cycle">养水中期检测</string>
+    <string name="seed_note_nitrite_clearing">亚硝酸盐回落</string>
+    <string name="seed_note_cycled_stable">硝化系统已稳定</string>
+    <string name="alert_ammonia_spike_format">氨氮飙升 (%1$s ppm) — 请立即换水!</string>
+    <string name="alert_nitrite_spike_format">亚硝酸盐飙升 (%1$s ppm) — 对鱼鳃有剧毒!</string>
+    <string name="alert_free_nh3_format">游离分子氨 NH3 为 %1$s ppm (pH %2$s 加剧毒性)。</string>
+
+    <string name="cycle_empty_headline">准备开始无鱼开缸养水</string>
+    <string name="cycle_empty_guidance">添加 2 ppm 纯氨水，保持水温 25-27°C，并记录第一次水质测试。</string>
+    <string name="cycle_not_started_headline">硝化循环尚未启动</string>
+    <string name="cycle_not_started_guidance">氨、亚硝酸盐和硝酸盐均接近零。请加入氨源以培养亚硝化细菌。</string>
+    <string name="cycle_ammonia_headline">第1阶段：氨氮转化中</string>
+    <string name="cycle_ammonia_guidance">有益的亚硝化菌正在滤材上定植。请耐心等待亚硝酸盐出现。</string>
+    <string name="cycle_nitrite_headline">第2阶段：亚硝酸盐峰值期</string>
+    <string name="cycle_nitrite_guidance">硝酸菌群正在建立。保持充足爆氧，切勿更换滤材。</string>
+    <string name="cycle_nitrate_headline">第3阶段：硝酸盐上升，亚硝酸盐下降</string>
+    <string name="cycle_nitrate_guidance" formatted="false">即将养水完成！当 2 ppm 氨氮在 24 小时内清零为 0 NH3 / 0 NO2 时，请换水 50%。</string>
+    <string name="cycle_cycled_headline">氮循环系统已建立</string>
+    <string name="cycle_cycled_guidance">生物过滤可稳定将氨和亚硝酸盐转化为硝酸盐，可逐步少量放鱼。</string>
+
+    <string name="dosing_ei_headline_format">%1$s L 每周 EI 施肥方案</string>
+    <string name="dosing_ei_safety" formatted="false">EI 法每周必须进行 50% 换水以重置累积营养盐。</string>
+    <string name="dosing_ei_d1_day">周一 / 周三 / 周五</string>
+    <string name="dosing_ei_d1_supp">大量元素 (KNO3 + KH2PO4)</string>
+    <string name="dosing_ei_d1_dose_format">%1$sg KNO3 + %2$sg KH2PO4</string>
+    <string name="dosing_ei_d1_note">开灯后立即添加，提高水草吸收效率。</string>
+    <string name="dosing_ei_d2_day">周二 / 周四 / 周六</string>
+    <string name="dosing_ei_d2_supp">微量元素 (CSM+B 铁肥)</string>
+    <string name="dosing_ei_d2_dose_format">%1$s mL 液体母液</string>
+    <string name="dosing_ei_d2_note">与磷酸盐添加日错开，避免铁离子沉淀。</string>
+    <string name="dosing_ei_d3_day">周日</string>
+    <string name="dosing_ei_d3_supp" formatted="false">50% 重置换水</string>
+    <string name="dosing_ei_d3_dose_format">%1$s L 除氯新水</string>
+    <string name="dosing_ei_d3_note">防止矿物质过量累积；换水日暂停施肥。</string>
+    <string name="dosing_pps_headline_format">%1$s L 每日 PPS-Pro 施肥方案</string>
+    <string name="dosing_pps_safety">每日精简定量添加可减少换水频率并防止营养盐波动。</string>
+    <string name="dosing_pps_day_daily">每日 (上午)</string>
+    <string name="dosing_pps_macro_supp">PPS-Pro 大量元素液</string>
+    <string name="dosing_pps_dose_format">%1$s mL / 天</string>
+    <string name="dosing_pps_macro_note">每日提供约 1 ppm NO3、0.1 ppm PO4、1.3 ppm K。</string>
+    <string name="dosing_pps_micro_supp">PPS-Pro 微量元素液</string>
+    <string name="dosing_pps_micro_note">开灯时添加在出水口强水流处。</string>
+    <string name="dosing_pps_wc_day">每周 / 双周</string>
+    <string name="dosing_pps_wc_supp" formatted="false">25% 维护换水</string>
+    <string name="dosing_pps_wc_note">可选轻度换水以保持 TDS 稳定。</string>
+    <string name="dosing_reef_headline_format">%1$s L 海水滴定两部曲方案</string>
+    <string name="dosing_reef_safety">切勿在同一位置同时添加钙与碱度（KH），请间隔至少 15 分钟。</string>
+    <string name="dosing_reef_single_dose">单次添加</string>
+    <string name="dosing_reef_split_days_format">分 %1$d 天添加</string>
+    <string name="dosing_reef_at_target">0 mL (已达标)</string>
+    <string name="dosing_reef_total_format">总计 %1$s mL (每天 %2$s mL)</string>
+    <string name="dosing_reef_ca_supp">Part 1: 氯化钙 (Ca)</string>
+    <string name="dosing_reef_ca_note">安全日升幅上限：50 ppm Ca/天。与碱度间隔 15 分钟。</string>
+    <string name="dosing_reef_alk_supp">Part 2: 碳酸钠 (Alk)</string>
+    <string name="dosing_reef_alk_note">安全日升幅上限：1.0 dKH/天，防止 SPS 脱骨及 pH 剧震。</string>
+    <string name="dosing_reef_mg_supp">Part 3: 镁离子混合液 (Mg)</string>
+    <string name="dosing_reef_mg_note">安全日升幅上限：100 ppm Mg/天，稳定钙镁碱平衡。</string>
+    <string name="nh3_summary_lethal" formatted="false">致命游离氨 NH3 — 请立即换水 50% 并使用除氨剂。</string>
+    <string name="nh3_summary_toxic" formatted="false">有毒游离氨 NH3 — 请立即换水 30-50%。</string>
+    <string name="nh3_summary_caution" formatted="false">偏高游离氨 NH3 — 密切监测并准备 25% 换水。</string>
+    <string name="nh3_summary_safe">游离非离子氨 NH3 处于安全阈值内 (&lt; 0.02 ppm)。</string>
+    <string name="co2_color_blue">蓝色 (偏低)</string>
+    <string name="co2_color_green">黄绿色 (最佳)</string>
+    <string name="co2_color_yellow">黄色 (过高)</string>
+    <string name="co2_summary_low">CO2 低于 12 ppm — 水草生长缓慢或易滋生黑毛藻。</string>
+    <string name="co2_summary_optimal">15-35 ppm 最佳 CO2 区间，兼顾水草光合作用与鱼虾安全。</string>
+    <string name="co2_summary_high">CO2 超过 35 ppm — 请立即增强水面溶氧并调低出泡率。</string>
+
+    <string name="compat_empty_summary">选择 2 种或更多生物以检测水质与习性兼容性。</string>
+    <string name="compat_optimal_summary_format">所选 %1$d 种生物具有安全的水质与性格兼容度。</string>
+    <string name="compat_caution_summary">基本兼容但有注意事项 — 请查看下方珊瑚安全或饲养说明。</string>
+    <string name="compat_danger_summary">发现严重冲突 — 请在放鱼前调整混养搭配。</string>
+    <string name="compat_no_overlap">无交集</string>
+    <string name="compat_issue_salinity_title">盐度冲突</string>
+    <string name="compat_issue_salinity_detail_format">不同水体类型 (%1$s) 无法混养在同一缸中。</string>
+    <string name="compat_issue_mismatch_title_format">%1$s 与鱼缸水体不匹配</string>
+    <string name="compat_issue_mismatch_detail_format">%1$s 需要 %2$s，但 %3$s 为 %4$s。</string>
+    <string name="compat_issue_reef_safe_title_format">%1$s 并非完全珊瑚安全</string>
+    <string name="compat_issue_reef_safe_detail_format">可能会啃咬 %1$s 中的 LPS/SPS 珊瑚或无脊椎动物。</string>
+    <string name="compat_issue_tank_small_title_format">鱼缸空间对 %1$s 过小</string>
+    <string name="compat_issue_tank_small_detail_format">至少需要 %1$d L；当前鱼缸为 %2$s L。</string>
+    <string name="compat_issue_temp_title">水温范围不兼容</string>
+    <string name="compat_issue_temp_detail_format">所选生物无共同适宜水温区间 (最低 %1$s°C &gt; 最高 %2$s°C)。</string>
+    <string name="compat_issue_ph_title">pH 范围不兼容</string>
+    <string name="compat_issue_ph_detail_format">所选生物需要的 pH 范围冲突 (%1$s 对 %2$s)。</string>
+    <string name="compat_issue_aggression_title">攻击性风险</string>
+    <string name="compat_issue_aggression_detail">攻击性较强的生物与温和鱼类混养会导致咬鳍或捕食。</string>
+    <string name="advisor_step_stocking_format">混养建议：%1$s — %2$s</string>
+    <string name="cd_clear_search">清除搜索</string>
+    <string name="advisor_engine_foss">离线智能启发式引擎 (FOSS)</string>
+    <string name="advisor_engine_gemini_live">Gemini AI (Firebase AI Logic)</string>
+    <string name="advisor_engine_gemini_preview">Gemini AI (本地预览)</string>
+    <string name="advisor_headline_danger">需要紧急水质干预</string>
+    <string name="advisor_headline_caution">建议微调水质参数</string>
+    <string name="advisor_headline_optimal">鱼缸参数状态极佳</string>
+    <string name="advisor_headline_empty">记录您的首次水质检测</string>
+    <string name="advisor_summary_format">%1$s (%2$s) 评分 %3$d/100。氮循环：%4$s。NH3 %5$s | NO2 %6$s | NO3 %7$s ppm, pH %8$s。</string>
+    <string name="advisor_summary_empty_format">%1$s 暂无水质记录。请录入 NH3、NO2、NO3、pH 与 KH 以解锁趋势分析。</string>
+    <string name="advisor_step_empty_1">测量氨 (NH3)、亚硝酸盐 (NO2)、硝酸盐 (NO3)、pH 和水温。</string>
+    <string name="advisor_step_empty_2">在施肥或引入新生物前记录基准数据。</string>
+    <string name="advisor_dosing_empty">在记录基准 KH 和 NO3 前暂停所有可选添加剂。</string>
+    <string name="advisor_step_wc_spike_format">立即进行同温 40%% (%1$s L) 换水。</string>
+    <string name="advisor_step_pause_feed">停食 48 小时并添加解毒型水质稳定剂。</string>
+    <string name="advisor_step_filter_flow">检查过滤水流量，切勿用自来水冲洗生物滤材。</string>
+    <string name="advisor_step_nitrate_high_format">硝酸盐 (%1$s ppm) 超出目标 (%2$s ppm) — 换水 30%% (%3$s L) 并抽吸底床残渣。</string>
+    <string name="advisor_step_nitrate_rise_format">硝酸盐较上次上升 +%1$s ppm — 建议缩短换水周期。</string>
+    <string name="advisor_step_ph_outside_format">pH (%1$s) 超出目标 %2$s–%3$s。使用 KH 缓冲剂或 RO 纯水缓慢调节 (&lt;= 0.2 pH/天)。</string>
+    <string name="advisor_step_low_kh_format">KH 过低 (%1$s dKH) 有跌酸风险 — 请使用碳酸氢钾缓冲。</string>
+    <string name="advisor_step_stable_format">所有核心参数稳定 (健康评分 %1$d/100, %2$s)。</string>
+    <string name="advisor_step_regular_wc_format">保持每 %3$d 天 %1$d%% (%2$s L) 的规律换水。</string>
+    <string name="advisor_dosing_reef_format">海水平衡：Alk %1$s dKH (目标 %2$s)，Ca %3$s ppm (目标 %4$s)。24 小时内 Alk 升幅勿超 1.0 dKH。</string>
+    <string name="advisor_dosing_fw_format">估算 CO2：%1$s ppm (%2$s)。游离 NH3：%3$s ppm (占 TAN %4$s%%)。</string>
+    <string name="snack_no_email_app">未安装邮件应用 — 请联系 maanindersinghsidhu@gmail.com</string>
+    <string name="snack_no_browser_app">没有可用于打开链接的应用</string>
+    <string name="snack_no_share_app">此设备上没有可用的分享应用</string>
 </resources>
+
